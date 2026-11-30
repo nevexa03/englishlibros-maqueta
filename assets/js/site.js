@@ -554,6 +554,14 @@ if (finder) {
 }
 
 /* ---------- B. Fair calendar (Book Fair Experience) ---------- */
+function setMonthBanner(month, theme) {
+  const mb = $('#monthBanner'); if (!mb) return;
+  if (!month) { mb.hidden = true; return; }
+  $('#mbText').textContent = theme ? `${month} · ${theme}` : month;
+  mb.hidden = false; mb.classList.remove('flash'); void mb.offsetWidth; mb.classList.add('flash');
+}
+$('#mbClear')?.addEventListener('click', () => { const sel = $('#f-month'); if (sel) sel.value = ''; setMonthBanner(''); $$('.cal-m').forEach(b => b.setAttribute('aria-pressed', 'false')); });
+$('#f-month')?.addEventListener('change', e => setMonthBanner(e.target.value));
 const cal = $('#fairCal');
 if (cal) {
   const M = [
@@ -578,8 +586,9 @@ if (cal) {
     panel.innerHTML = `<span class="cal-tag">${m[1]}</span><h3>${m[2]}</h3><p>${m[3]}</p><p class="calc-note"><span class="pending">[Availability to confirm with Conor]</span></p><button type="button" class="btn" id="calBook">Book a fair in ${m[1]} →</button>`;
     panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop');
     $('#calBook').onclick = () => {
-      const msg = $('#f-msg'); if (msg) msg.value = (`Preferred month: ${m[1]}. ` + msg.value.replace(/^Preferred month: [A-Za-z]+\. ?/, '')).trim();
+      const sel = $('#f-month'); if (sel) sel.value = m[1];
       $$('input[name="term"]').forEach(c => { c.checked = m[4].includes(c.value); });
+      setMonthBanner(m[1], m[2]);
       $('#book').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     };
   };

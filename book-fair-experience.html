@@ -252,6 +252,7 @@
     </div>
     <div class="form-card">
       <form id="fairForm" novalidate>
+        <div class="month-banner" id="monthBanner" hidden><span class="mb-ico" aria-hidden="true">📅</span><span>Your fair: <b id="mbText"></b></span><button type="button" id="mbClear" aria-label="Remove the chosen month">Change</button></div>
         <div class="progress" id="progress">
           <div class="cur"><i></i><span>Your school</span></div>
           <div><i></i><span>About you</span></div>
@@ -290,6 +291,8 @@
 
         <fieldset class="fstep" data-step="2" style="border:0;padding:0;margin:0">
           <h3>When would you like your fair?</h3>
+          <div class="field"><label for="f-month">Preferred month</label>
+            <select id="f-month" name="month"><option value="">Not sure yet</option><option>September</option><option>October</option><option>November</option><option>December</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option></select></div>
           <div class="field"><span class="lbl">Preferred term</span>
             <div class="opts">
               <input type="checkbox" id="t1" name="term" value="Autumn"><label for="t1">Autumn term</label>
