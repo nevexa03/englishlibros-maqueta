@@ -5,6 +5,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const __img = window.__img || (p => p);
 
 /* ---------- Data ---------- */
 const REG = {
@@ -338,6 +339,10 @@ if (svg && window.MAP) {
       let md = 1e9;
       for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) md = Math.min(md, Math.hypot(list[i].x - list[j].x, list[i].y - list[j].y));
       w = Math.max(fit, Math.min(md * pxW / 52, vb.w * .6));
+    } else if (list.length === 1) {
+      // a single school: zoom until its nearest neighbour is at least ~60px away on screen
+      const a = list[0], nd = Math.min(...pts.filter(q => q !== a).map(q => Math.hypot(q.x - a.x, q.y - a.y)));
+      w = Math.min(typeof minW === 'number' ? minW : 260, nd * pxW / 60);
     } else w = Math.max(fit, typeof minW === 'number' ? minW : 260);
     w = clamp(w, MINW, 1000); const h = w * .82;
     const x = clamp((Math.max(...xs) + Math.min(...xs)) / 2 - w / 2, 0, 1000 - w), y = clamp((Math.max(...ys) + Math.min(...ys)) / 2 - h / 2, 0, 820 - h);
@@ -385,6 +390,36 @@ if (svg && window.MAP) {
     $$('button', list).forEach(b => b.addEventListener('click', () => { const p = pts[+b.dataset.i]; zoomTo([p], 260); setTimeout(() => show(p), reduce ? 0 : 680); }));
   }
   renderList('');
+  /* C. School search */
+  const sIn = $('#schoolSearch'), sList = $('#searchList');
+  if (sIn) {
+    const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    let hits = [], act = -1;
+    const close = () => { sList.hidden = true; sIn.setAttribute('aria-expanded', 'false'); act = -1; };
+    const choose = p => {
+      sIn.value = p.name; close(); hint?.classList.add('off');
+      $$('#regionChips .chip').forEach((c, i) => c.setAttribute('aria-pressed', i === 0));
+      zoomTo([p], 200); setTimeout(() => show(p), reduce ? 0 : 700);
+      box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    };
+    const paint = () => {
+      const q = norm(sIn.value.trim());
+      if (!q) return close();
+      hits = pts.filter(p => norm(p.name + ' ' + p.city).includes(q)).slice(0, 6);
+      sList.innerHTML = hits.length
+        ? hits.map((p, i) => `<li role="option" id="sopt${i}" aria-selected="${i === act}"><img src="${logoSrc(p.logo)}" alt=""><span><b>${p.name}</b><small>${p.city}</small></span></li>`).join('')
+        : `<li class="none">Not on the map yet. <a href="book-fair-experience.html#book">Bring a fair to your school →</a></li>`;
+      sList.hidden = false; sIn.setAttribute('aria-expanded', 'true');
+      $$('li[role="option"]', sList).forEach((li, i) => li.addEventListener('mousedown', e => { e.preventDefault(); choose(hits[i]); }));
+    };
+    sIn.addEventListener('input', () => { act = -1; paint(); });
+    sIn.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!hits.length) return; act = (act + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; paint(); sIn.setAttribute('aria-activedescendant', 'sopt' + act); }
+      if (e.key === 'Enter') { e.preventDefault(); if (hits.length) choose(hits[Math.max(act, 0)]); }
+      if (e.key === 'Escape') close();
+    });
+    sIn.addEventListener('blur', () => setTimeout(close, 120));
+  }
   setVB(); render();
   addEventListener('resize', () => { render(); if (selected) place(selected); });
 }
@@ -470,5 +505,153 @@ $('#toTop')?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce
 
 /* ---------- WhatsApp hint ---------- */
 setTimeout(() => { const w = $('#waFloat'); if (!w) return; w.classList.add('hint'); setTimeout(() => w.classList.remove('hint'), 4000); }, 5000);
+
+/* ---------- A. Book finder (home) ---------- */
+const finder = $('#finder');
+if (finder) {
+  const DB = [["worries-big-and-small-when-you-are-6","Worries Big and Small: When You Are 6",10.0,["5 - 7 years","Emotions","Picture Books"]],["what-s-your-era-a-celebration-of-taylor-swift","What’s Your Era? A Celebration of Taylor Swift",14.0,["11 - 13 years","7 - 11 years","Picture Books"]],["the-gloriumptious-worlds-of-roald-dahl","The Gloriumptious Worlds of Roald Dahl",16.0,["5 - 7 years","7 - 11 years","Fiction","Picture Books"]],["the-big-big-dinosaur-dig","The Big, Big Dinosaur Dig",16.0,["3 - 5 years","5 - 7 years","Animals & Nature","Interactive Books","Picture Books","Science & Technology"]],["super-sleuth","Super Sleuth",15.0,["11 - 13 years","7 - 11 years","Fiction","Mystery","Picture Books"]],["roar-with-zog-magical-sound-book","Roar with Zog: Magical Sound Book",15.0,["3 - 5 years","5 - 7 years","Fantasy","Fiction","Interactive Books","Picture Books"]],["priddy-explorers-dinosaurs","Priddy Explorers: Dinosaurs",9.0,["3 - 5 years","5 - 7 years","Animals & Nature","Picture Books","Science & Technology"]],["pop-up-planet-animals","Pop-Up Planet: Animals",19.0,["5 - 7 years","7 - 11 years","Animals & Nature","Interactive Books","Picture Books"]],["once-we-were-witches","Once We Were Witches",10.0,["11 - 13 years","7 - 11 years","Adventure","Fantasy","Fiction","Picture Books"]],["my-very-important-human-body-encyclopedia","My Very Important Human Body Encyclopedia",20.0,["5 - 7 years","7 - 11 years","Picture Books","Science & Technology"]],["monstrous-book-of-monsters","Monstrous Book of Monsters",19.0,["5 - 7 years","7 - 11 years","Fantasy","Fiction","Interactive Books","Picture Books"]],["meet-the-pets-touch-and-feel-story-book","Meet the Pets (Touch and Feel Story Book)",15.0,["0 - 3 years","3 - 5 years","Animals & Nature","Fiction","Interactive Books","Picture Books"]],["marvel-powers-of-a-girl","Marvel: Powers of a Girl",13.0,["11 - 13 years","13+ years","Fantasy","Fiction","Picture Books"]],["have-you-heard-of-taylor-swift","Have You Heard Of?: Taylor Swift",10.0,["3 - 5 years","5 - 7 years","Interactive Books","Picture Books"]],["harry-potter-hogwarts-a-movie-scrapbook","Harry Potter: Hogwarts: A Movie Scrapbook",17.0,["11 - 13 years","7 - 11 years","Fantasy","Fiction","Interactive Books","Picture Books"]],["harry-and-the-dinosaurs-united","Harry and the Dinosaurs United",8.0,["0 - 3 years","3 - 5 years","Fiction","Picture Books"]],["get-ahead-in-physics","Get Ahead in Physics",10.0,["11 - 13 years","13+ years","Science & Technology"]],["future-doctor","Future Doctor",12.0,["0 - 3 years","Picture Books","Science & Technology"]],["future-astronaut","Future Astronaut",12.0,["0 - 3 years","Picture Books","Science & Technology"]],["feeling-hungry-mealtimes-made-easy","Feeling Hungry: Mealtimes Made Easy",12.0,["3 - 5 years","5 - 7 years","Animals & Nature","Interactive Books","Picture Books"]],["disney-princess-the-castle-collection","Disney Princess: The Castle Collection",18.0,["7 - 11 years","Fantasy","Fiction","Picture Books","Princesses"]],["my-carousel-book-fairy-tales","My Carousel Book Fairy Tales",21.0,["5 - 7 years","7 - 11 years","Fantasy","Fiction","Interactive Books","Picture Books","Princesses"]],["clifford-the-big-red-dog-the-movie-graphic-novel","Clifford the Big Red Dog: The Movie Graphic Novel",12.0,["7 - 11 years","Adventure","Fiction","Picture Books"]],["be-resilient-mindful-kids","Be Resilient! (Mindful Kids)",12.0,["7 - 11 years","Activity Books","Emotions"]],["astrochimp","Astrochimp",16.0,["7 - 11 years","Adventure","Fiction","Picture Books","Science Fiction"]]].map(([h, t, p, tags]) => ({ h, t, p, tags }));
+  const AGES = ['0 - 3 years', '3 - 5 years', '5 - 7 years', '7 - 11 years', '11 - 13 years', '13+ years'];
+  const LOVES = {
+    dino: b => b.tags.includes('Animals & Nature') || /dinosaur/i.test(b.t),
+    magic: b => b.tags.some(t => ['Fantasy', 'Princesses'].includes(t)),
+    space: b => b.tags.some(t => ['Science & Technology', 'Science Fiction'].includes(t)),
+    feel: b => b.tags.includes('Emotions'),
+    adv: b => b.tags.some(t => ['Adventure', 'Mystery'].includes(t)),
+    touch: b => b.tags.some(t => ['Interactive Books', 'Activity Books'].includes(t))
+  };
+  const ageLabel = b => {
+    const idx = AGES.map((a, i) => b.tags.includes(a) ? i : -1).filter(i => i >= 0);
+    const lo = ['0', '3', '5', '7', '11', '13'][Math.min(...idx)], hi = ['3', '5', '7', '11', '13', '13+'][Math.max(...idx)];
+    return hi === '13+' ? `Ages ${lo}+` : `Ages ${lo}–${hi}`;
+  };
+  let age = null, love = null;
+  const res = $('#finderResult', finder), steps = $$('.f-step', finder);
+  const pick = (group, val) => $$(`[data-${group}]`, finder).forEach(b => b.setAttribute('aria-pressed', b.dataset[group] === val));
+  $$('[data-age]', finder).forEach(b => b.addEventListener('click', () => { age = b.dataset.age; pick('age', age); steps[1].classList.add('ready'); go(); }));
+  $$('[data-love]', finder).forEach(b => b.addEventListener('click', () => { love = b.dataset.love; pick('love', love); go(); }));
+  $('#finderReset', finder).addEventListener('click', () => { age = love = null; pick('age', ''); pick('love', ''); res.classList.remove('on'); res.innerHTML = ''; steps[1].classList.remove('ready'); });
+  let t;
+  function go() {
+    if (!age || !love) return;
+    clearTimeout(t);
+    res.classList.add('on'); res.innerHTML = `<div class="thinking"><span></span><span></span><span></span><p>Looking through our shelves…</p></div>`;
+    t = setTimeout(show, reduce ? 0 : 750);
+  }
+  function show() {
+    const fits = DB.filter(b => b.tags.includes(age));
+    const scored = fits.map((b, i) => ({ b, s: (LOVES[love](b) ? 2 : 0) + (b.tags.includes('Picture Books') ? 0 : .1) - i / 1000 })).sort((x, y) => y.s - x.s);
+    const top = scored.slice(0, 3).map(x => x.b), exact = scored[0] && scored[0].s >= 2;
+    if (!top.length) { res.innerHTML = '<p>No match yet. Browse all books instead.</p>'; return; }
+    const [m, ...alts] = top;
+    res.innerHTML = `
+      <p class="f-title">${exact ? 'Our pick for your reader' : 'Our closest match'}</p>
+      <a class="f-main" href="https://englishlibros.com/products/${m.h}" target="_blank" rel="noopener">
+        <img src="${__img(`assets/books/${m.h}-1.webp`)}" alt="${m.t} book cover">
+        <span><b>${m.t}</b><small>${ageLabel(m)}</small><em>€${m.p.toFixed(2).replace('.', ',')}</em><span class="btn sun">View book →</span></span>
+      </a>
+      ${alts.length ? `<p class="f-also">They might also like</p><div class="f-alts">${alts.map(a => `<a href="https://englishlibros.com/products/${a.h}" target="_blank" rel="noopener"><img src="${__img(`assets/books/${a.h}-1.webp`)}" alt=""><span>${a.t}</span></a>`).join('')}</div>` : ''}`;
+  }
+}
+
+/* ---------- B. Fair calendar (Book Fair Experience) ---------- */
+const cal = $('#fairCal');
+if (cal) {
+  const M = [
+    ['Sep', 'September', 'Back-to-school fair', 'Start the year with new books for every class and a fresh library shelf.', ['Autumn'], '#19B5BF'],
+    ['Oct', 'October', 'Spooky stories fair', 'Halloween reads, monsters and mysteries. Always a favourite with Primary.', ['Autumn'], '#FF8A2B'],
+    ['Nov', 'November', 'Christmas gift fair', 'Families buy books as Christmas presents. One of our busiest months.', ['Autumn', 'Before Christmas'], '#FF5C8D'],
+    ['Dec', 'December', 'Christmas fair', 'Festive books and gifts before the holidays. Book early!', ['Before Christmas'], '#5DBB46'],
+    ['Jan', 'January', 'New year, new books', 'A fresh start after the holidays, perfect for new reading goals.', ['Spring'], '#7B5BD6'],
+    ['Feb', 'February', 'Reading challenge fair', 'Kick off a reading challenge with books for every level.', ['Spring'], '#19B5BF'],
+    ['Mar', 'March', 'World Book Day fair', 'Celebrate World Book Day in British schools with a fair the whole school joins.', ['Spring', 'World Book Day'], '#FFC21A'],
+    ['Apr', 'April', 'Día del Libro fair', 'Sant Jordi and the 23rd of April: the perfect week for books in Spain.', ['Spring'], '#FF5C8D'],
+    ['May', 'May', 'Summer reading fair', 'Get pupils ready for the holidays with books to take home.', ['Summer'], '#5DBB46'],
+    ['Jun', 'June', 'End-of-year fair', 'Finish the school year with a celebration of reading.', ['Summer'], '#FF8A2B']
+  ];
+  const grid = $('#calGrid', cal), panel = $('#calPanel', cal);
+  grid.innerHTML = M.map((m, i) => `<button type="button" class="cal-m" data-i="${i}" style="--c:${m[5]}" aria-pressed="false"><b>${m[0]}</b><span>${m[2]}</span></button>`).join('');
+  let cur = null;
+  const sel = i => {
+    cur = i; const m = M[i];
+    $$('.cal-m', grid).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    panel.style.setProperty('--c', m[5]);
+    panel.innerHTML = `<span class="cal-tag">${m[1]}</span><h3>${m[2]}</h3><p>${m[3]}</p><p class="calc-note"><span class="pending">[Availability to confirm with Conor]</span></p><button type="button" class="btn" id="calBook">Book a fair in ${m[1]} →</button>`;
+    panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop');
+    $('#calBook').onclick = () => {
+      const msg = $('#f-msg'); if (msg) msg.value = (`Preferred month: ${m[1]}. ` + msg.value.replace(/^Preferred month: [A-Za-z]+\. ?/, '')).trim();
+      $$('input[name="term"]').forEach(c => { c.checked = m[4].includes(c.value); });
+      $('#book').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    };
+  };
+  $$('.cal-m', grid).forEach(b => b.addEventListener('click', () => sel(+b.dataset.i)));
+  sel(2);
+}
+
+/* ---------- D. Corkboard (Testimonials) ---------- */
+const cork = $('#cork');
+if (cork) {
+  const notes = [...QUOTES, { short: "Thank you so much for the books! You've made this Year 4 teacher very happy!", full: "Thank you so much for the books! I have a student who has very little motivation to read and it can be challenging to find books he likes! He's very excited to read both of them. You've made this Year 4 teacher very happy!", n: 'Allyra Van Zwienen', r: 'Year 4 teacher', s: 'Partner school', l: null, c: '#FFC21A' }];
+  const paper = ['#FFF3CC', '#DDF5F6', '#FFE3EC', '#E6F6DF', '#ECE6FA', '#FFE9D6'];
+  cork.innerHTML = notes.map((t, i) => `<button type="button" class="note" data-i="${i}" style="--bg:${paper[i % paper.length]};--rot:${[-4, 3, -2, 5, -5, 2][i % 6]}deg;--pin:${t.c}">
+      <i class="pin-head" aria-hidden="true"></i>
+      <span class="q">“${t.short}”</span>
+      <span class="by">${t.l ? `<img src="${logoSrc(t.l)}" alt="" loading="lazy">` : ''}<span><b>${t.n}</b><small>${t.s}</small></span></span>
+    </button>`).join('');
+  let dlg;
+  const open = i => {
+    const t = notes[i];
+    if (!dlg) {
+      dlg = document.createElement('div'); dlg.className = 'note-modal'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.nm-x')) closeD(); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && dlg && !dlg.hidden) closeD(); });
+    }
+    dlg.innerHTML = `<div class="nm-card" style="--bg:${paper[i % paper.length]};--pin:${t.c}"><i class="pin-head" aria-hidden="true"></i><button type="button" class="nm-x" aria-label="Close">×</button><blockquote>${t.full}</blockquote><div class="who">${t.l ? `<img src="${logoSrc(t.l)}" alt="${t.s} logo">` : ''}<span><b>${t.n}</b><span>${t.r} · ${t.s}</span></span></div></div>`;
+    dlg.hidden = false; document.body.style.overflow = 'hidden'; $('.nm-x', dlg).focus();
+  };
+  const closeD = () => { dlg.hidden = true; document.body.style.overflow = ''; };
+  const fine = matchMedia('(pointer:fine)').matches;
+  let z = 10;
+  $$('.note', cork).forEach(n => {
+    let sx, sy, ox = 0, oy = 0, moved = false, dragging = false;
+    n.addEventListener('pointerdown', e => {
+      if (!fine) return;
+      dragging = true; moved = false; sx = e.clientX - ox; sy = e.clientY - oy; n.setPointerCapture(e.pointerId); n.style.zIndex = ++z; n.classList.add('lift');
+    });
+    n.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const nx = e.clientX - sx, ny = e.clientY - sy;
+      if (Math.abs(nx - ox) + Math.abs(ny - oy) > 3) moved = true;
+      ox = nx; oy = ny; n.style.translate = `${ox}px ${oy}px`;
+    });
+    const end = () => { if (!dragging) return; dragging = false; n.classList.remove('lift'); };
+    n.addEventListener('pointerup', end); n.addEventListener('pointercancel', end);
+    n.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return; } open(+n.dataset.i); });
+  });
+}
+
+/* ---------- F. Contact chooser ---------- */
+const chooser = $('#chooser');
+if (chooser) {
+  const panes = { fair: $('#paneFair'), order: $('#paneOrder'), other: $('#paneOther') };
+  $$('[data-pane]', chooser).forEach(b => b.addEventListener('click', () => {
+    $$('[data-pane]', chooser).forEach(x => x.setAttribute('aria-selected', x === b));
+    Object.entries(panes).forEach(([k, p]) => { p.hidden = k !== b.dataset.pane; if (!p.hidden) { p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); } });
+  }));
+}
+$$('.simple-form').forEach(f => {
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    $$('[required]', f).forEach(inp => {
+      const fld = inp.closest('.field'), bad = !inp.value.trim() || (inp.type === 'email' && !/^\S+@\S+\.\S+$/.test(inp.value));
+      fld?.classList.toggle('err', bad); if (bad && ok) inp.focus(); if (bad) ok = false;
+    });
+    if (!ok) return;
+    $$('.field, .btn', f).forEach(el => el.hidden = true);
+    $('.simple-done', f).classList.add('on');
+  });
+  $$('input,textarea', f).forEach(i => i.addEventListener('input', () => i.closest('.field')?.classList.remove('err')));
+});
 
 observeReveal();

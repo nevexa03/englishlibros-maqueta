@@ -85,6 +85,12 @@
       <h2 class="h2">Find a school near you.</h2>
       <p class="lead">Tap a number to zoom into an area, then tap a school to see who it is.</p>
     </div>
+    <div class="school-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr-only" for="schoolSearch">Search your school or town</label>
+      <input id="schoolSearch" type="search" placeholder="Is my school a partner? Type its name or town…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchList" aria-autocomplete="list">
+      <ul id="searchList" role="listbox" hidden></ul>
+    </div>
     <div class="region-chips" id="regionChips" role="group" aria-label="Zoom to a region"></div>
     <div class="partners-grid">
       <div class="map-box" id="mapBox">

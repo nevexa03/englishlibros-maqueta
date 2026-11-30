@@ -39,4 +39,40 @@
 
 {{> stats}}
 {{> testi}}
+<!-- BOOK FINDER -->
+<section class="section finder" id="finder">
+  <div class="wrap finder-grid">
+    <div style="display:grid;gap:18px;align-content:start">
+      <span class="eyebrow" style="color:var(--pink)">Book finder</span>
+      <h2 class="h2">Find the perfect book in two taps.</h2>
+      <p class="lead">Tell us the reader's age and what they love. We'll pick a book from our shelves.</p>
+    </div>
+    <div class="finder-card">
+      <div class="f-step">
+        <p class="f-q"><span>1</span>How old is the reader?</p>
+        <div class="f-opts">
+          <button type="button" class="f-chip" data-age="0 - 3 years" aria-pressed="false">0–3</button>
+          <button type="button" class="f-chip" data-age="3 - 5 years" aria-pressed="false">3–5</button>
+          <button type="button" class="f-chip" data-age="5 - 7 years" aria-pressed="false">5–7</button>
+          <button type="button" class="f-chip" data-age="7 - 11 years" aria-pressed="false">7–11</button>
+          <button type="button" class="f-chip" data-age="11 - 13 years" aria-pressed="false">11–13</button>
+          <button type="button" class="f-chip" data-age="13+ years" aria-pressed="false">13+</button>
+        </div>
+      </div>
+      <div class="f-step">
+        <p class="f-q"><span>2</span>What do they love?</p>
+        <div class="f-opts">
+          <button type="button" class="f-chip big" data-love="dino" aria-pressed="false"><i aria-hidden="true">🦕</i>Dinosaurs &amp; animals</button>
+          <button type="button" class="f-chip big" data-love="magic" aria-pressed="false"><i aria-hidden="true">🧙</i>Magic &amp; fairy tales</button>
+          <button type="button" class="f-chip big" data-love="space" aria-pressed="false"><i aria-hidden="true">🚀</i>Space &amp; science</button>
+          <button type="button" class="f-chip big" data-love="adv" aria-pressed="false"><i aria-hidden="true">🔍</i>Adventure &amp; mystery</button>
+          <button type="button" class="f-chip big" data-love="feel" aria-pressed="false"><i aria-hidden="true">💛</i>Feelings</button>
+          <button type="button" class="f-chip big" data-love="touch" aria-pressed="false"><i aria-hidden="true">✋</i>Pop-up, sounds &amp; touch</button>
+        </div>
+      </div>
+      <div class="f-result" id="finderResult" aria-live="polite"></div>
+      <button type="button" class="f-reset" id="finderReset">Start again</button>
+    </div>
+  </div>
+</section>
 {{> shop}}

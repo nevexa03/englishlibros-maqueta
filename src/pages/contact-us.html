@@ -29,6 +29,39 @@
         <details><summary>Do you come to my area?<i></i></summary><p>We visit schools all over Spain, including the islands, and in Portugal.</p></details>
       </div>
     </div>
-    {{> form-light}}
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="chooser" id="chooser" role="tablist" aria-label="What can we help with?">
+        <p class="f-q" style="grid-column:1/-1;margin:0">What can we help with?</p>
+        <button type="button" role="tab" data-pane="fair" aria-selected="true"><i aria-hidden="true">📚</i><b>Book a fair</b><small>For schools</small></button>
+        <button type="button" role="tab" data-pane="order" aria-selected="false"><i aria-hidden="true">📦</i><b>My online order</b><small>For families</small></button>
+        <button type="button" role="tab" data-pane="other" aria-selected="false"><i aria-hidden="true">💬</i><b>Something else</b><small>Any question</small></button>
+      </div>
+      <div id="paneFair" class="pane">{{> form-light}}</div>
+      <div id="paneOrder" class="pane" hidden>
+        <form class="form-card light simple-form" novalidate>
+          <h3 style="font-size:26px;margin-bottom:6px">Questions about an order</h3>
+          <div class="row2">
+            <div class="field"><label for="o-name">Your name <em>*</em></label><input id="o-name" required autocomplete="name"><span class="msg">Please add your name.</span></div>
+            <div class="field"><label for="o-email">Email <em>*</em></label><input id="o-email" type="email" required autocomplete="email"><span class="msg">Please add a valid email.</span></div>
+          </div>
+          <div class="field"><label for="o-num">Order number</label><input id="o-num" placeholder="e.g. #1024"></div>
+          <div class="field"><label for="o-msg">How can we help? <em>*</em></label><textarea id="o-msg" required></textarea><span class="msg">Please tell us what you need.</span></div>
+          <button type="submit" class="btn sun" style="justify-self:start">Send message</button>
+          <div class="simple-done"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b>Message sent!</b> We'll reply by email very soon.</p></div>
+        </form>
+      </div>
+      <div id="paneOther" class="pane" hidden>
+        <form class="form-card light simple-form" novalidate>
+          <h3 style="font-size:26px;margin-bottom:6px">Send us a message</h3>
+          <div class="row2">
+            <div class="field"><label for="x-name">Your name <em>*</em></label><input id="x-name" required autocomplete="name"><span class="msg">Please add your name.</span></div>
+            <div class="field"><label for="x-email">Email <em>*</em></label><input id="x-email" type="email" required autocomplete="email"><span class="msg">Please add a valid email.</span></div>
+          </div>
+          <div class="field"><label for="x-msg">Your message <em>*</em></label><textarea id="x-msg" required></textarea><span class="msg">Please write your message.</span></div>
+          <button type="submit" class="btn sun" style="justify-self:start">Send message</button>
+          <div class="simple-done"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b>Message sent!</b> We'll get back to you very soon.</p></div>
+        </form>
+      </div>
+    </div>
   </div>
 </section>
