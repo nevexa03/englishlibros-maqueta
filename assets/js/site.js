@@ -47,7 +47,7 @@ const SCHOOLS = [
   ['Colegio Fundación Santamarca', 'Madrid', 'santamarca', 'madrid'],
   ['Colegio San Ramón y San Antonio', 'Madrid', 'san-ramon', 'madrid']
 ].map(([name, city, logo, reg], i) => ({ name, city, logo, reg, i }));
-const BADGE_ONLY = new Set(['el-altillo', 'sage-college', 'elians', 'cambridge-house', 'littletown', 'green-valley', 'engage', 'santamarca', 'san-ramon']);
+const BADGE_ONLY = new Set(['el-altillo', 'littletown', 'santamarca', 'san-ramon']);
 const logoSrc = l => `assets/logos/${l}.webp`;
 
 const QUOTES = [
