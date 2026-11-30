@@ -76,6 +76,13 @@ const onScroll = () => {
   header?.classList.toggle('scrolled', scrollY > 30);
   if (prog) { const max = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`; }
   $('#toTop')?.classList.toggle('show', scrollY > 900);
+  const bar = document.getElementById('mBar');
+  if (bar) {
+    // show after the first screen; hide while a booking form is in view so it never covers it
+    const forms = [...document.querySelectorAll('#quick, #book, #chooser')];
+    const formInView = forms.some(f => { const r = f.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; });
+    bar.classList.toggle('show', scrollY > 320 && !formInView);
+  }
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const mnav = $('#mobileNav'), mbtn = $('#menuBtn');
@@ -515,6 +522,9 @@ if (gal) {
   items.forEach((b, i) => b.addEventListener('click', () => open(i)));
   addEventListener('keydown', e => { if (!lb || lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') open(li + 1); if (e.key === 'ArrowLeft') open(li - 1); });
 }
+
+/* ---------- Gallery: show all photos on phones ---------- */
+$('#galleryMore')?.addEventListener('click', e => { $('#gallery').classList.remove('collapsed'); e.currentTarget.hidden = true; });
 
 /* ---------- Back to top ---------- */
 $('#toTop')?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));

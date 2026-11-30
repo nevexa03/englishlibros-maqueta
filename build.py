@@ -20,7 +20,7 @@ for fn in sorted(os.listdir(S('pages'))):
     meta = json.loads(meta_line)
     tail = '' if meta['nav'] == 'home' else '{{> cta}}'
     html = read(S('partials', 'top.html')) + expand(body + tail) + read(S('partials', 'bottom.html'))
-    vars = {'title': meta['title'], 'desc': meta['desc'], 'page-es': meta['page-es'],
+    vars = {'nav': meta['nav'], 'title': meta['title'], 'desc': meta['desc'], 'page-es': meta['page-es'],
             'cta-title': meta.get('cta-title', ''), 'testi-link': meta.get('testi-link', ''),
             'extra-scripts': '<script src="assets/js/map-data.js"></script>\n' if meta['nav'] == 'partners' else ''}
     for k in ['bfe', 'partners', 'testimonials', 'about', 'contact']:
