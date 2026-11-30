@@ -846,3 +846,10 @@ footer a:hover{color:var(--sun)}
   .cta-band .f1{left:16px;top:20px}
   .cta-band .f2{right:16px;bottom:18px}
 }
+
+/* Header: keep the menu on one line on mid-size screens */
+.nav a{white-space:nowrap}
+@media (max-width:1240px){.nav a{padding:10px 9px;font-size:15px}.site-header .wrap{gap:16px}}
+@media (max-width:1150px){.nav{display:none}.menu-btn{display:grid}.header-actions{margin-left:auto}}
+/* Bigger tap areas for small controls on phones */
+@media (pointer:coarse){.dots button{position:relative}.dots button::after{content:"";position:absolute;inset:-14px -6px}}
