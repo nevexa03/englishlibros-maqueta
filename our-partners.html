@@ -47,6 +47,7 @@
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     </div>
   </div>
+  <div class="read-progress" aria-hidden="true"><i id="readProgress"></i></div>
 </header>
 
 <div class="mobile-nav" id="mobileNav" aria-hidden="true">
@@ -95,7 +96,7 @@
           <path class="land-es" id="can"></path>
           <text class="sea-label" x="90" y="150">Atlantic Ocean</text>
           <text class="sea-label" x="770" y="620">Mediterranean</text>
-          <text x="690" y="668" font-size="15" font-weight="800" fill="#4B5378">Canary Islands</text>
+          <text class="geo-label" x="690" y="668" font-size="15" font-weight="800" fill="#4B5378">Canary Islands</text>
           <g id="pins"></g>
         </svg>
         <div class="map-count"><b>80+</b><span>schools</span></div>
@@ -131,6 +132,18 @@
 </main>
 
 <footer>
+  <div class="wrap shelf-wrap">
+    <div class="shelf-head"><b>Pick a shelf</b><span>Books for every age, delivered home</span></div>
+    <nav class="bookshelf" aria-label="Shop by age">
+      <a href="https://englishlibros.com/collections/0-3-years" target="_blank" rel="noopener" style="--c:#FF5C8D;--h:78%"><span>Ages 0–3</span></a>
+      <a href="https://englishlibros.com/collections/3-5-years" target="_blank" rel="noopener" style="--c:#FFC21A;--h:92%"><span>Ages 3–5</span></a>
+      <a href="https://englishlibros.com/collections/5-7-years" target="_blank" rel="noopener" style="--c:#19B5BF;--h:84%"><span>Ages 5–7</span></a>
+      <a href="https://englishlibros.com/collections/7-11-years" target="_blank" rel="noopener" style="--c:#5DBB46;--h:100%"><span>Ages 7–11</span></a>
+      <a href="https://englishlibros.com/collections/11-13-years" target="_blank" rel="noopener" style="--c:#FF8A2B;--h:88%"><span>Ages 11–13</span></a>
+      <a href="https://englishlibros.com/collections/13-years" target="_blank" rel="noopener" style="--c:#7B5BD6;--h:96%"><span>Ages 13+</span></a>
+      <a class="lean" href="https://englishlibros.com/pages/shop" target="_blank" rel="noopener" style="--c:#fff;--h:80%"><span>All books</span></a>
+    </nav>
+  </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <img src="assets/img/logo.webp" alt="English Libros" width="180" height="74">
@@ -147,6 +160,7 @@
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 English Libros S.L. All rights reserved.</span>
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</button>
     <span class="pay"><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span></span>
   </div>
 </footer>

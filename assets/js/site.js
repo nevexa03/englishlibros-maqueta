@@ -53,7 +53,12 @@ const QUOTES = [
 /* ---------- Global: note, header, menu ---------- */
 $('#closeNote')?.addEventListener('click', () => { $('#reviewNote').hidden = true; });
 const header = $('#siteHeader');
-const onScroll = () => header?.classList.toggle('scrolled', scrollY > 30);
+const prog = $('#readProgress');
+const onScroll = () => {
+  header?.classList.toggle('scrolled', scrollY > 30);
+  if (prog) { const max = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`; }
+  $('#toTop')?.classList.toggle('show', scrollY > 900);
+};
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const mnav = $('#mobileNav'), mbtn = $('#menuBtn');
 const setMenu = open => { mnav.classList.toggle('open', open); mnav.setAttribute('aria-hidden', !open); mbtn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
@@ -242,7 +247,7 @@ if (bk) {
   <a class="book rv" href="https://englishlibros.com/products/${b.h}" target="_blank" rel="noopener" style="transition-delay:${i * 80}ms">
     <div class="cover" style="--bgc:${b.bg}">
       <span class="age">${b.a}</span>${i === 0 ? '<span class="badge">BEST SELLER</span>' : ''}
-      <div class="inner"><img src="assets/books/${b.h}-1.webp" alt="${b.t} book cover" loading="lazy"><img class="alt" src="assets/books/${b.h}-2.webp" alt="" loading="lazy"></div>
+      <div class="inner"><img class="page" src="assets/books/${b.h}-2.webp" alt="" loading="lazy"><img class="front" src="assets/books/${b.h}-1.webp" alt="${b.t} book cover" loading="lazy"><span class="spine"></span></div>
     </div>
     <h3>${b.t}</h3>
     <div class="meta"><span class="price">€${b.p.toFixed(2).replace('.', ',')}</span><span class="view">View book →</span></div>
@@ -277,37 +282,65 @@ if (svg && window.MAP) {
     }
     return out;
   }
+  function pinEl(p, s, x, y) {
+    const el = document.createElementNS(NS, 'g');
+    el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+    p.sx = x; p.sy = y;
+    el.setAttribute('class', 'pin' + (selected === p ? ' sel' : '')); el.setAttribute('aria-label', `${p.name}, ${p.city}`);
+    el.style.setProperty('--pc', REG[p.reg][1]);
+    el.innerHTML = `<circle class="pulse" cx="${x}" cy="${y}" r="${9 * s}" style="animation-delay:${(p.i % 6) * .4}s"/><circle class="dot" cx="${x}" cy="${y}" r="${(selected === p ? 11 : 8) * s}" stroke-width="${2.5 * s}"/>`;
+    el.addEventListener('click', e => { e.stopPropagation(); hint?.classList.add('off'); show(p); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') show(p); });
+    if (matchMedia('(pointer:fine)').matches) el.addEventListener('pointerenter', () => show(p));
+    return el;
+  }
+  function spider(g, s) {
+    // schools in the same town: fan them out in a small circle so each can be tapped
+    const cx = g.reduce((a, p) => a + p.x, 0) / g.length, cy = g.reduce((a, p) => a + p.y, 0) / g.length, R = 30 * s;
+    g.forEach((p, i) => {
+      const a = -Math.PI / 2 + i * 2 * Math.PI / g.length, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', cx); line.setAttribute('y1', cy); line.setAttribute('x2', x); line.setAttribute('y2', y);
+      line.setAttribute('stroke', '#1B2550'); line.setAttribute('stroke-width', 1.5 * s); line.setAttribute('stroke-dasharray', `${3 * s} ${3 * s}`);
+      pinG.appendChild(line); pinG.appendChild(pinEl(p, s, x, y));
+    });
+  }
   function render() {
     const s = k(); pinG.innerHTML = '';
     clusters().forEach(g => {
       const el = document.createElementNS(NS, 'g');
       el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+      if (g.length > 1 && vb.w <= MINW * 1.05) {
+        spider(g, s); return;
+      }
       if (g.length > 1) {
         const cx = g.reduce((a, p) => a + p.x, 0) / g.length, cy = g.reduce((a, p) => a + p.y, 0) / g.length;
         el.setAttribute('class', 'cluster'); el.setAttribute('aria-label', `${g.length} schools near ${g[0].city}. Zoom in`);
         el.innerHTML = `<circle class="halo" cx="${cx}" cy="${cy}" r="${21 * s}"/><circle class="bg" cx="${cx}" cy="${cy}" r="${15 * s}" stroke-width="${2.5 * s}"/><text x="${cx}" y="${cy}" font-size="${14 * s}">${g.length}</text>`;
-        const go = () => { hint?.classList.add('off'); zoomTo(g); };
+        const go = () => { hint?.classList.add('off'); zoomTo(g, 'cluster'); };
         el.addEventListener('click', e => { e.stopPropagation(); go(); });
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-      } else {
-        const p = g[0];
-        el.setAttribute('class', 'pin' + (selected === p ? ' sel' : '')); el.setAttribute('aria-label', `${p.name}, ${p.city}`);
-        el.style.setProperty('--pc', REG[p.reg][1]);
-        el.innerHTML = `<circle class="pulse" cx="${p.x}" cy="${p.y}" r="${9 * s}" style="animation-delay:${(p.i % 6) * .4}s"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${(selected === p ? 11 : 8) * s}" stroke-width="${2.5 * s}"/>`;
-        el.addEventListener('click', e => { e.stopPropagation(); hint?.classList.add('off'); show(p); });
-        el.addEventListener('keydown', e => { if (e.key === 'Enter') show(p); });
-        if (matchMedia('(pointer:fine)').matches) el.addEventListener('pointerenter', () => show(p));
-      }
-      pinG.appendChild(el);
+        pinG.appendChild(el);
+      } else pinG.appendChild(pinEl(g[0], s, g[0].x, g[0].y));
     });
     reset.hidden = vb.w > 999;
+    svg.classList.toggle('zoomed', vb.w < 700);
     if (selected) place(selected);
   }
-  function zoomTo(list, minW = 300) {
-    const xs = list.map(p => p.x), ys = list.map(p => p.y);
+  const MINW = 60; // deepest zoom (svg units shown across the map)
+  function zoomTo(list, minW = 260) {
+    const xs = list.map(p => p.x), ys = list.map(p => p.y), pxW = svg.getBoundingClientRect().width || 600;
     const bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
-    let w = clamp(Math.max(bw * 2.2, bh * 2.2 / .82, minW), 120, 1000), h = w * .82;
-    let x = clamp((Math.max(...xs) + Math.min(...xs)) / 2 - w / 2, 0, 1000 - w), y = clamp((Math.max(...ys) + Math.min(...ys)) / 2 - h / 2, 0, 820 - h);
+    const fit = Math.max(bw * 1.8, bh * 1.8 / .82);
+    let w;
+    if (list.length > 1 && minW === 'cluster') {
+      // zoom until the closest two schools are at least ~52px apart on screen
+      let md = 1e9;
+      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) md = Math.min(md, Math.hypot(list[i].x - list[j].x, list[i].y - list[j].y));
+      w = Math.max(fit, Math.min(md * pxW / 52, vb.w * .6));
+    } else w = Math.max(fit, typeof minW === 'number' ? minW : 260);
+    w = clamp(w, MINW, 1000); const h = w * .82;
+    const x = clamp((Math.max(...xs) + Math.min(...xs)) / 2 - w / 2, 0, 1000 - w), y = clamp((Math.max(...ys) + Math.min(...ys)) / 2 - h / 2, 0, 820 - h);
     animate({ x, y, w, h });
   }
   function animate(to) {
@@ -318,7 +351,8 @@ if (svg && window.MAP) {
   }
   function place(p) {
     const r = svg.getBoundingClientRect(), br = box.getBoundingClientRect();
-    const x = (p.x - vb.x) / vb.w * r.width + (r.left - br.left), y = (p.y - vb.y) / vb.h * r.height + (r.top - br.top);
+    const px = p.sx ?? p.x, py = p.sy ?? p.y;
+    const x = (px - vb.x) / vb.w * r.width + (r.left - br.left), y = (py - vb.y) / vb.h * r.height + (r.top - br.top);
     const half = card.offsetWidth / 2 + 8;
     card.style.left = clamp(x, half, br.width - half) + 'px';
     card.style.top = Math.max(y, card.offsetHeight + 30) + 'px';
@@ -340,7 +374,7 @@ if (svg && window.MAP) {
   $$('.chip', chips).forEach(c => c.addEventListener('click', () => {
     $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === c)); hide(); hint?.classList.add('off');
     const r = c.dataset.r; if (!r) return animate({ ...FULL });
-    zoomTo(pts.filter(p => p.reg === r), 260);
+    zoomTo(pts.filter(p => p.reg === r), 200);
     renderList(r);
   }));
   const list = $('#schoolList');
@@ -430,6 +464,9 @@ if (gal) {
   items.forEach((b, i) => b.addEventListener('click', () => open(i)));
   addEventListener('keydown', e => { if (!lb || lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') open(li + 1); if (e.key === 'ArrowLeft') open(li - 1); });
 }
+
+/* ---------- Back to top ---------- */
+$('#toTop')?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
 /* ---------- WhatsApp hint ---------- */
 setTimeout(() => { const w = $('#waFloat'); if (!w) return; w.classList.add('hint'); setTimeout(() => w.classList.remove('hint'), 4000); }, 5000);

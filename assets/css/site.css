@@ -650,3 +650,56 @@ footer a:hover{color:var(--sun)}
 .team-photos img{height:auto!important;aspect-ratio:4/5}
 .page-hero .team-photos{max-width:380px;justify-self:end;width:100%}
 @media (max-width:900px){.page-hero .team-photos{max-width:250px;justify-self:center;margin-bottom:18px}}
+
+/* ===== v3: polish ===== */
+/* hero school logos: separated on every screen */
+.hero-trust .logos{gap:10px}
+.hero-trust .logos span{margin-left:0!important;width:46px;height:46px}
+.hero-trust .logos span:hover{transform:translateY(-4px) rotate(-6deg)}
+
+/* book that opens on hover */
+.book .cover .inner{perspective:1100px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.book:hover .cover .inner{transform:translateY(-6px)}
+.book .cover img.page{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:4px 10px 10px 4px;box-shadow:0 22px 30px -14px rgba(27,37,80,.55)}
+.book .cover img.front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px 10px 10px 4px;transform-origin:left center;transition:transform .8s cubic-bezier(.25,.8,.25,1),box-shadow .8s;backface-visibility:hidden;z-index:2;box-shadow:0 22px 30px -14px rgba(27,37,80,.6)}
+.book .cover .spine{position:absolute;left:0;top:0;bottom:0;width:7%;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0));border-radius:4px 0 0 4px;z-index:3;pointer-events:none;transition:opacity .4s}
+.book:hover .cover img.front{transform:rotateY(-118deg);box-shadow:-20px 20px 30px -14px rgba(27,37,80,.4)}
+.book:hover .cover .spine{opacity:0}
+@media (hover:none){.book:hover .cover img.front{transform:none}}
+
+/* header: reading progress + playful logo */
+.site-header{position:sticky}
+.read-progress{position:absolute;left:0;right:0;bottom:0;height:4px;overflow:hidden}
+.read-progress i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#19B5BF,#5DBB46,#FFC21A,#FF8A2B,#FF5C8D,#7B5BD6)}
+.logo img{transform-origin:50% 80%}
+.logo:hover img{animation:wobble .7s cubic-bezier(.3,1.6,.6,1)}
+@keyframes wobble{25%{transform:rotate(-5deg) scale(1.05)}55%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+.header-cta{animation:nudge 9s ease-in-out 4s infinite}
+@keyframes nudge{0%,92%,100%{transform:none}94%{transform:rotate(-4deg) scale(1.05)}96%{transform:rotate(4deg) scale(1.05)}98%{transform:rotate(-2deg)}}
+.header-cta:hover{animation:none}
+
+/* footer: bookshelf of age collections */
+.shelf-wrap{padding-top:56px}
+.shelf-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.shelf-head b{font-family:var(--f-display);font-weight:600;font-size:26px;color:#fff}
+.shelf-head span{font-family:var(--f-hand);font-size:21px;color:var(--sun)}
+.bookshelf{display:flex;align-items:flex-end;gap:8px;height:190px;padding:0 10px;border-bottom:12px solid #C99A54;border-radius:0 0 6px 6px;position:relative}
+.bookshelf::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:8px;background:rgba(0,0,0,.25);border-radius:50%;filter:blur(4px)}
+.bookshelf a{flex:0 1 74px;height:var(--h);background:var(--c);border-radius:6px 6px 2px 2px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);position:relative;box-shadow:inset -6px 0 0 rgba(0,0,0,.12),inset 6px 0 0 rgba(255,255,255,.18);transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
+.bookshelf a::before,.bookshelf a::after{content:"";position:absolute;left:12%;right:12%;height:4px;border-radius:2px;background:rgba(27,37,80,.25)}
+.bookshelf a::before{top:12%}.bookshelf a::after{bottom:12%}
+.bookshelf a span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.02em;white-space:nowrap}
+.bookshelf a:hover,.bookshelf a:focus-visible{transform:translateY(-16px) rotate(-3deg);color:var(--ink)}
+.bookshelf a.lean{transform:rotate(12deg);transform-origin:bottom left;margin-left:18px}
+.bookshelf a.lean:hover{transform:rotate(4deg) translateY(-10px)}
+@media (max-width:640px){.bookshelf{height:150px;gap:5px;padding:0 4px}.bookshelf a span{font-size:13.5px}.bookshelf a.lean{margin-left:10px}}
+.foot-grid{padding-top:56px}
+.to-top{display:inline-flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;transition:background .2s,transform .2s}
+.to-top:hover{background:var(--sun);color:var(--ink);transform:translateY(-3px)}
+.to-top svg{width:16px;height:16px}
+/* map: strokes keep their screen size at any zoom; labels hide when zoomed */
+.map-box svg path,.map-box svg rect,.map-box svg circle,.map-box svg line{vector-effect:non-scaling-stroke}
+.pin .dot,.cluster circle.bg{stroke-width:2.5px}
+.land-es,.land-pt{stroke-width:1.5px}
+#map.zoomed .sea-label,#map.zoomed .geo-label{opacity:0}
+.sea-label,.geo-label{transition:opacity .3s}
