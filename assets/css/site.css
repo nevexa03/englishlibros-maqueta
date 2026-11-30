@@ -853,3 +853,24 @@ footer a:hover{color:var(--sun)}
 @media (max-width:1150px){.nav{display:none}.menu-btn{display:grid}.header-actions{margin-left:auto}}
 /* Bigger tap areas for small controls on phones */
 @media (pointer:coarse){.dots button{position:relative}.dots button::after{content:"";position:absolute;inset:-14px -6px}}
+
+/* ===== v5: polish from full desktop + mobile review ===== */
+/* Gallery: fill the holes left by big tiles */
+.gallery{grid-auto-flow:dense}
+/* Best sellers: the inside page only shows when the cover opens; prices line up */
+.book .cover img.page{opacity:0;transition:opacity .25s .1s}
+.book:hover .cover img.page{opacity:1;transition-delay:0s}
+.book h3{min-height:2.4em}
+/* Two yellow sections in a row read as one block: give the book finder its own colour */
+.finder{background:var(--teal-soft)}
+.page-hero + .testi{background:var(--paper)}
+/* Phones: book finder interests two per row, compact logo wall */
+@media (max-width:560px){
+  .f-step .f-opts:has(.big){display:grid;grid-template-columns:1fr 1fr}
+  .f-chip.big{font-size:14px;padding:9px 10px}
+  .logo-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .logo-tile{padding:12px 6px;gap:6px}
+  .logo-tile img{width:48px;height:48px}
+  .logo-tile b{font-size:12px}
+  .logo-tile small{font-size:11px}
+}
