@@ -839,3 +839,10 @@ footer a:hover{color:var(--sun)}
 .stack-hint::after{content:" ⟷";font-family:var(--f-body)}
 .stack-count{font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .stack-ui .btn{margin-left:auto;padding:11px 18px;font-size:15px}
+/* CTA band on phones: keep the floating books clear of the heading */
+@media (max-width:640px){
+  .cta-band .wrap{padding-block:104px 96px}
+  .cta-band .floaty{width:64px}
+  .cta-band .f1{left:16px;top:20px}
+  .cta-band .f2{right:16px;bottom:18px}
+}
