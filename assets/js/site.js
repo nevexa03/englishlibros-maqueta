@@ -14,23 +14,40 @@ const REG = {
 };
 const SCHOOLS = [
   ['International English School of Castellón', 'Castellón', 'iep-castellon', 'val'],
-  ["King's College School La Moraleja", 'Madrid', 'kings', 'madrid'],
+  ["King's College School La Moraleja", 'La Moraleja · Madrid', 'kings', 'madrid'],
   ['St. George Madrid', 'Madrid', 'st-george', 'madrid'],
   ['St. George Barcelona', 'Barcelona', 'st-george', 'cat'],
   ['The British School of Barcelona', 'Sitges · Barcelona', 'bsb', 'cat'],
-  ['Laude San Pedro International College', 'Málaga', 'laude', 'and'],
-  ['Swans International School', 'Marbella', 'swans', 'and'],
+  ['Laude San Pedro International College', 'San Pedro de Alcántara · Málaga', 'laude', 'and'],
+  ['Swans International School', 'Marbella · Málaga', 'swans', 'and'],
   ['Morna International College', 'Ibiza', 'morna', 'bal'],
   ['British School of Córdoba', 'Córdoba', 'cordoba', 'and'],
   ["King's College School Murcia", 'Murcia', 'kings', 'mur'],
-  ['Caxton College', 'Valencia', 'caxton', 'val'],
-  ['Magno International School', 'Elche', 'magno', 'val'],
+  ['Caxton College', 'Puçol · Valencia', 'caxton', 'val'],
+  ['Magno International School', 'Elche · Alicante', 'magno', 'val'],
   ['Nobel Algarve British International School', 'Algarve · Portugal', 'nobel', 'pt'],
   ['British School of Costa Daurada', 'Tarragona', 'costa-daurada', 'cat'],
-  ['Iale International School', 'Valencia', 'iale', 'val'],
-  ['La Devesa School', 'Valencia', 'la-devesa', 'val'],
-  ['Newton College', 'Elche', 'newton', 'val']
+  ['Iale International School', "L'Eliana · Valencia", 'iale', 'val'],
+  ['La Devesa School', 'Elche · Alicante', 'la-devesa', 'val'],
+  ['Newton College', 'Elche · Alicante', 'newton', 'val'],
+  ['Novaschool Sunland International', 'Cártama · Málaga', 'novaschool-sunland', 'and'],
+  ['El Altillo International School', 'Jerez de la Frontera · Cádiz', 'el-altillo', 'and'],
+  ['Sage College', 'Jerez de la Frontera · Cádiz', 'sage-college', 'and'],
+  ['Sotogrande International School', 'Sotogrande · Cádiz', 'sotogrande', 'and'],
+  ['Hamelin-Laie International School', 'Montgat · Barcelona', 'hamelin-laie', 'cat'],
+  ['Richmond International British School', 'Sant Pere de Ribes · Barcelona', 'richmond', 'cat'],
+  ["Elian's British School of La Nucía", 'La Nucía · Alicante', 'elians', 'val'],
+  ['British College La Cañada', 'Paterna · Valencia', 'la-canada', 'val'],
+  ['Cambridge House British International School', 'Rocafort · Valencia', 'cambridge-house', 'val'],
+  ['Littletown CEI', 'Villajoyosa · Alicante', 'littletown', 'val'],
+  ['Lady Elizabeth School', 'Benitachell · Alicante', 'lady-elizabeth', 'val'],
+  ['Green Valley International School', 'Palma · Mallorca', 'green-valley', 'bal'],
+  ['Engage International School', 'Majadahonda · Madrid', 'engage', 'madrid'],
+  ['Colegio Ramón y Cajal', 'Madrid', 'ramon-y-cajal', 'madrid'],
+  ['Colegio Fundación Santamarca', 'Madrid', 'santamarca', 'madrid'],
+  ['Colegio San Ramón y San Antonio', 'Madrid', 'san-ramon', 'madrid']
 ].map(([name, city, logo, reg], i) => ({ name, city, logo, reg, i }));
+const BADGE_ONLY = new Set(['novaschool-sunland', 'el-altillo', 'sage-college', 'sotogrande', 'hamelin-laie', 'elians', 'la-canada', 'cambridge-house', 'littletown', 'lady-elizabeth', 'green-valley', 'engage', 'santamarca', 'san-ramon']);
 const logoSrc = l => `assets/logos/${l}.webp`;
 
 const QUOTES = [
@@ -96,7 +113,7 @@ if (hv && !reduce && matchMedia('(pointer:fine)').matches) {
 /* ---------- Logo marquee ---------- */
 const mq = $('#marquee');
 if (mq) {
-  const seen = new Set(), uniq = SCHOOLS.filter(s => !seen.has(s.logo) && seen.add(s.logo));
+  const seen = new Set(), uniq = SCHOOLS.filter(s => !BADGE_ONLY.has(s.logo) && !seen.has(s.logo) && seen.add(s.logo));
   const html = uniq.map(s => `<figure><img src="${logoSrc(s.logo)}" alt="" loading="lazy"><figcaption>${s.name}</figcaption></figure>`).join('');
   mq.innerHTML = html + html.replace(/<figure>/g, '<figure aria-hidden="true">');
 }
@@ -259,7 +276,7 @@ if (bk) {
 const lw = $('#logoWall');
 if (lw) {
   lw.innerHTML = SCHOOLS.map(s => `<div class="logo-tile rv"><img src="${logoSrc(s.logo)}" alt="" loading="lazy"><b>${s.name}</b><small>${s.city}</small></div>`).join('') +
-    `<div class="logo-tile more rv"><span class="pending">[+63 more]</span><span>Logos coming soon</span></div>`;
+    `<div class="logo-tile more rv"><span class="pending">[+47 more]</span><span>Coming soon</span></div>`;
 }
 
 /* ---------- Partners map: clusters + zoom ---------- */
@@ -267,7 +284,6 @@ const svg = $('#map');
 if (svg && window.MAP) {
   const NS = 'http://www.w3.org/2000/svg', M = window.MAP;
   const pts = SCHOOLS.map((s, i) => ({ ...s, x: M.pins[i].x, y: M.pins[i].y }));
-  pts.forEach(s => { if (s.logo === 'newton') { s.x += 6; s.y += 4; } });
   $('#es').setAttribute('d', M.es); $('#pt').setAttribute('d', M.pt); $('#nb').setAttribute('d', M.nb); $('#can').setAttribute('d', M.can);
   const pinG = $('#pins'), card = $('#mapCard'), box = $('#mapBox'), reset = $('#mapReset'), hint = $('#mapHint');
   const FULL = { x: 0, y: 0, w: 1000, h: 820 };
@@ -620,6 +636,45 @@ if (cork) {
   };
   const closeD = () => { dlg.hidden = true; document.body.style.overflow = ''; };
   const fine = matchMedia('(pointer:fine)').matches;
+  const narrow = matchMedia('(max-width: 700px)');
+  if (narrow.matches) {
+    /* Mobile: a pile of notes. Swipe the top one away and it goes to the back. */
+    cork.classList.add('stack');
+    const els = $$('.note', cork); let order = els.map((_, i) => i);
+    const ui = document.createElement('div'); ui.className = 'stack-ui';
+    ui.innerHTML = `<span class="stack-hint">Swipe the note</span><span class="stack-count" aria-live="polite"></span><button type="button" class="btn sun" id="stackNext">Next note →</button>`;
+    cork.after(ui);
+    const layout = () => {
+      const h = Math.max(...els.map(e => e.offsetHeight));
+      cork.style.height = (h + 70) + 'px';
+      order.forEach((idx, k) => {
+        const e = els[idx];
+        e.style.zIndex = els.length - k;
+        e.style.transform = `translate(${k * 5}px, ${k * 7}px) rotate(${k === 0 ? 0 : [-3, 2.5, -2, 3, -1.5][k % 5]}deg) scale(${1 - Math.min(k, 4) * .025})`;
+        e.style.opacity = k > 3 ? 0 : 1;
+        e.tabIndex = k === 0 ? 0 : -1; e.setAttribute('aria-hidden', k !== 0);
+      });
+      $('.stack-count', ui).textContent = `${order[0] + 1} / ${els.length}`;
+    };
+    const next = dir => {
+      const top = els[order[0]];
+      top.style.transition = 'transform .35s ease, opacity .35s';
+      top.style.transform = `translate(${dir * 130}%, -20px) rotate(${dir * 18}deg)`; top.style.opacity = 0;
+      setTimeout(() => { order.push(order.shift()); top.style.transition = ''; layout(); }, reduce ? 0 : 320);
+    };
+    $('#stackNext').onclick = () => next(1);
+    els.forEach(e => {
+      let sx = null, dx = 0;
+      e.addEventListener('touchstart', ev => { if (e !== els[order[0]]) return; sx = ev.touches[0].clientX; dx = 0; e.style.transition = 'none'; }, { passive: true });
+      e.addEventListener('touchmove', ev => { if (sx === null) return; dx = ev.touches[0].clientX - sx; e.style.transform = `translate(${dx}px, 0) rotate(${dx / 18}deg)`; }, { passive: true });
+      e.addEventListener('touchend', () => {
+        if (sx === null) return; sx = null; e.style.transition = '';
+        if (Math.abs(dx) > 80) { e.dataset.swiped = '1'; next(Math.sign(dx)); setTimeout(() => delete e.dataset.swiped, 400); } else layout();
+      });
+      e.addEventListener('click', ev => { if (e.dataset.swiped || e !== els[order[0]]) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+    });
+    addEventListener('load', layout); layout();
+  }
   let z = 10;
   $$('.note', cork).forEach(n => {
     let sx, sy, ox = 0, oy = 0, moved = false, dragging = false;
