@@ -1,0 +1,19 @@
+MAQUETA ENGLISH LIBROS
+
+Cómo verla:
+1. Descomprime este ZIP (doble clic).
+2. Abre la carpeta "maqueta".
+3. Haz doble clic en "index.html". Se abre en tu navegador.
+4. Desde ahí navega con el menú como en una web normal.
+
+Páginas:
+- index.html ................ Inicio
+- book-fair-experience.html . Book Fair Experience
+- our-partners.html ......... Our Partners (mapa)
+- testimonials.html ......... Testimonials
+- about-us.html ............. About Us
+- contact-us.html ........... Contact Us
+- Shop: enlaza a la tienda actual (no se toca)
+
+Lo marcado en amarillo entre [corchetes] son datos pendientes de Conor.
+Necesita internet para cargar las tipografías.
