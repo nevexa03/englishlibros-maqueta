@@ -456,6 +456,55 @@ if (svg && window.MAP) {
   }
   setVB(); render();
   addEventListener('resize', () => { render(); if (selected) place(selected); });
+
+  /* The book van drives from school to school (Algarve → Andalusia → Madrid → the east coast → Catalonia → the islands) */
+  const routeG = $('#route'), vanG = $('#vanLayer'), replay = $('#vanReplay');
+  if (routeG && vanG) {
+    const ORDER = ['Nobel Algarve', 'Sage College', 'El Altillo', 'Sotogrande', 'Laude San Pedro', 'Swans', 'Novaschool', 'Córdoba',
+      'St. George Madrid', 'Engage', 'San Ramón', 'Santamarca', 'Ramón y Cajal', "King's College School La Moraleja",
+      "King's College School Murcia", 'Newton', 'La Devesa', 'Magno', 'Littletown', "Elian's", 'Lady Elizabeth',
+      'Iale', 'La Cañada', 'Cambridge House', 'Caxton', 'Castellón', 'Costa Daurada', 'Richmond', 'British School of Barcelona',
+      'St. George Barcelona', 'Hamelin', 'Green Valley', 'Morna'];
+    const stops = ORDER.map(n => pts.find(p => p.name.includes(n))).filter(Boolean);
+    // smooth line through every school (Catmull-Rom turned into Bézier curves)
+    let d = `M${stops[0].x},${stops[0].y}`;
+    for (let i = 0; i < stops.length - 1; i++) {
+      const p0 = stops[i - 1] || stops[i], p1 = stops[i], p2 = stops[i + 1], p3 = stops[i + 2] || p2;
+      d += ` C${p1.x + (p2.x - p0.x) / 6},${p1.y + (p2.y - p0.y) / 6} ${p2.x - (p3.x - p1.x) / 6},${p2.y - (p3.y - p1.y) / 6} ${p2.x},${p2.y}`;
+    }
+    routeG.innerHTML = `<path class="route-ghost" d="${d}"/><path class="route-trail" d="${d}"/>`;
+    const trail = $('.route-trail', routeG), RL = trail.getTotalLength();
+    trail.style.strokeDasharray = RL; trail.style.strokeDashoffset = RL;
+    vanG.innerHTML = `<g class="map-van"><rect x="22" y="2" width="9" height="16" rx="2" fill="#FF5C8D"/><rect x="32" y="5" width="8" height="13" rx="2" fill="#5DBB46"/><rect x="41" y="1" width="10" height="17" rx="2" fill="#7B5BD6"/><rect x="52" y="6" width="8" height="12" rx="2" fill="#FF8A2B"/><rect x="16" y="17" width="62" height="4" rx="2" fill="#1B2550"/><path d="M8 26a8 8 0 0 1 8-8h64v46H8Z" fill="#FFC21A" stroke="#1B2550" stroke-width="3"/><path d="M80 30h18c3 0 5.6 1.6 7 4.2l9 16.6c.7 1.3 1 2.7 1 4.2V64H80Z" fill="#FFC21A" stroke="#1B2550" stroke-width="3"/><path d="M86 36h11c1.4 0 2.6.8 3.2 2l5.6 11H86Z" fill="#DDF5F6"/><rect x="4" y="60" width="113" height="8" rx="4" fill="#1B2550"/><circle cx="28" cy="70" r="11" fill="#1B2550"/><circle cx="28" cy="70" r="4.5" fill="#fff"/><circle cx="94" cy="70" r="11" fill="#1B2550"/><circle cx="94" cy="70" r="4.5" fill="#fff"/></g>`;
+    const van = $('.map-van', vanG);
+    let raf, prog = 0, lastX = null, facing = 1;
+    const placeVan = l => {
+      const p = trail.getPointAtLength(l), q = trail.getPointAtLength(Math.min(RL, l + 2));
+      if (Math.abs(q.x - p.x) > .05) facing = q.x >= p.x ? 1 : -1;
+      const sc = (40 / 120) * k();  // about 40px wide on screen at any zoom
+      van.setAttribute('transform', `translate(${p.x - facing * 60 * sc},${p.y - 66 * sc}) scale(${facing * sc},${sc})`);
+      trail.style.strokeDashoffset = RL - l;
+    };
+    const drive = () => {
+      cancelAnimationFrame(raf); replay.hidden = true;
+      if (reduce) { prog = 1; placeVan(RL); return; }
+      const t0 = performance.now(), dur = 11000;
+      const step = t => {
+        prog = Math.min(1, (t - t0) / dur);
+        const e = prog < .5 ? 2 * prog * prog : 1 - Math.pow(-2 * prog + 2, 2) / 2;
+        placeVan(e * RL);
+        if (prog < 1) raf = requestAnimationFrame(step); else replay.hidden = false;
+      };
+      raf = requestAnimationFrame(step);
+    };
+    placeVan(0);
+    replay.addEventListener('click', e => { e.stopPropagation(); drive(); });
+    const vio = new IntersectionObserver(es => { if (es[0].isIntersecting) { vio.disconnect(); setTimeout(drive, 400); } }, { threshold: .45 });
+    vio.observe(box);
+    // keep the van the same size on screen while zooming
+    const keepSize = () => placeVan((prog < 1 ? (prog < .5 ? 2 * prog * prog : 1 - Math.pow(-2 * prog + 2, 2) / 2) : 1) * RL);
+    new MutationObserver(keepSize).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+  }
 }
 
 /* ---------- Full booking form ---------- */
@@ -738,5 +787,93 @@ $$('.simple-form').forEach(f => {
   });
   $$('input,textarea', f).forEach(i => i.addEventListener('input', () => i.closest('.field')?.classList.remove('err')));
 });
+
+/* ---------- Virtual tour of a fair (Book Fair Experience) ---------- */
+const tourImg = $('#tourImg');
+if (tourImg) {
+  const SPOTS = [
+    { x: 70, y: 44, c: '#FF5C8D', t: 'Picture books & board books', a: 'Ages 0–7', d: 'Touch-and-feel, pop-up, sound books and picture books, laid out flat so little ones can see every cover.' },
+    { x: 45, y: 47, c: '#19B5BF', t: 'First readers & chapter books', a: 'Ages 5–11', d: 'Early readers, series pupils love, funny stories and adventures, sorted by reading level.' },
+    { x: 26, y: 52, c: '#7B5BD6', t: 'Teen fiction & non-fiction', a: 'Ages 11+', d: 'Novels, graphic novels, science, history and revision guides for older pupils.' },
+    { x: 8, y: 56, c: '#5DBB46', t: 'Books for teachers', a: 'For staff', d: 'Classroom reads, class sets and books to help teachers plan their English lessons.' },
+    { x: 92, y: 84, c: '#FF8A2B', t: 'Best sellers & new releases', a: 'All ages', d: 'The books everyone is talking about this term, right where pupils walk in.' },
+    { x: 83, y: 17, c: '#FFC21A', t: 'Pay point', a: 'John & Conor', d: 'Pupils and families pay here. We help every child choose, and keep a list for any book we need to order. Payment by <span class="pending">[card or cash]</span>.' }
+  ];
+  tourImg.insertAdjacentHTML('beforeend', SPOTS.map((p, i) => `<button type="button" class="hs" style="left:${p.x}%;top:${p.y}%;--hc:${p.c}" data-i="${i}" aria-label="${p.t}"><span>${i + 1}</span></button>`).join(''));
+  const panel = $('#tourPanel'), dots = $$('.hs', tourImg);
+  let cur = 0;
+  const show = i => {
+    cur = (i + SPOTS.length) % SPOTS.length; const p = SPOTS[cur];
+    dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-pressed', k === cur); });
+    panel.style.setProperty('--hc', p.c);
+    panel.innerHTML = `<span class="tp-num">${cur + 1}<small>/${SPOTS.length}</small></span><span class="tp-age">${p.a}</span><h3>${p.t}</h3><p>${p.d}</p>
+      <div class="tp-nav"><button type="button" class="round" id="tpPrev" aria-label="Previous table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><button type="button" class="round" id="tpNext" aria-label="Next table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
+    panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop');
+    $('#tpPrev').onclick = () => show(cur - 1); $('#tpNext').onclick = () => show(cur + 1);
+  };
+  dots.forEach(d => d.addEventListener('click', () => show(+d.dataset.i)));
+  show(0);
+}
+
+/* ---------- Poster preview (Book Fair Experience) ---------- */
+const poster = $('#posterCard');
+if (poster) {
+  const inSchool = $('#p-school'), inDate = $('#p-date'), inDays = $('#p-days');
+  $('#p-schools').innerHTML = SCHOOLS.map(s => `<option value="${s.name}">`).join('');
+  // default date: the first Monday of next month
+  const d0 = new Date(); d0.setMonth(d0.getMonth() + 1, 1); while (d0.getDay() !== 1) d0.setDate(d0.getDate() + 1);
+  inDate.value = d0.toISOString().slice(0, 10);
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const schoolDays = (start, n) => { const out = [new Date(start)]; const d = new Date(start); while (out.length < n) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) out.push(new Date(d)); } return out; };
+  const fmtRange = () => {
+    if (!inDate.value) return null;
+    const [y, m, dd] = inDate.value.split('-').map(Number), days = schoolDays(new Date(y, m - 1, dd), +inDays.value);
+    const a = days[0], b = days[days.length - 1];
+    if (days.length === 1) return `${a.getDate()} ${MONTHS[a.getMonth()]} ${a.getFullYear()}`;
+    const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const spansWeekend = Math.round((b - a) / 864e5) + 1 > days.length;  // the fair skips a weekend
+    if (spansWeekend) return `${WD[a.getDay()]} ${a.getDate()}${a.getMonth() !== b.getMonth() ? ' ' + MONTHS[a.getMonth()].slice(0, 3) : ''} – ${WD[b.getDay()]} ${b.getDate()} ${MONTHS[b.getMonth()]} ${b.getFullYear()}`;
+    if (a.getMonth() === b.getMonth()) return `${a.getDate()}–${b.getDate()} ${MONTHS[a.getMonth()]} ${a.getFullYear()}`;
+    return `${a.getDate()} ${MONTHS[a.getMonth()].slice(0, 3)} – ${b.getDate()} ${MONTHS[b.getMonth()].slice(0, 3)} ${b.getFullYear()}`;
+  };
+  // decorative QR-style pattern (the real poster carries a working QR code to the school's shop page)
+  const qr = seed => {
+    let h = 2166136261; for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    const N = 17, cells = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const fin = (r < 5 && c < 5) || (r < 5 && c > N - 6) || (r > N - 6 && c < 5);
+      let on;
+      if (fin) { const rr = r < 5 ? r : r - (N - 5), cc = c < 5 ? c : c - (N - 5); on = rr === 0 || rr === 4 || cc === 0 || cc === 4 || (rr === 2 && cc === 2); }
+      else { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; on = (h >>> 0) % 100 < 46; }
+      cells.push(`<b${on ? ' class="on"' : ''}></b>`);
+    }
+    $('#pstQr').innerHTML = cells.join('');
+  };
+  const update = () => {
+    const name = inSchool.value.trim();
+    $('#pstSchool').textContent = name || 'Your School';
+    poster.style.setProperty('--len', Math.max(10, (name || 'Your School').length));
+    $('#pstDate span').textContent = fmtRange() || 'Pick your dates';
+    const match = SCHOOLS.find(s => s.name.toLowerCase() === name.toLowerCase());
+    const lg = $('#pstLogo'); if (match) { lg.src = logoSrc(match.logo); lg.hidden = false; } else lg.hidden = true;
+    qr(name + inDate.value);
+    poster.classList.remove('bump'); void poster.offsetWidth; poster.classList.add('bump');
+  };
+  [inSchool, inDate, inDays].forEach(el => el.addEventListener('input', update));
+  $$('#pSwatches button').forEach(b => b.addEventListener('click', () => {
+    $$('#pSwatches button').forEach(x => x.setAttribute('aria-checked', x === b));
+    poster.style.setProperty('--pc', b.dataset.c); poster.style.setProperty('--pink', b.dataset.ink);
+    poster.dataset.dark = b.dataset.ink === '#FFFFFF' ? '1' : '';
+  }));
+  $('#posterBook').addEventListener('click', () => {
+    const name = inSchool.value.trim(), f = $('#f-school'); if (f && name) f.value = name;
+    if (inDate.value) {
+      const m = MONTHS[+inDate.value.split('-')[1] - 1], sel = $('#f-month'); if (sel) sel.value = ['July', 'August'].includes(m) ? '' : m;
+      const msg = $('#f-msg'); if (msg) msg.value = (`Preferred dates: ${fmtRange()}. ` + msg.value.replace(/^Preferred dates: [^.]+\. ?/, '')).trim();
+      setMonthBanner(fmtRange(), name || '');
+    }
+  });
+  update();
+}
 
 observeReveal();

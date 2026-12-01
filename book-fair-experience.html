@@ -134,34 +134,18 @@
   </div>
 </section>
 
-<section class="section calc" id="calc">
+<section class="section tour" id="tour">
   <div class="wrap">
-    <div style="display:grid;gap:20px">
-      <span class="eyebrow">Why schools invite us back</span>
-      <h2 class="h2">Every fair fills your library.</h2>
-      <p class="lead">Your school earns free books from every fair, so the more your pupils read, the bigger your library grows. Move the slider to see what a fair could mean for you.</p>
-      <ul class="checks" style="color:#fff">
-        <li>Zero work for teachers: we set up, run and pack away</li>
-        <li>Books for every age, from 0 to 13+, and for teachers</li>
-        <li>Many schools book us 2 or 3 times a year</li>
-      </ul>
+    <div class="sec-head">
+      <span class="eyebrow">Step inside</span>
+      <h2 class="h2">Take a look around a fair.</h2>
+      <p class="lead">This is a real English Libros fair, set up in a school hall. Tap the dots to see what's on each table.</p>
     </div>
-    <div class="calc-card">
-      <div class="calc-q"><label for="pupils">How many pupils does your school have?</label><output id="pupilsOut" for="pupils">500 pupils</output></div>
-      <input class="range" type="range" id="pupils" min="100" max="1500" step="50" value="500">
-      <div class="ticks" aria-hidden="true"><span>100</span><span>500</span><span>1,000</span><span>1,500</span></div>
-      <div class="fairs-pick" id="fairsPick" role="group" aria-label="Fairs per year"><span>Fairs per year:</span>
-        <button type="button" class="chip" data-f="1" aria-pressed="false">1</button>
-        <button type="button" class="chip" data-f="2" aria-pressed="true">2</button>
-        <button type="button" class="chip" data-f="3" aria-pressed="false">3</button>
+    <div class="tour-grid">
+      <div class="tour-img" id="tourImg">
+        <img src="assets/img/fair-hall.webp" alt="A school hall set up for an English Libros book fair, seen from above" width="1200" height="860" loading="lazy">
       </div>
-      <div class="calc-out" aria-live="polite">
-        <div class="calc-num"><b id="booksNum">72</b><span>free books for your library, per fair</span></div>
-        <div class="calc-shelf" id="calcShelf" aria-hidden="true"></div>
-        <p class="calc-year">That's about <b id="booksYear">144</b> new books a year.</p>
-      </div>
-      <a class="btn" href="#book" id="calcCta" style="justify-self:start">Book a fair for my school</a>
-      <p class="calc-note"><span class="pending">[Example figures]</span> Based on an estimated share of sales. We'll update it with English Libros' real percentage.</p>
+      <div class="tour-panel" id="tourPanel" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -242,6 +226,54 @@
     <div class="cal-wrap">
       <div class="cal-grid" id="calGrid" role="group" aria-label="Months of the school year"></div>
       <div class="cal-panel" id="calPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section poster-sec" id="poster">
+  <div class="wrap poster-grid">
+    <div class="poster-controls">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow e-pink">Your fair, your poster</span>
+        <h2 class="h2">See your school's book fair poster.</h2>
+        <p class="lead">Type your school's name and pick your dates. Every school gets printed posters like this one to put up before the fair.</p>
+      </div>
+      <div class="field"><label for="p-school">School name</label><input id="p-school" list="p-schools" placeholder="e.g. Caxton College" autocomplete="organization" maxlength="60"><datalist id="p-schools"></datalist></div>
+      <div class="row2">
+        <div class="field"><label for="p-date">First day of the fair</label><input id="p-date" type="date"></div>
+        <div class="field"><label for="p-days">How many days?</label>
+          <select id="p-days"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option></select></div>
+      </div>
+      <div class="field"><span class="lbl">Poster colour</span>
+        <div class="swatches" id="pSwatches" role="radiogroup" aria-label="Poster colour">
+          <button type="button" role="radio" aria-checked="true" data-c="#19B5BF" data-ink="#1B2550" style="--sw:#19B5BF" aria-label="Turquoise"></button>
+          <button type="button" role="radio" aria-checked="false" data-c="#FF5C8D" data-ink="#1B2550" style="--sw:#FF5C8D" aria-label="Pink"></button>
+          <button type="button" role="radio" aria-checked="false" data-c="#FFC21A" data-ink="#1B2550" style="--sw:#FFC21A" aria-label="Yellow"></button>
+          <button type="button" role="radio" aria-checked="false" data-c="#5DBB46" data-ink="#1B2550" style="--sw:#5DBB46" aria-label="Green"></button>
+          <button type="button" role="radio" aria-checked="false" data-c="#1B2550" data-ink="#FFFFFF" style="--sw:#1B2550" aria-label="Navy"></button>
+        </div></div>
+      <a class="btn" href="#book" id="posterBook">Book this fair <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="poster-stage">
+      <div class="poster" id="posterCard" aria-label="Poster preview">
+        <div class="pst-top"><img src="assets/img/logo.webp" alt="English Libros"></div>
+        <p class="pst-kicker">English</p>
+        <p class="pst-title">Book Fair</p>
+        <p class="pst-at">at</p>
+        <p class="pst-school" id="pstSchool">Your School</p>
+        <p class="pst-date" id="pstDate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Pick your dates</span></p>
+        <div class="pst-books" aria-hidden="true">
+          <img src="assets/books/roar-with-zog-magical-sound-book-1.webp" alt="">
+          <img src="assets/books/the-gloriumptious-worlds-of-roald-dahl-1.webp" alt="">
+          <img src="assets/books/harry-potter-hogwarts-a-movie-scrapbook-1.webp" alt="">
+        </div>
+        <p class="pst-tags">Thousands of English books · Ages 0 to 13+ · Books for teachers</p>
+        <div class="pst-foot">
+          <img class="pst-logo" id="pstLogo" alt="" hidden>
+          <span class="pst-hand">Bring your family!</span>
+          <span class="pst-qr"><i id="pstQr" aria-hidden="true"></i><small>Shop online</small></span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
