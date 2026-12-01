@@ -208,8 +208,8 @@ if (calc) {
     fairs = +c.dataset.f; $$('#fairsPick .chip', calc).forEach(x => x.setAttribute('aria-pressed', x === c)); render();
   }));
   $('#calcCta', calc)?.addEventListener('click', () => {
-    const v = +range.value, sel = $('#q-pupils');
-    if (sel) sel.value = v < 200 ? 'Under 200' : v <= 500 ? '200–500' : v <= 1000 ? '500–1,000' : 'Over 1,000';
+    const v = +range.value, band = v < 200 ? 'Under 200' : v <= 500 ? '200–500' : v <= 1000 ? '500–1,000' : 'Over 1,000';
+    ['#q-pupils', '#f-pupils'].forEach(id => { const sel = $(id); if (sel) sel.value = band; });
   });
   addEventListener('resize', render);
   render();

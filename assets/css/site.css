@@ -913,3 +913,11 @@ footer a:hover{color:var(--sun)}
   .gallery.collapsed button:nth-child(n+5){display:none}
   .gallery.collapsed + .gallery-more{display:flex}
 }
+
+/* Bento without the library card: two on top, one full width below */
+.bento{grid-auto-flow:dense}
+.bento .b1{grid-column:span 4}
+.bento .b4{grid-column:span 2}
+.bento .b3{grid-column:1/-1}
+@media (max-width:1080px){.bento .b1,.bento .b4{grid-column:span 3}}
+@media (max-width:640px){.bento .b1,.bento .b3,.bento .b4{grid-column:auto}}
