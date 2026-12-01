@@ -456,55 +456,6 @@ if (svg && window.MAP) {
   }
   setVB(); render();
   addEventListener('resize', () => { render(); if (selected) place(selected); });
-
-  /* The book van drives from school to school (Algarve → Andalusia → Madrid → the east coast → Catalonia → the islands) */
-  const routeG = $('#route'), vanG = $('#vanLayer'), replay = $('#vanReplay');
-  if (routeG && vanG) {
-    const ORDER = ['Nobel Algarve', 'Sage College', 'El Altillo', 'Sotogrande', 'Laude San Pedro', 'Swans', 'Novaschool', 'Córdoba',
-      'St. George Madrid', 'Engage', 'San Ramón', 'Santamarca', 'Ramón y Cajal', "King's College School La Moraleja",
-      "King's College School Murcia", 'Newton', 'La Devesa', 'Magno', 'Littletown', "Elian's", 'Lady Elizabeth',
-      'Iale', 'La Cañada', 'Cambridge House', 'Caxton', 'Castellón', 'Costa Daurada', 'Richmond', 'British School of Barcelona',
-      'St. George Barcelona', 'Hamelin', 'Green Valley', 'Morna'];
-    const stops = ORDER.map(n => pts.find(p => p.name.includes(n))).filter(Boolean);
-    // smooth line through every school (Catmull-Rom turned into Bézier curves)
-    let d = `M${stops[0].x},${stops[0].y}`;
-    for (let i = 0; i < stops.length - 1; i++) {
-      const p0 = stops[i - 1] || stops[i], p1 = stops[i], p2 = stops[i + 1], p3 = stops[i + 2] || p2;
-      d += ` C${p1.x + (p2.x - p0.x) / 6},${p1.y + (p2.y - p0.y) / 6} ${p2.x - (p3.x - p1.x) / 6},${p2.y - (p3.y - p1.y) / 6} ${p2.x},${p2.y}`;
-    }
-    routeG.innerHTML = `<path class="route-ghost" d="${d}"/><path class="route-trail" d="${d}"/>`;
-    const trail = $('.route-trail', routeG), RL = trail.getTotalLength();
-    trail.style.strokeDasharray = RL; trail.style.strokeDashoffset = RL;
-    vanG.innerHTML = `<g class="map-van"><rect x="22" y="2" width="9" height="16" rx="2" fill="#FF5C8D"/><rect x="32" y="5" width="8" height="13" rx="2" fill="#5DBB46"/><rect x="41" y="1" width="10" height="17" rx="2" fill="#7B5BD6"/><rect x="52" y="6" width="8" height="12" rx="2" fill="#FF8A2B"/><rect x="16" y="17" width="62" height="4" rx="2" fill="#1B2550"/><path d="M8 26a8 8 0 0 1 8-8h64v46H8Z" fill="#FFC21A" stroke="#1B2550" stroke-width="3"/><path d="M80 30h18c3 0 5.6 1.6 7 4.2l9 16.6c.7 1.3 1 2.7 1 4.2V64H80Z" fill="#FFC21A" stroke="#1B2550" stroke-width="3"/><path d="M86 36h11c1.4 0 2.6.8 3.2 2l5.6 11H86Z" fill="#DDF5F6"/><rect x="4" y="60" width="113" height="8" rx="4" fill="#1B2550"/><circle cx="28" cy="70" r="11" fill="#1B2550"/><circle cx="28" cy="70" r="4.5" fill="#fff"/><circle cx="94" cy="70" r="11" fill="#1B2550"/><circle cx="94" cy="70" r="4.5" fill="#fff"/></g>`;
-    const van = $('.map-van', vanG);
-    let raf, prog = 0, lastX = null, facing = 1;
-    const placeVan = l => {
-      const p = trail.getPointAtLength(l), q = trail.getPointAtLength(Math.min(RL, l + 2));
-      if (Math.abs(q.x - p.x) > .05) facing = q.x >= p.x ? 1 : -1;
-      const sc = (40 / 120) * k();  // about 40px wide on screen at any zoom
-      van.setAttribute('transform', `translate(${p.x - facing * 60 * sc},${p.y - 66 * sc}) scale(${facing * sc},${sc})`);
-      trail.style.strokeDashoffset = RL - l;
-    };
-    const drive = () => {
-      cancelAnimationFrame(raf); replay.hidden = true;
-      if (reduce) { prog = 1; placeVan(RL); return; }
-      const t0 = performance.now(), dur = 11000;
-      const step = t => {
-        prog = Math.min(1, (t - t0) / dur);
-        const e = prog < .5 ? 2 * prog * prog : 1 - Math.pow(-2 * prog + 2, 2) / 2;
-        placeVan(e * RL);
-        if (prog < 1) raf = requestAnimationFrame(step); else replay.hidden = false;
-      };
-      raf = requestAnimationFrame(step);
-    };
-    placeVan(0);
-    replay.addEventListener('click', e => { e.stopPropagation(); drive(); });
-    const vio = new IntersectionObserver(es => { if (es[0].isIntersecting) { vio.disconnect(); setTimeout(drive, 400); } }, { threshold: .45 });
-    vio.observe(box);
-    // keep the van the same size on screen while zooming
-    const keepSize = () => placeVan((prog < 1 ? (prog < .5 ? 2 * prog * prog : 1 - Math.pow(-2 * prog + 2, 2) / 2) : 1) * RL);
-    new MutationObserver(keepSize).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
-  }
 }
 
 /* ---------- Full booking form ---------- */

@@ -1030,3 +1030,13 @@ footer .foot-h{font-family:var(--f-display);font-weight:600;color:#fff;font-size
 .pst-logo{width:15cqi;height:15cqi}
 .pst-hand{font-size:7cqi}
 .pst-qr i{width:17cqi;height:17cqi}
+
+/* Poster: inner margins relative to the poster itself, so it looks the same at any screen size */
+.poster{padding:5% 6% 4.5%}
+@media (min-width:901px){.poster{width:min(100%,420px)}}
+/* Poster: keep the date visible above the books */
+.pst-date{position:relative;z-index:3}
+.pst-books{height:34cqi;width:78cqi;margin-block:5cqi 0}
+.pst-books img{width:29cqi}
+.pst-books img:nth-child(2){left:24.5cqi;bottom:3cqi}
+.pst-tags{margin-block:4cqi auto}
