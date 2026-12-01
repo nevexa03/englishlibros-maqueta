@@ -139,17 +139,27 @@ if (stage) {
     road.setAttribute('viewBox', `0 0 ${W} ${H}`); road.setAttribute('width', W); road.setAttribute('height', H);
     const start = wide ? [0, 78] : [32, 0], end = wide ? [W, 78] : [32, H];
     const all = [start, ...pts, end];
-    let d = `M${start[0]},${start[1]}`;
+    // build the road one segment at a time and add up the real lengths, so each stop's
+    // position along the road is exact without sampling the whole path hundreds of times
+    const segs = [];
     for (let i = 1; i < all.length; i++) {
       const [x0, y0] = all[i - 1], [x1, y1] = all[i], s = i % 2 ? 1 : -1;
-      d += wide ? ` C${x0 + (x1 - x0) / 2},${y0 - 44 * s} ${x1 - (x1 - x0) / 2},${y1 + 44 * s} ${x1},${y1}`
-                : ` C${x0 + 20 * s},${y0 + (y1 - y0) / 2} ${x1 - 20 * s},${y1 - (y1 - y0) / 2} ${x1},${y1}`;
+      segs.push(wide ? ` C${x0 + (x1 - x0) / 2},${y0 - 44 * s} ${x1 - (x1 - x0) / 2},${y1 + 44 * s} ${x1},${y1}`
+                     : ` C${x0 + 20 * s},${y0 + (y1 - y0) / 2} ${x1 - 20 * s},${y1 - (y1 - y0) / 2} ${x1},${y1}`);
     }
+    const d = `M${start[0]},${start[1]}` + segs.join('');
     road.innerHTML = `<path class="base" d="${d}"/><path class="done" d="${d}"/><path class="lane" d="${d}"/>` +
       pts.map((p, i) => `<g class="stop" style="--c:${getComputedStyle(cards[i]).getPropertyValue('--c')}"><circle cx="${p[0]}" cy="${p[1]}" r="${wide ? 22 : 17}"/><text x="${p[0]}" y="${p[1]}">${i + 1}</text></g>`).join('');
     path = $('.base', road); done = $('.done', road); L = path.getTotalLength();
     done.style.strokeDasharray = L;
-    stopLen = pts.map(p => { let best = 0, bd = 1e9; for (let k = 0; k <= 300; k++) { const l = L * k / 300, q = path.getPointAtLength(l), dd = (q.x - p[0]) ** 2 + (q.y - p[1]) ** 2; if (dd < bd) { bd = dd; best = l; } } return best; });
+    const probe = document.createElementNS(NS, 'path'); road.appendChild(probe);
+    let acc = 0; stopLen = [];
+    segs.forEach((seg, i) => {
+      const [x0, y0] = all[i];
+      probe.setAttribute('d', `M${x0},${y0}` + seg); acc += probe.getTotalLength();
+      if (i < pts.length) stopLen.push(acc);
+    });
+    probe.remove();
     update();
   }
   function progress() {
@@ -176,7 +186,8 @@ if (stage) {
   }
   cards.forEach((c, i) => c.addEventListener('click', () => tweenTo(stopLen[i])));
   addEventListener('scroll', () => { override = null; update(); }, { passive: true });
-  addEventListener('resize', layout);
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; layout(); } });
   addEventListener('load', layout);
   layout();
 }
