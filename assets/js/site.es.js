@@ -532,7 +532,7 @@ if (gal) {
       $('.lb-x', lb).onclick = close; $('.lb-p', lb).onclick = () => open(li - 1); $('.lb-n', lb).onclick = () => open(li + 1);
       lb.addEventListener('click', e => { if (e.target === lb) close(); });
     }
-    lb.hidden = false; $('img', lb).src = img.src; $('img', lb).alt = img.alt; document.body.style.overflow = 'hidden'; $('.lb-x', lb).focus();
+    lb.hidden = false; $('img', lb).src = img.src.replace(/-(600|1000)\.webp$/, '.webp'); $('img', lb).alt = img.alt; document.body.style.overflow = 'hidden'; $('.lb-x', lb).focus();
   };
   const close = () => { lb.hidden = true; document.body.style.overflow = ''; items[li].focus(); };
   items.forEach((b, i) => b.addEventListener('click', () => open(i)));

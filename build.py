@@ -17,6 +17,21 @@ def expand(html, depth=0):
         return expand(body, depth + 1)
     return re.sub(r'\{\{> ([a-z\-]+)\}\}', rep, html)
 
+
+def responsive(page):
+    """Give every large photo 600/1000/full-size versions so each screen downloads only what it needs."""
+    def rep(m):
+        tag, name = m.group(0), m.group(1)
+        if 'srcset=' in tag or not os.path.exists(os.path.join(ROOT, 'assets', 'img', name + '-600.webp')):
+            return tag
+        from PIL import Image
+        w = Image.open(os.path.join(ROOT, 'assets', 'img', name + '.webp')).width
+        # tiles in grids are shown small; heroes and single photos up to half the screen
+        sizes = '(max-width: 700px) 60vw, 34vw'
+        srcset = f'assets/img/{name}-600.webp 600w, assets/img/{name}-1000.webp 1000w, assets/img/{name}.webp {w}w'
+        return tag.replace(f'src="assets/img/{name}.webp"', f'src="assets/img/{name}-1000.webp" srcset="{srcset}" sizes="{sizes}"', 1)
+    return re.sub(r'<img [^>]*src="assets/img/([a-z0-9\-]+)\.webp"[^>]*>', rep, page)
+
 ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'content')
 MISSING = set()
 def translate(page):
@@ -56,6 +71,7 @@ for fn in sorted(os.listdir(S('pages'))):
     html = re.sub(r'\{\{([a-z\-]+)\}\}', lambda m: vars[m.group(1)], html)
     left = re.findall(r'\{\{[^}]*\}\}', html)
     assert not left, (fn, left)
+    html = responsive(html)
     open(os.path.join(ROOT, fn), 'w', encoding='utf-8').write(html)
     print('built', fn, len(html))
 
@@ -66,11 +82,13 @@ for fn in sorted(os.listdir(S('pages'))):
         vars_es = dict(vars, **json.loads(meta_es))
         html_es = read(S('partials', 'top.html')) + expand(body_es + tail) + read(S('partials', 'bottom.html'))
         html = re.sub(r'\{\{([a-z\-]+)\}\}', lambda m: vars_es[m.group(1)], html_es)
+    html = responsive(html)
     es = translate(html)
     es = es.replace('<html lang="en">', '<html lang="es">', 1)
     es = es.replace(f'href="es/{fn}" hreflang="es"', f'href="{fn}" hreflang="es"').replace(f'href="{fn}" hreflang="en"', f'href="../{fn}" hreflang="en"')
     es = es.replace(' hreflang="en" aria-current="true"', ' hreflang="en"').replace(' hreflang="es">ES', ' hreflang="es" aria-current="true">ES')
     es = re.sub(r'(src|href|poster)="assets/', r'\1="../assets/', es)
+    es = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + m.group(1).replace('assets/', '../assets/') + '"', es)
     es = es.replace('assets/js/site.js', 'assets/js/site.es.js')
     es = es.replace("I%27d%20like%20to%20organise%20a%20book%20fair%20at%20my%20school.", "me%20gustar%C3%ADa%20organizar%20una%20feria%20del%20libro%20en%20mi%20colegio.").replace("Hi%20Conor%2C%20", "Hola%20Conor%2C%20")
     os.makedirs(os.path.join(ROOT, 'es'), exist_ok=True)
