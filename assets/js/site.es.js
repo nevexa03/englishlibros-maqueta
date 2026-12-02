@@ -79,7 +79,7 @@ const onScroll = () => {
   const bar = document.getElementById('mBar');
   if (bar) {
     // show after the first screen; hide while a booking form is in view so it never covers it
-    const forms = [...document.querySelectorAll('#quick, #book, #chooser')];
+    const forms = [...document.querySelectorAll('#quick, #book, #chooser, #mapBox')];
     const formInView = forms.some(f => { const r = f.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; });
     bar.classList.toggle('show', scrollY > 320 && !formInView);
   }
@@ -418,7 +418,7 @@ if (svg && window.MAP) {
   $$('.chip', chips).forEach(c => c.addEventListener('click', () => {
     $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === c)); hide(); hint?.classList.add('off');
     const r = c.dataset.r; if (!r) return animate({ ...FULL });
-    zoomTo(pts.filter(p => p.reg === r), 200);
+    { const g = pts.filter(p => p.reg === r); zoomTo(g, g.length > 1 ? 'cluster' : 200); }
     renderList(r);
   }));
   const list = $('#schoolList');
