@@ -1040,3 +1040,15 @@ footer .foot-h{font-family:var(--f-display);font-weight:600;color:#fff;font-size
 .pst-books img{width:29cqi}
 .pst-books img:nth-child(2){left:24.5cqi;bottom:3cqi}
 .pst-tags{margin-block:4cqi auto}
+
+/* Language switcher */
+.lang-sw{display:flex;background:var(--mist);border-radius:999px;padding:3px;gap:2px}
+.lang-sw a{font-weight:800;font-size:13px;text-decoration:none;color:var(--ink-2);padding:6px 10px;border-radius:999px;line-height:1;transition:background .2s,color .2s}
+.lang-sw a:hover{color:var(--ink)}
+.lang-sw a[aria-current]{background:var(--ink);color:#fff}
+.lang-sw--menu{background:rgba(255,255,255,.12);margin-left:auto;margin-right:12px}
+.lang-sw--menu a{color:#fff;font-size:15px;padding:8px 14px}
+.lang-sw--menu a[aria-current]{background:var(--sun);color:var(--ink)}
+@media (max-width:420px){.lang-sw a{padding:6px 8px;font-size:12px}}
+/* Spanish headlines run longer */
+html[lang="es"] .hero h1{font-size:clamp(40px,5.3vw,70px)}

@@ -1,5 +1,8 @@
 """Builds the static mockup pages from src/ (partials, snippets, pages)."""
-import json, re, os
+import json, re, os, html as H
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src'))
+from i18n_es import TR, JS
 ROOT = os.path.dirname(os.path.abspath(__file__))
 S = lambda *p: os.path.join(ROOT, 'src', *p)
 read = lambda p: open(p, encoding='utf-8').read()
@@ -14,13 +17,38 @@ def expand(html, depth=0):
         return expand(body, depth + 1)
     return re.sub(r'\{\{> ([a-z\-]+)\}\}', rep, html)
 
+ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'content')
+MISSING = set()
+def translate(page):
+    """Replace whole text nodes and whole attribute values that have a Spanish translation."""
+    out, pos, skip = [], 0, 0
+    for m in re.finditer(r'<[^>]+>', page):
+        out.append(tr_text(page[pos:m.start()]) if not skip else page[pos:m.start()])
+        tag = m.group(0); low = tag.lower()
+        if re.match(r'<(script|style)\b', low): skip += 1
+        elif re.match(r'</(script|style)\b', low): skip -= 1
+        else:
+            tag = re.sub(r'\b(' + '|'.join(ATTRS) + r')="([^"]*)"', lambda a: a.group(1) + '="' + H.escape(TR.get(H.unescape(a.group(2)), H.unescape(a.group(2))), quote=True) + '"', tag)
+        out.append(tag); pos = m.end()
+    out.append(page[pos:])
+    return ''.join(out)
+def tr_text(seg):
+    core = seg.strip()
+    if not core: return seg
+    key = H.unescape(core)
+    if key in TR:
+        return seg[:len(seg) - len(seg.lstrip())] + H.escape(TR[key], quote=False) + seg[len(seg.rstrip()):]
+    if re.search('[A-Za-z]{3}', key): MISSING.add(key)
+    return seg
+
 for fn in sorted(os.listdir(S('pages'))):
     raw = read(S('pages', fn))
     meta_line, body = raw.split('\n', 1)
     meta = json.loads(meta_line)
     tail = '' if meta['nav'] == 'home' else '{{> cta}}'
     html = read(S('partials', 'top.html')) + expand(body + tail) + read(S('partials', 'bottom.html'))
-    vars = {'nav': meta['nav'], 'title': meta['title'], 'desc': meta['desc'], 'page-es': meta['page-es'],
+    vars = {'lang-en': fn, 'lang-es': 'es/' + fn, 'cur-en': ' aria-current="true"', 'cur-es': '',
+            'nav': meta['nav'], 'title': meta['title'], 'desc': meta['desc'], 'page-es': meta['page-es'],
             'cta-title': meta.get('cta-title', ''), 'testi-link': meta.get('testi-link', ''),
             'extra-scripts': '<script src="assets/js/map-data.js"></script>\n' if meta['nav'] == 'partners' else ''}
     for k in ['bfe', 'partners', 'testimonials', 'about', 'contact']:
@@ -30,3 +58,27 @@ for fn in sorted(os.listdir(S('pages'))):
     assert not left, (fn, left)
     open(os.path.join(ROOT, fn), 'w', encoding='utf-8').write(html)
     print('built', fn, len(html))
+
+    # ---- Spanish version ----
+    es = translate(html)
+    es = es.replace('<html lang="en">', '<html lang="es">', 1)
+    es = es.replace(f'href="es/{fn}" hreflang="es"', f'href="{fn}" hreflang="es"').replace(f'href="{fn}" hreflang="en"', f'href="../{fn}" hreflang="en"')
+    es = es.replace(' hreflang="en" aria-current="true"', ' hreflang="en"').replace(' hreflang="es">ES', ' hreflang="es" aria-current="true">ES')
+    es = re.sub(r'(src|href)="assets/', r'\1="../assets/', es)
+    es = es.replace('assets/js/site.js', 'assets/js/site.es.js')
+    es = es.replace("I%27d%20like%20to%20organise%20a%20book%20fair%20at%20my%20school.", "me%20gustar%C3%ADa%20organizar%20una%20feria%20del%20libro%20en%20mi%20colegio.").replace("Hi%20Conor%2C%20", "Hola%20Conor%2C%20")
+    os.makedirs(os.path.join(ROOT, 'es'), exist_ok=True)
+    open(os.path.join(ROOT, 'es', fn), 'w', encoding='utf-8').write(es)
+
+# Spanish copy of the shared script
+js = read(os.path.join(ROOT, 'assets', 'js', 'site.js'))
+for a, z in JS:
+    assert a in js, ('JS string not found', a[:60])
+    js = js.replace(a, z)
+js = js.replace('`assets/', '`../assets/').replace('"assets/', '"../assets/').replace("'assets/", "'../assets/")
+open(os.path.join(ROOT, 'assets', 'js', 'site.es.js'), 'w', encoding='utf-8').write(js)
+print('built Spanish pages and site.es.js')
+
+if MISSING:
+    print('untranslated texts kept as they are:', len(MISSING))
+    open(os.path.join(ROOT, 'src', 'i18n_missing.txt'), 'w').write('\n'.join(sorted(MISSING)))
