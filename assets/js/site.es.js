@@ -51,21 +51,21 @@ const BADGE_ONLY = new Set([]); // schools still showing an initials badge inste
 const logoSrc = l => `../assets/logos/${l}.webp`;
 
 const QUOTES = [
-  { short: "English Libros have been visiting our school for the last 3 years and there is always a buzz of excitement before, after and during their arrival. They have become a big part of our yearly calendar.",
-    full: "English Libros have been visiting our school for the last 3 years and there is always a buzz of excitement before, after and during their arrival. They provide a wide range of books for children of all ages and always help the children find books that interest and engage them. John and Conor are attentive to the students' needs and have a lovely manner with the children, happily answering endless questions. They have become a big part of our yearly calendar and we look forward to their visits.",
-    n: 'Gilly Clifford', r: 'Head of English', s: 'The British School of Barcelona (Sitges)', l: 'bsb', c: '#FF5C8D' },
-  { short: "Twice a year, we eagerly welcome John and his family to Morna. His thoughtfully curated selection engages every reader, from nursery to teens. We can't wait for his next visit!",
-    full: "Twice a year, we eagerly welcome John and his family from English Libros to Morna International College in Ibiza. John's visits are always a highlight for our students, as he brings an exciting collection of books that cater to all ages, from nursery to teens. The opportunity to explore and flick through the pages of a real book still sparks joy and inspires a love for reading in our children. His thoughtfully curated selection engages every reader, ensuring there's something special for everyone. We can't wait for his next visit!",
-    n: 'Fiona Robertson', r: 'Head of Primary', s: 'Morna International College, Ibiza', l: 'morna', c: '#5DBB46' },
-  { short: "Students left with books in hand and a renewed enthusiasm for reading in English. We wish to thank John and Conor for making everything run so smoothly.",
-    full: "The fair concluded with a collective sense of accomplishment and inspiration, as students left with books in hand and a renewed enthusiasm for reading in English. We wish to thank John and Conor from English Libros for making everything run so smoothly. The event served as a powerful reminder of the importance of nurturing literacy, not just for academic success, but for the sheer pleasure and empowerment that comes with it.",
-    n: "Paul O'Neil", r: 'Teacher', s: 'La Devesa School', l: 'la-devesa', c: '#19B5BF' },
-  { short: "When we start to put up posters, the children's excitement grows with anticipation. We are very lucky that they visit us 3 times a year! Thanks John & Conor!",
-    full: "After the pandemic, we wondered how we would be able to provide our children with a quality and extensive range of English texts, but then we found English Libros! John and Conor not only bring a wide ranging selection of books, but also work with our children with smiles on their faces and show genuine enjoyment in what they do! When we start to put up posters to advertise, the children's excitement grows with anticipation with all the new books! We are very lucky that they have the time to visit us 3 times a year! Thanks John & Conor!",
-    n: 'Brad Walmsey', r: 'Teacher', s: 'St. George Barcelona', l: 'st-george', c: '#7B5BD6' },
-  { short: "Nothing can beat the real experience of perusing, handling and flicking through the pages of a real book. Long live English Libros!",
-    full: "In these days of online resources and technologies, nothing can beat the real experience of perusing, admiring, handling, flicking through the pages, and truly enjoying all the senses surrounding a real book. Long live English Libros... bringing these unique experiences and a love for reading to young ones.",
-    n: 'Anne Scott', r: 'Teacher', s: 'Newton College', l: 'newton', c: '#FF8A2B' }
+  { short: "English Libros lleva 3 años visitando nuestro colegio y siempre hay mucha emoción antes, durante y después de su llegada. Se han convertido en una parte importante de nuestro calendario escolar.",
+    full: "English Libros lleva 3 años visitando nuestro colegio y siempre hay mucha emoción antes, durante y después de su llegada. Traen una gran variedad de libros para niños de todas las edades y siempre les ayudan a encontrar libros que les interesen y les enganchen. John y Conor están muy pendientes de lo que necesitan los alumnos, tratan genial a los niños y responden encantados a sus infinitas preguntas. Se han convertido en una parte importante de nuestro calendario escolar y siempre esperamos sus visitas.",
+    n: 'Gilly Clifford', r: 'Coordinación de Inglés', s: 'The British School of Barcelona (Sitges)', l: 'bsb', c: '#FF5C8D' },
+  { short: "Dos veces al año recibimos con mucha ilusión a John y a su familia en Morna. Su selección, elegida con mucho cuidado, engancha a todos los lectores, desde los más pequeños hasta los adolescentes. ¡Ya estamos deseando que vuelva!",
+    full: "Dos veces al año recibimos con mucha ilusión a John y a su familia de English Libros en Morna International College, en Ibiza. Sus visitas son siempre uno de los momentos favoritos de nuestros alumnos, porque trae una colección de libros fantástica para todas las edades, desde los más pequeños hasta los adolescentes. Poder explorar y hojear un libro de verdad sigue despertando la alegría y el amor por la lectura en nuestros niños. Su selección, elegida con mucho cuidado, engancha a todos los lectores, y siempre hay algo especial para cada uno. ¡Ya estamos deseando que vuelva!",
+    n: 'Fiona Robertson', r: 'Dirección de Primaria', s: 'Morna International College, Ibiza', l: 'morna', c: '#5DBB46' },
+  { short: "Los alumnos se fueron con sus libros en la mano y con más ganas que nunca de leer en inglés. Queremos dar las gracias a John y a Conor porque todo salió perfecto.",
+    full: "La feria terminó con una sensación general de logro e inspiración: los alumnos se fueron con sus libros en la mano y con más ganas que nunca de leer en inglés. Queremos dar las gracias a John y a Conor, de English Libros, porque todo salió perfecto. Fue un gran recordatorio de lo importante que es fomentar la lectura, no solo para los resultados académicos, sino por el puro placer y la confianza que aporta.",
+    n: "Paul O'Neil", r: 'Docente', s: 'La Devesa School', l: 'la-devesa', c: '#19B5BF' },
+  { short: "En cuanto empezamos a colgar los carteles, la emoción de los niños no para de crecer. ¡Tenemos mucha suerte de que nos visiten 3 veces al año! ¡Gracias, John y Conor!",
+    full: "Después de la pandemia nos preguntábamos cómo podríamos ofrecer a nuestros niños una buena y amplia selección de libros en inglés, ¡y entonces encontramos English Libros! John y Conor no solo traen una selección enorme de libros, sino que además trabajan con nuestros niños con una sonrisa y se nota que disfrutan de verdad con lo que hacen. En cuanto empezamos a colgar los carteles, la emoción de los niños no para de crecer con todos los libros nuevos. ¡Tenemos mucha suerte de que nos visiten 3 veces al año! ¡Gracias, John y Conor!",
+    n: 'Brad Walmsey', r: 'Docente', s: 'St. George Barcelona', l: 'st-george', c: '#7B5BD6' },
+  { short: "No hay nada como la experiencia de mirar, tocar y hojear las páginas de un libro de verdad. ¡Larga vida a English Libros!",
+    full: "En estos tiempos de recursos online y tecnología, no hay nada como la experiencia de mirar, admirar, tocar y hojear las páginas de un libro de verdad y disfrutarlo con todos los sentidos. Larga vida a English Libros, que acerca estas experiencias únicas y el amor por la lectura a los más pequeños.",
+    n: 'Anne Scott', r: 'Docente', s: 'Newton College', l: 'newton', c: '#FF8A2B' }
 ];
 
 /* ---------- Global: note, header, menu ---------- */
@@ -94,7 +94,7 @@ $$('#mobileNav a').forEach(a => a.addEventListener('click', () => setMenu(false)
 /* ---------- Reveal + counters ---------- */
 const rvIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } }), { threshold: .15 });
 const observeReveal = () => $$('.rv:not(.in)').forEach(el => rvIO.observe(el));
-const fmt = n => n.toLocaleString('en-GB');
+const fmt = n => n.toLocaleString('es-ES', { useGrouping: 'always' });
 const countIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; countIO.unobserve(e.target);
   const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
@@ -266,7 +266,7 @@ if (qs) {
 }
 const tg = $('#tGrid');
 if (tg) {
-  const extra = { short: '', full: "Thank you so much for the books! I have a student who has very little motivation to read and it can be challenging to find books he likes! He's very excited to read both of them. You've made this Year 4 teacher very happy!", n: 'Allyra Van Zwienen', r: 'Year 4 teacher', s: 'Partner school', l: null, c: '#FFC21A' };
+  const extra = { short: '', full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'Colegio colaborador', l: null, c: '#FFC21A' };
   tg.innerHTML = [...QUOTES, extra].map((t, i) => `<figure class="t-card rv${i === 1 ? ' hl' : ''}" style="--c:${t.c}"><blockquote>${t.full}</blockquote><figcaption class="who">${t.l ? `<img src="${logoSrc(t.l)}" alt="${t.s} logo" loading="lazy">` : ''}<span><b>${t.n}</b><span>${t.r} · ${t.s}</span></span></figcaption></figure>`).join('');
 }
 
@@ -286,7 +286,7 @@ if (bk) {
       <div class="inner"><img class="page" src="../assets/books/${b.h}-2.webp" alt="" loading="lazy"><img class="front" src="../assets/books/${b.h}-1.webp" alt="${b.t} book cover" loading="lazy"><span class="spine"></span></div>
     </div>
     <h3>${b.t}</h3>
-    <div class="meta"><span class="price">€${b.p.toFixed(2).replace('.', ',')}</span><span class="view">Ver libro →</span></div>
+    <div class="meta"><span class="price">${b.p.toFixed(2).replace('.', ',')} €</span><span class="view">Ver libro →</span></div>
   </a>`).join('');
 }
 
@@ -294,7 +294,7 @@ if (bk) {
 const lw = $('#logoWall');
 if (lw) {
   lw.innerHTML = SCHOOLS.map(s => `<div class="logo-tile rv"><img src="${logoSrc(s.logo)}" alt="" loading="lazy"><b>${s.name}</b><small>${s.city}</small></div>`).join('') +
-    `<div class="logo-tile more rv"><span class="pending">[+47 more]</span><span>Próximamente</span></div>`;
+    `<div class="logo-tile more rv"><span class="pending">[+47 más]</span><span>Próximamente</span></div>`;
 }
 
 /* ---------- Partners map: clusters + zoom ---------- */
@@ -584,7 +584,7 @@ if (finder) {
       <p class="f-title">${exact ? 'Nuestra recomendación' : 'Lo que más se parece'}</p>
       <a class="f-main" href="https://englishlibros.com/products/${m.h}" target="_blank" rel="noopener">
         <img src="${__img(`../assets/books/${m.h}-1.webp`)}" alt="${m.t} book cover">
-        <span><b>${m.t}</b><small>${ageLabel(m)}</small><em>€${m.p.toFixed(2).replace('.', ',')}</em><span class="btn sun">Ver libro →</span></span>
+        <span><b>${m.t}</b><small>${ageLabel(m)}</small><em>${m.p.toFixed(2).replace('.', ',')} €</em><span class="btn sun">Ver libro →</span></span>
       </a>
       ${alts.length ? `<p class="f-also">También le puede gustar</p><div class="f-alts">${alts.map(a => `<a href="https://englishlibros.com/products/${a.h}" target="_blank" rel="noopener"><img src="${__img(`../assets/books/${a.h}-1.webp`)}" alt=""><span>${a.t}</span></a>`).join('')}</div>` : ''}`;
   }
@@ -620,7 +620,7 @@ if (cal) {
     cur = i; const m = M[i];
     $$('.cal-m', grid).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     panel.style.setProperty('--c', m[5]);
-    panel.innerHTML = `<span class="cal-tag">${m[1]}</span><h3>${m[2]}</h3><p>${m[3]}</p><p class="calc-note">Las fechas vuelan: nuestros colegios reservan cada seis meses, así que pregunta pronto.</p><button type="button" class="btn" id="calBook">Reserva una feria en ${m[1].toLowerCase()} →</button>`;
+    panel.innerHTML = `<span class="cal-tag">${m[1]}</span><h3>${m[2]}</h3><p>${m[3]}</p><p class="calc-note">Las fechas vuelan: nuestros colegios reservan cada seis meses, así que pregunta pronto.</p><button type="button" class="btn" id="calBook">Reservar en ${m[1].toLowerCase()} →</button>`;
     panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop');
     $('#calBook').onclick = () => {
       const sel = $('#f-month'); if (sel) sel.selectedIndex = i + 1;
@@ -636,7 +636,7 @@ if (cal) {
 /* ---------- D. Corkboard (Testimonials) ---------- */
 const cork = $('#cork');
 if (cork) {
-  const notes = [...QUOTES, { short: "Thank you so much for the books! You've made this Year 4 teacher very happy!", full: "Thank you so much for the books! I have a student who has very little motivation to read and it can be challenging to find books he likes! He's very excited to read both of them. You've made this Year 4 teacher very happy!", n: 'Allyra Van Zwienen', r: 'Year 4 teacher', s: 'Partner school', l: null, c: '#FFC21A' }];
+  const notes = [...QUOTES, { short: "¡Muchísimas gracias por los libros! ¡Habéis hecho muy feliz a esta profe de Year 4!", full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'Colegio colaborador', l: null, c: '#FFC21A' }];
   const paper = ['#FFF3CC', '#DDF5F6', '#FFE3EC', '#E6F6DF', '#ECE6FA', '#FFE9D6'];
   cork.innerHTML = notes.map((t, i) => `<button type="button" class="note" data-i="${i}" style="--bg:${paper[i % paper.length]};--rot:${[-4, 3, -2, 5, -5, 2][i % 6]}deg;--pin:${t.c}">
       <i class="pin-head" aria-hidden="true"></i>

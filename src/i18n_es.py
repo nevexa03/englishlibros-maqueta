@@ -405,7 +405,7 @@ JS = [
  ("['May', 'May', 'Summer reading fair', 'Get pupils ready for the holidays with books to take home.'", "['May', 'Mayo', 'Feria de lecturas de verano', 'Prepara a tus alumnos para las vacaciones con libros para llevarse a casa.'"),
  ("['Jun', 'June', 'End-of-year fair', 'Finish the school year with a celebration of reading.'", "['Jun', 'Junio', 'Feria de fin de curso', 'Termina el curso celebrando la lectura.'"),
  ("Dates fill up fast: our partner schools book every six months, so ask early.", "Las fechas vuelan: nuestros colegios reservan cada seis meses, así que pregunta pronto."),
- ("Book a fair in ${m[1]} →", "Reserva una feria en ${m[1].toLowerCase()} →"),
+ ("Book a fair in ${m[1]} →", "Reservar en ${m[1].toLowerCase()} →"),
  # tour
  ("t: 'Picture books & board books', a: 'Ages 0–7', d: 'Touch-and-feel, pop-up, sound books and picture books, laid out flat so little ones can see every cover.'", "t: 'Álbumes ilustrados y libros para bebés', a: '0–7 años', d: 'Libros con texturas, pop-up, con sonidos y álbumes ilustrados, colocados en plano para que los más pequeños vean todas las portadas.'"),
  ("t: 'First readers & chapter books', a: 'Ages 5–11', d: 'Early readers, series pupils love, funny stories and adventures, sorted by reading level.'", "t: 'Primeros lectores y novelas por capítulos', a: '5–11 años', d: 'Primeras lecturas, las colecciones que más gustan, historias divertidas y aventuras, ordenadas por nivel de lectura.'"),
@@ -419,3 +419,44 @@ JS = [
  ("'Send my request ' : 'Next step '", "'Enviar solicitud ' : 'Siguiente '"),
  ("aria-label=\"Close\">×</button><button class=\"lb-btn lb-p\" aria-label=\"Previous photo\">‹</button><button class=\"lb-btn lb-n\" aria-label=\"Next photo\">", "aria-label=\"Cerrar\">×</button><button class=\"lb-btn lb-p\" aria-label=\"Foto anterior\">‹</button><button class=\"lb-btn lb-n\" aria-label=\"Foto siguiente\">"),
 ]
+
+# Reviews: translated too, so the Spanish page reads the same as the English one
+JS += [
+ ('"English Libros have been visiting our school for the last 3 years and there is always a buzz of excitement before, after and during their arrival. They have become a big part of our yearly calendar."',
+  '"English Libros lleva 3 años visitando nuestro colegio y siempre hay mucha emoción antes, durante y después de su llegada. Se han convertido en una parte importante de nuestro calendario escolar."'),
+ ('"English Libros have been visiting our school for the last 3 years and there is always a buzz of excitement before, after and during their arrival. They provide a wide range of books for children of all ages and always help the children find books that interest and engage them. John and Conor are attentive to the students\' needs and have a lovely manner with the children, happily answering endless questions. They have become a big part of our yearly calendar and we look forward to their visits."',
+  '"English Libros lleva 3 años visitando nuestro colegio y siempre hay mucha emoción antes, durante y después de su llegada. Traen una gran variedad de libros para niños de todas las edades y siempre les ayudan a encontrar libros que les interesen y les enganchen. John y Conor están muy pendientes de lo que necesitan los alumnos, tratan genial a los niños y responden encantados a sus infinitas preguntas. Se han convertido en una parte importante de nuestro calendario escolar y siempre esperamos sus visitas."'),
+ ('"Twice a year, we eagerly welcome John and his family to Morna. His thoughtfully curated selection engages every reader, from nursery to teens. We can\'t wait for his next visit!"',
+  '"Dos veces al año recibimos con mucha ilusión a John y a su familia en Morna. Su selección, elegida con mucho cuidado, engancha a todos los lectores, desde los más pequeños hasta los adolescentes. ¡Ya estamos deseando que vuelva!"'),
+ ('"Twice a year, we eagerly welcome John and his family from English Libros to Morna International College in Ibiza. John\'s visits are always a highlight for our students, as he brings an exciting collection of books that cater to all ages, from nursery to teens. The opportunity to explore and flick through the pages of a real book still sparks joy and inspires a love for reading in our children. His thoughtfully curated selection engages every reader, ensuring there\'s something special for everyone. We can\'t wait for his next visit!"',
+  '"Dos veces al año recibimos con mucha ilusión a John y a su familia de English Libros en Morna International College, en Ibiza. Sus visitas son siempre uno de los momentos favoritos de nuestros alumnos, porque trae una colección de libros fantástica para todas las edades, desde los más pequeños hasta los adolescentes. Poder explorar y hojear un libro de verdad sigue despertando la alegría y el amor por la lectura en nuestros niños. Su selección, elegida con mucho cuidado, engancha a todos los lectores, y siempre hay algo especial para cada uno. ¡Ya estamos deseando que vuelva!"'),
+ ('"Students left with books in hand and a renewed enthusiasm for reading in English. We wish to thank John and Conor for making everything run so smoothly."',
+  '"Los alumnos se fueron con sus libros en la mano y con más ganas que nunca de leer en inglés. Queremos dar las gracias a John y a Conor porque todo salió perfecto."'),
+ ('"The fair concluded with a collective sense of accomplishment and inspiration, as students left with books in hand and a renewed enthusiasm for reading in English. We wish to thank John and Conor from English Libros for making everything run so smoothly. The event served as a powerful reminder of the importance of nurturing literacy, not just for academic success, but for the sheer pleasure and empowerment that comes with it."',
+  '"La feria terminó con una sensación general de logro e inspiración: los alumnos se fueron con sus libros en la mano y con más ganas que nunca de leer en inglés. Queremos dar las gracias a John y a Conor, de English Libros, porque todo salió perfecto. Fue un gran recordatorio de lo importante que es fomentar la lectura, no solo para los resultados académicos, sino por el puro placer y la confianza que aporta."'),
+ ('"When we start to put up posters, the children\'s excitement grows with anticipation. We are very lucky that they visit us 3 times a year! Thanks John & Conor!"',
+  '"En cuanto empezamos a colgar los carteles, la emoción de los niños no para de crecer. ¡Tenemos mucha suerte de que nos visiten 3 veces al año! ¡Gracias, John y Conor!"'),
+ ('"After the pandemic, we wondered how we would be able to provide our children with a quality and extensive range of English texts, but then we found English Libros! John and Conor not only bring a wide ranging selection of books, but also work with our children with smiles on their faces and show genuine enjoyment in what they do! When we start to put up posters to advertise, the children\'s excitement grows with anticipation with all the new books! We are very lucky that they have the time to visit us 3 times a year! Thanks John & Conor!"',
+  '"Después de la pandemia nos preguntábamos cómo podríamos ofrecer a nuestros niños una buena y amplia selección de libros en inglés, ¡y entonces encontramos English Libros! John y Conor no solo traen una selección enorme de libros, sino que además trabajan con nuestros niños con una sonrisa y se nota que disfrutan de verdad con lo que hacen. En cuanto empezamos a colgar los carteles, la emoción de los niños no para de crecer con todos los libros nuevos. ¡Tenemos mucha suerte de que nos visiten 3 veces al año! ¡Gracias, John y Conor!"'),
+ ('"Nothing can beat the real experience of perusing, handling and flicking through the pages of a real book. Long live English Libros!"',
+  '"No hay nada como la experiencia de mirar, tocar y hojear las páginas de un libro de verdad. ¡Larga vida a English Libros!"'),
+ ('"In these days of online resources and technologies, nothing can beat the real experience of perusing, admiring, handling, flicking through the pages, and truly enjoying all the senses surrounding a real book. Long live English Libros... bringing these unique experiences and a love for reading to young ones."',
+  '"En estos tiempos de recursos online y tecnología, no hay nada como la experiencia de mirar, admirar, tocar y hojear las páginas de un libro de verdad y disfrutarlo con todos los sentidos. Larga vida a English Libros, que acerca estas experiencias únicas y el amor por la lectura a los más pequeños."'),
+ ('"Thank you so much for the books! You\'ve made this Year 4 teacher very happy!"',
+  '"¡Muchísimas gracias por los libros! ¡Habéis hecho muy feliz a esta profe de Year 4!"'),
+ ('"Thank you so much for the books! I have a student who has very little motivation to read and it can be challenging to find books he likes! He\'s very excited to read both of them. You\'ve made this Year 4 teacher very happy!"',
+  '"¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!"'),
+ ("r: 'Head of English'", "r: 'Coordinación de Inglés'"),
+ ("r: 'Head of Primary'", "r: 'Dirección de Primaria'"),
+ ("r: 'Teacher'", "r: 'Docente'"),
+ ("r: 'Year 4 teacher', s: 'Partner school'", "r: 'Docente de Year 4', s: 'Colegio colaborador'"),
+]
+
+# Spanish number and price formats, shorter calendar button
+JS += [
+ ("const fmt = n => n.toLocaleString('en-GB');", "const fmt = n => n.toLocaleString('es-ES', { useGrouping: 'always' });"),
+ ("<span class=\"price\">€${b.p.toFixed(2).replace('.', ',')}</span>", "<span class=\"price\">${b.p.toFixed(2).replace('.', ',')} €</span>"),
+ ("<em>€${m.p.toFixed(2).replace('.', ',')}</em>", "<em>${m.p.toFixed(2).replace('.', ',')} €</em>"),
+ ("[+47 more]", "[+47 más]"),
+]
+TR["45,000+"] = "45.000+"
