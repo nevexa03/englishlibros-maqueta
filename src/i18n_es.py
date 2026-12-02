@@ -460,3 +460,5 @@ JS += [
  ("[+47 more]", "[+47 más]"),
 ]
 TR["45,000+"] = "45.000+"
+
+TR.update({"Legal notice": "Aviso legal", "Cookie policy": "Política de cookies"})

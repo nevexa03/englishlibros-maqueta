@@ -45,10 +45,10 @@ for fn in sorted(os.listdir(S('pages'))):
     raw = read(S('pages', fn))
     meta_line, body = raw.split('\n', 1)
     meta = json.loads(meta_line)
-    tail = '' if meta['nav'] == 'home' else '{{> cta}}'
+    tail = '' if meta['nav'] in ('home', 'legal') else '{{> cta}}'
     html = read(S('partials', 'top.html')) + expand(body + tail) + read(S('partials', 'bottom.html'))
     vars = {'lang-en': fn, 'lang-es': 'es/' + fn, 'cur-en': ' aria-current="true"', 'cur-es': '',
-            'nav': meta['nav'], 'title': meta['title'], 'desc': meta['desc'], 'page-es': meta['page-es'],
+            'nav': meta['nav'], 'crumb-home': meta.get('crumb-home', 'Home'), 'title': meta['title'], 'desc': meta['desc'], 'page-es': meta['page-es'],
             'cta-title': meta.get('cta-title', ''), 'testi-link': meta.get('testi-link', ''),
             'extra-scripts': '<script src="assets/js/map-data.js"></script>\n' if meta['nav'] == 'partners' else ''}
     for k in ['bfe', 'partners', 'testimonials', 'about', 'contact']:
@@ -60,6 +60,12 @@ for fn in sorted(os.listdir(S('pages'))):
     print('built', fn, len(html))
 
     # ---- Spanish version ----
+    es_body = os.path.join(ROOT, 'src', 'pages_es', fn)
+    if os.path.exists(es_body):  # page written directly in Spanish (legal texts)
+        meta_es, body_es = read(es_body).split('\n', 1)
+        vars_es = dict(vars, **json.loads(meta_es))
+        html_es = read(S('partials', 'top.html')) + expand(body_es + tail) + read(S('partials', 'bottom.html'))
+        html = re.sub(r'\{\{([a-z\-]+)\}\}', lambda m: vars_es[m.group(1)], html_es)
     es = translate(html)
     es = es.replace('<html lang="en">', '<html lang="es">', 1)
     es = es.replace(f'href="es/{fn}" hreflang="es"', f'href="{fn}" hreflang="es"').replace(f'href="{fn}" hreflang="en"', f'href="../{fn}" hreflang="en"')
