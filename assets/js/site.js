@@ -293,8 +293,7 @@ if (bk) {
 /* ---------- Logo wall ---------- */
 const lw = $('#logoWall');
 if (lw) {
-  lw.innerHTML = SCHOOLS.map(s => `<div class="logo-tile rv"><img src="${logoSrc(s.logo)}" alt="" loading="lazy"><b>${s.name}</b><small>${s.city}</small></div>`).join('') +
-    `<div class="logo-tile more rv"><span class="pending">[+47 more]</span><span>Coming soon</span></div>`;
+  lw.innerHTML = SCHOOLS.map(s => `<div class="logo-tile rv"><img src="${logoSrc(s.logo)}" alt="" loading="lazy"><b>${s.name}</b><small>${s.city}</small></div>`).join('');
 }
 
 /* ---------- Partners map: clusters + zoom ---------- */

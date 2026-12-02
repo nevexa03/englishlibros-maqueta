@@ -384,7 +384,6 @@ JS = [
  ("'All of Spain & Portugal'", "'Toda España y Portugal'"),
  ("Not on the map yet. <a href=\"book-fair-experience.html#book\">Bring a fair to your school →</a>", "Aún no está en el mapa. <a href=\"book-fair-experience.html#book\">Lleva una feria a tu colegio →</a>"),
  ("schools near ${g[0].city}. Zoom in", "colegios cerca de ${g[0].city}. Acercar"),
- ("<span>Coming soon</span>", "<span>Próximamente</span>"),
  ("'<span class=\"badge\">BEST SELLER</span>'", "'<span class=\"badge\">MÁS VENDIDO</span>'"),
  ("View book →", "Ver libro →"),
  ("a: 'Ages 5–11', bg", "a: '5–11 años', bg"), ("a: 'Ages 3–7', bg", "a: '3–7 años', bg"), ("a: 'Ages 7–13', bg", "a: '7–13 años', bg"),
@@ -457,7 +456,6 @@ JS += [
  ("const fmt = n => n.toLocaleString('en-GB');", "const fmt = n => n.toLocaleString('es-ES', { useGrouping: 'always' });"),
  ("<span class=\"price\">€${b.p.toFixed(2).replace('.', ',')}</span>", "<span class=\"price\">${b.p.toFixed(2).replace('.', ',')} €</span>"),
  ("<em>€${m.p.toFixed(2).replace('.', ',')}</em>", "<em>${m.p.toFixed(2).replace('.', ',')} €</em>"),
- ("[+47 more]", "[+47 más]"),
 ]
 TR["45,000+"] = "45.000+"
 
