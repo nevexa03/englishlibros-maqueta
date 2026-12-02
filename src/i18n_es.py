@@ -483,3 +483,5 @@ TR.update({
  "Books on an outdoor table": "Libros en una mesa al aire libre",
  "Crates full of English books": "Cajas llenas de libros en inglés",
 })
+
+TR.update({"A pupil reading the book he chose": "Un alumno leyendo el libro que ha elegido", "A pupil trying a sound book": "Una alumna probando un libro con sonidos", "Two pupils reading at the fair": "Dos alumnas leyendo en la feria"})
