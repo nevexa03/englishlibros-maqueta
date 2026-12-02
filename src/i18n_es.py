@@ -460,3 +460,26 @@ JS += [
 TR["45,000+"] = "45.000+"
 
 TR.update({"Legal notice": "Aviso legal", "Cookie policy": "Política de cookies"})
+
+TR.update({
+ "Pupils choosing books at an English Libros fair": "Alumnos eligiendo libros en una feria de English Libros",
+ "Fair day": "El día de la feria",
+ "Watch a fair in 30 seconds.": "Mira una feria en 30 segundos.",
+ "Tables full of English books, pupils choosing their favourites and a lot of excitement. This is a real English Libros fair.": "Mesas llenas de libros en inglés, alumnos eligiendo sus favoritos y mucha emoción. Así es una feria de English Libros de verdad.",
+ "More than 1,500 books for every age": "Más de 1.500 libros para todas las edades",
+ "Every class gets its turn": "Cada clase tiene su turno",
+ "John and Conor help each child choose": "John y Conor ayudan a cada niño a elegir",
+ "A real English Libros book fair": "Una feria real de English Libros",
+ "Play video": "Reproducir vídeo",
+ "Pupils looking through books at the fair": "Alumnos mirando libros en la feria",
+ "A pupil choosing a book": "Un alumno eligiendo un libro",
+ "A pupil browsing the book crates": "Una alumna mirando las cajas de libros",
+ "A table of picture books": "Una mesa de álbumes ilustrados",
+ "Crates full of English chapter books": "Cajas llenas de novelas en inglés",
+ "Books laid out on an outdoor table": "Libros en una mesa al aire libre",
+ "A long table of English books": "Una mesa larga de libros en inglés",
+ "Picture books in a school garden": "Álbumes ilustrados en el jardín de un colegio",
+ "Pupils looking through books": "Alumnos mirando libros",
+ "Books on an outdoor table": "Libros en una mesa al aire libre",
+ "Crates full of English books": "Cajas llenas de libros en inglés",
+})

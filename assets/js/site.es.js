@@ -106,6 +106,12 @@ const countIO = new IntersectionObserver(es => es.forEach(e => {
 $$('[data-count]').forEach(el => countIO.observe(el));
 
 /* ---------- Hero ---------- */
+const heroVid = $('.hero-video');
+if (heroVid) {
+  heroVid.muted = true;  // some phones only autoplay when muted is set from script too
+  if (reduce) { heroVid.removeAttribute('autoplay'); heroVid.pause(); }
+  else { const go = () => heroVid.play().catch(() => {}); go(); heroVid.addEventListener('canplay', go, { once: true }); addEventListener('touchstart', go, { once: true, passive: true }); }
+}
 const frames = $$('#heroFrame img'); let fi = 0;
 if (frames.length && !reduce) setInterval(() => { frames[fi].classList.remove('on'); fi = (fi + 1) % frames.length; frames[fi].classList.add('on'); }, 3800);
 const hv = $('#heroVisual'), covers = $$('#heroCovers img');
@@ -535,6 +541,14 @@ if (gal) {
 
 /* ---------- Gallery: show all photos on phones ---------- */
 $('#galleryMore')?.addEventListener('click', e => { $('#gallery').classList.remove('collapsed'); e.currentTarget.hidden = true; });
+
+/* ---------- Fair reel (Book Fair Experience) ---------- */
+const reel = $('#reelVideo'), reelBtn = $('#reelPlay');
+if (reel && reelBtn) {
+  const sync = () => reelBtn.closest('.reel-phone').classList.toggle('playing', !reel.paused);
+  reelBtn.addEventListener('click', () => { reel.controls = true; reel.play(); });
+  reel.addEventListener('play', sync); reel.addEventListener('pause', sync); reel.addEventListener('ended', sync);
+}
 
 /* ---------- Back to top ---------- */
 $('#toTop')?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));

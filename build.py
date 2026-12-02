@@ -70,7 +70,7 @@ for fn in sorted(os.listdir(S('pages'))):
     es = es.replace('<html lang="en">', '<html lang="es">', 1)
     es = es.replace(f'href="es/{fn}" hreflang="es"', f'href="{fn}" hreflang="es"').replace(f'href="{fn}" hreflang="en"', f'href="../{fn}" hreflang="en"')
     es = es.replace(' hreflang="en" aria-current="true"', ' hreflang="en"').replace(' hreflang="es">ES', ' hreflang="es" aria-current="true">ES')
-    es = re.sub(r'(src|href)="assets/', r'\1="../assets/', es)
+    es = re.sub(r'(src|href|poster)="assets/', r'\1="../assets/', es)
     es = es.replace('assets/js/site.js', 'assets/js/site.es.js')
     es = es.replace("I%27d%20like%20to%20organise%20a%20book%20fair%20at%20my%20school.", "me%20gustar%C3%ADa%20organizar%20una%20feria%20del%20libro%20en%20mi%20colegio.").replace("Hi%20Conor%2C%20", "Hola%20Conor%2C%20")
     os.makedirs(os.path.join(ROOT, 'es'), exist_ok=True)
