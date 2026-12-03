@@ -1132,3 +1132,8 @@ html[lang="es"] .hero h1{font-size:clamp(40px,5.3vw,70px)}
 .team-row{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
 @media (max-width:700px){.team-row{grid-template-columns:1fr 1fr}.team-row figure:nth-child(3){grid-column:1/-1}.team-row figure:nth-child(3) img{aspect-ratio:4/3}}
 @media (max-width:700px){.team-row figure:nth-child(3){grid-column:auto}.team-row figure:nth-child(3) img{aspect-ratio:4/5}.team-row figure:first-child{grid-column:1/-1}.team-row figure:first-child img{aspect-ratio:4/3}}
+/* Team strip on desktop: three in one row, shorter so the section takes less space */
+@media (min-width:701px){
+  .team-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .team-row img,.team-row figure:nth-child(n+2) img,.team-row figure:first-child img{aspect-ratio:1/1}
+}
