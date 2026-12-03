@@ -510,3 +510,15 @@ TR.update({
  "Tables full of English books": "Mesas llenas de libros en inglés",
  "The English Libros stand at a school": "El puesto de English Libros en un colegio",
 })
+
+TR.update({
+ "Cristian at an English Libros fair": "Cristian en una feria de English Libros",
+ "Cristian and John at an English Libros fair": "Cristian y John en una feria de English Libros",
+ "Cristian & John": "Cristian y John",
+ "John and Conor are at every fair. On busy days, friends of the family like Cristian come along to lend a hand.": "John y Conor están en todas las ferias. Los días con más trabajo, amigos de la familia como Cristian vienen a echar una mano.",
+ "An outdoor fair with crates of English books": "Una feria al aire libre con cajas de libros en inglés",
+ "A table of colourful picture books": "Una mesa de álbumes ilustrados de colores",
+ "A pupil showing the book he chose": "Un alumno enseñando el libro que ha elegido",
+ "Two pupils with the books they chose": "Dos alumnas con los libros que han elegido",
+ "LinkedIn": "LinkedIn",
+})
