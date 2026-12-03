@@ -537,3 +537,5 @@ TR.update({
  "Our team runs every fair in person, so pupils and teachers always know who to ask.": "Nuestro equipo atiende cada feria en persona, así que alumnos y profesores siempre saben a quién preguntar.",
  "family business, from 2010": "empresa familiar, desde 2010",
 })
+
+TR.update({"English Libros keyrings: Inspiring young readers, one book at a time": "Llaveros de English Libros: Inspiring young readers, one book at a time"})
