@@ -761,7 +761,7 @@ if (tourImg) {
     { x: 26, y: 52, c: '#7B5BD6', t: 'Novela juvenil y divulgación', a: '11+ años', d: 'Novelas, novelas gráficas, ciencia, historia y libros de repaso para los mayores.' },
     { x: 8, y: 56, c: '#5DBB46', t: 'Libros para profesores', a: 'Para el claustro', d: 'Lecturas para el aula, packs para la clase y libros para preparar las clases de inglés.' },
     { x: 92, y: 84, c: '#FF8A2B', t: 'Los más vendidos y novedades', a: 'Todas las edades', d: 'Los libros de los que todo el mundo habla este trimestre, justo en la entrada.' },
-    { x: 83, y: 17, c: '#FFC21A', t: 'Caja', a: 'John y Conor', d: 'Los alumnos pagan con el dinero de su sobre de English Libros. Los padres que vengan al final del día pueden pagar con tarjeta o Bizum.' }
+    { x: 83, y: 17, c: '#FFC21A', t: 'Caja', a: 'Nuestro equipo', d: 'Los alumnos pagan con el dinero de su sobre de English Libros. Los padres que vengan al final del día pueden pagar con tarjeta o Bizum.' }
   ];
   tourImg.insertAdjacentHTML('beforeend', SPOTS.map((p, i) => `<button type="button" class="hs" style="left:${p.x}%;top:${p.y}%;--hc:${p.c}" data-i="${i}" aria-label="${p.t}"><span>${i + 1}</span></button>`).join(''));
   const panel = $('#tourPanel'), dots = $$('.hs', tourImg);

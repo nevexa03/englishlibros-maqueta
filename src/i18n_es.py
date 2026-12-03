@@ -411,7 +411,7 @@ JS = [
  ("t: 'Teen fiction & non-fiction', a: 'Ages 11+', d: 'Novels, graphic novels, science, history and revision guides for older pupils.'", "t: 'Novela juvenil y divulgación', a: '11+ años', d: 'Novelas, novelas gráficas, ciencia, historia y libros de repaso para los mayores.'"),
  ("t: 'Books for teachers', a: 'For staff', d: 'Classroom reads, class sets and books to help teachers plan their English lessons.'", "t: 'Libros para profesores', a: 'Para el claustro', d: 'Lecturas para el aula, packs para la clase y libros para preparar las clases de inglés.'"),
  ("t: 'Best sellers & new releases', a: 'All ages', d: 'The books everyone is talking about this term, right where pupils walk in.'", "t: 'Los más vendidos y novedades', a: 'Todas las edades', d: 'Los libros de los que todo el mundo habla este trimestre, justo en la entrada.'"),
- ("t: 'Pay point', a: 'John & Conor', d: 'Pupils pay with the cash in their English Libros envelope. Parents who visit at the end of the day can pay by card or Bizum.'", "t: 'Caja', a: 'John y Conor', d: 'Los alumnos pagan con el dinero de su sobre de English Libros. Los padres que vengan al final del día pueden pagar con tarjeta o Bizum.'"),
+ ("t: 'Pay point', a: 'Our team', d: 'Pupils pay with the cash in their English Libros envelope. Parents who visit at the end of the day can pay by card or Bizum.'", "t: 'Caja', a: 'Nuestro equipo', d: 'Los alumnos pagan con el dinero de su sobre de English Libros. Los padres que vengan al final del día pueden pagar con tarjeta o Bizum.'"),
  ("aria-label=\"Previous table\"", "aria-label=\"Mesa anterior\""), ("aria-label=\"Next table\"", "aria-label=\"Mesa siguiente\""),
  # notes / forms
  ("Swipe the note", "Desliza la nota"), ("Next note →", "Siguiente nota →"),
@@ -521,4 +521,13 @@ TR.update({
  "A pupil showing the book he chose": "Un alumno enseñando el libro que ha elegido",
  "Two pupils with the books they chose": "Dos alumnas con los libros que han elegido",
  "LinkedIn": "LinkedIn",
+})
+
+TR.update({
+ "John and Conor lead a small, friendly team. Cristian is one of the people who help us bring the fair to your school.": "John y Conor lideran un equipo pequeño y cercano. Cristian es una de las personas que nos ayudan a llevar la feria a tu colegio.",
+ "Friendly faces you know": "Caras conocidas",
+ "Our small team runs every fair in person, so pupils and teachers always know who to ask.": "Nuestro pequeño equipo atiende cada feria en persona, así que alumnos y profesores siempre saben a quién preguntar.",
+ "small family team": "pequeño equipo familiar",
+ "Our team helps each child choose": "Nuestro equipo ayuda a cada niño a elegir",
+ "Classes visit in turns. Our team helps every child find the right book for their age and level.": "Las clases pasan por turnos. Nuestro equipo ayuda a cada niño a encontrar el libro ideal para su edad y su nivel.",
 })

@@ -761,7 +761,7 @@ if (tourImg) {
     { x: 26, y: 52, c: '#7B5BD6', t: 'Teen fiction & non-fiction', a: 'Ages 11+', d: 'Novels, graphic novels, science, history and revision guides for older pupils.' },
     { x: 8, y: 56, c: '#5DBB46', t: 'Books for teachers', a: 'For staff', d: 'Classroom reads, class sets and books to help teachers plan their English lessons.' },
     { x: 92, y: 84, c: '#FF8A2B', t: 'Best sellers & new releases', a: 'All ages', d: 'The books everyone is talking about this term, right where pupils walk in.' },
-    { x: 83, y: 17, c: '#FFC21A', t: 'Pay point', a: 'John & Conor', d: 'Pupils pay with the cash in their English Libros envelope. Parents who visit at the end of the day can pay by card or Bizum.' }
+    { x: 83, y: 17, c: '#FFC21A', t: 'Pay point', a: 'Our team', d: 'Pupils pay with the cash in their English Libros envelope. Parents who visit at the end of the day can pay by card or Bizum.' }
   ];
   tourImg.insertAdjacentHTML('beforeend', SPOTS.map((p, i) => `<button type="button" class="hs" style="left:${p.x}%;top:${p.y}%;--hc:${p.c}" data-i="${i}" aria-label="${p.t}"><span>${i + 1}</span></button>`).join(''));
   const panel = $('#tourPanel'), dots = $$('.hs', tourImg);

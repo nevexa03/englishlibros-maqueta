@@ -1124,3 +1124,6 @@ html[lang="es"] .hero h1{font-size:clamp(40px,5.3vw,70px)}
   .page-about .page-hero .wrap{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
   .page-about .page-hero .team-photos{max-width:640px;width:100%;gap:24px}
 }
+
+/* "real fairs, real readers" label: white sticker so it reads over any photo */
+.testi-photos .hand{z-index:3;background:#fff;color:var(--ink);padding:10px 16px;border-radius:14px;box-shadow:0 8px 20px -6px rgba(27,37,80,.35);line-height:1.1;font-size:24px}
