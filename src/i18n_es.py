@@ -485,3 +485,14 @@ TR.update({
 })
 
 TR.update({"A pupil reading the book he chose": "Un alumno leyendo el libro que ha elegido", "A pupil trying a sound book": "Una alumna probando un libro con sonidos", "Two pupils reading at the fair": "Dos alumnas leyendo en la feria"})
+
+TR.update({
+ "A member of the English Libros team at a fair": "Un miembro del equipo de English Libros en una feria",
+ "The team": "El equipo",
+ "A pupil holding the two books she chose": "Una alumna con los dos libros que ha elegido",
+ "Pupils reading their new books": "Alumnos leyendo sus libros nuevos",
+ "A pupil choosing picture books": "Una alumna eligiendo álbumes ilustrados",
+ "Pupils looking at books for older readers": "Alumnos mirando libros para mayores",
+ "Pupils choosing books together": "Alumnos eligiendo libros juntos",
+ "A pupil reading the book she chose": "Una alumna leyendo el libro que ha elegido",
+})
