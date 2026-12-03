@@ -780,3 +780,46 @@ if (tourImg) {
 }
 
 observeReveal();
+
+/* ---------- Footer shelf wave (phones) ---------- */
+(() => {
+  const shelf = document.querySelector('.bookshelf');
+  if (!shelf || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const mq = matchMedia('(max-width: 900px)');
+  const books = [...shelf.querySelectorAll('a[data-age]')];
+  books.forEach((b, i) => b.style.setProperty('--i', i));
+  const bubble = document.createElement('span');
+  bubble.className = 'shelf-bubble'; bubble.setAttribute('aria-hidden', 'true');
+  shelf.appendChild(bubble);
+  let visible = false, timer = null, last = -1;
+  const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
+  const clear = () => { shelf.classList.remove('waving'); books.forEach(b => b.classList.remove('pick')); bubble.classList.remove('show'); };
+  async function loop() {
+    while (visible && mq.matches) {
+      shelf.classList.add('waving');
+      await wait(books.length * 90 + 850);
+      shelf.classList.remove('waving');
+      if (!visible) break;
+      let k; do { k = Math.floor(Math.random() * books.length); } while (k === last && books.length > 1);
+      last = k;
+      const b = books[k], a = b.dataset.age;
+      b.classList.add('pick');
+      bubble.textContent = `Ages ${a}? Tap me!`;
+      const centre = b.offsetLeft + b.offsetWidth / 2, half = bubble.offsetWidth / 2 + 4;
+      const x = Math.min(Math.max(centre, half), shelf.clientWidth - half);
+      bubble.style.left = x + 'px';
+      bubble.style.setProperty('--tail', `calc(50% + ${centre - x}px)`);
+      bubble.style.top = (shelf.clientHeight - b.offsetHeight - 22 - 52) + 'px';
+      bubble.classList.remove('show'); void bubble.offsetWidth; bubble.classList.add('show');
+      await wait(2800);
+      clear();
+      await wait(2200);
+    }
+    timer = null;
+  }
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !timer && mq.matches) loop();
+    if (!visible) { clearTimeout(timer); timer = null; clear(); }
+  }, { threshold: 0.6 }).observe(shelf);
+})();

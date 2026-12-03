@@ -571,3 +571,5 @@ TR.update({
 })
 
 TR.update({"/ Shop": "/ Tienda"})
+
+JS.append(("`Ages ${a}? Tap me!`", "`¿${a} años? ¡Tócame!`"))
