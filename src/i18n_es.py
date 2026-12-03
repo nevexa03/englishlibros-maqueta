@@ -547,3 +547,27 @@ TR.update({"The people behind every fair.": "Las personas detrás de cada feria.
 
 TR.update({"Maqueta · Book Fair Experience.": "Maqueta · La feria.", "Maqueta · Our Partners.": "Maqueta · Colegios.", "Maqueta · Testimonials.": "Maqueta · Opiniones.",
  "Maqueta · About Us.": "Maqueta · Quiénes somos.", "Maqueta · Contact Us.": "Maqueta · Contacto."})
+
+TR.update({
+ "Real notes from real teachers": "Opiniones reales de profes reales",
+ "Shop · English Libros": "Tienda · English Libros",
+ "The English Libros online shop for English children's books.": "La tienda online de English Libros: libros infantiles en inglés.",
+ "Maqueta · Shop.": "Maqueta · Tienda.",
+ "Rather bring the books to your school?": "¿Prefieres llevar los libros a tu colegio?",
+ "Shop": "Tienda",
+ "Your shop, just as it is.": "Tu tienda, tal como está.",
+ "The online shop stays exactly as families know it today: the same books, prices and checkout. It simply moves inside the new website, with the new header, footer and language switcher.": "La tienda online se queda tal y como la conocen hoy las familias: los mismos libros, precios y forma de pago. Simplemente pasa a estar dentro de la nueva web, con la nueva cabecera, el nuevo pie y el cambio de idioma.",
+ "Preview": "Vista previa",
+ "This is how the shop will look.": "Así se verá la tienda.",
+ "A capture of the current shop, on a computer and on a phone. Scroll inside each screen to see it all.": "Una captura de la tienda actual, en ordenador y en móvil. Desliza dentro de cada pantalla para verla entera.",
+ "The current English Libros shop on a computer": "La tienda actual de English Libros en un ordenador",
+ "The current English Libros shop on a phone": "La tienda actual de English Libros en un móvil",
+ "On a computer": "En ordenador",
+ "On a phone": "En móvil",
+ "Same books, prices and stock": "Los mismos libros, precios y stock",
+ "Same checkout and payment methods": "El mismo proceso de compra y formas de pago",
+ "New header, footer and EN | ES switcher": "Nueva cabecera, nuevo pie y selector EN | ES",
+ "Open the current shop": "Abrir la tienda actual",
+})
+
+TR.update({"/ Shop": "/ Tienda"})

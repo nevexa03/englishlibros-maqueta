@@ -70,7 +70,7 @@ for fn in sorted(os.listdir(S('pages'))):
             'nav': meta['nav'], 'crumb-home': meta.get('crumb-home', 'Home'), 'title': meta['title'], 'desc': meta['desc'], 'page-es': meta['page-es'],
             'cta-title': meta.get('cta-title', ''), 'testi-link': meta.get('testi-link', ''),
             'extra-scripts': '<script src="assets/js/map-data.js"></script>\n' if meta['nav'] == 'partners' else ''}
-    for k in ['bfe', 'partners', 'testimonials', 'about', 'contact']:
+    for k in ['bfe', 'partners', 'testimonials', 'about', 'shop', 'contact']:
         vars['nav-' + k] = ' aria-current="page"' if meta['nav'] == k else ''
     html = re.sub(r'\{\{([a-z\-]+)\}\}', lambda m: vars[m.group(1)], html)
     left = re.findall(r'\{\{[^}]*\}\}', html)

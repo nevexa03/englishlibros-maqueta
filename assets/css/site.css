@@ -1137,3 +1137,23 @@ html[lang="es"] .hero h1{font-size:clamp(40px,5.3vw,70px)}
   .team-row{grid-template-columns:repeat(3,minmax(0,1fr))}
   .team-row img,.team-row figure:nth-child(n+2) img,.team-row figure:first-child img{aspect-ratio:1/1}
 }
+
+/* Book Fair Experience: numbers band only on larger screens */
+@media (max-width:760px){.hide-mobile{display:none}}
+/* Shop preview */
+.sp-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
+.sp-grid figure{margin:0}
+.sp-grid figcaption{margin-top:14px;text-align:center;font-family:var(--f-hand);font-size:22px}
+.sp-browser{border-radius:18px;background:#fff;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.sp-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--mist);border-bottom:1px solid var(--line)}
+.sp-bar i{width:11px;height:11px;border-radius:50%;background:#FF5C8D}.sp-bar i:nth-child(2){background:#FFC21A}.sp-bar i:nth-child(3){background:#5DBB46}
+.sp-bar span{margin-left:12px;flex:1;font-size:13px;padding:5px 14px;border-radius:999px;background:#fff;color:var(--ink);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-screen{overflow-y:auto;overscroll-behavior:contain}
+.sp-browser .sp-screen{max-height:560px}
+.sp-browser figcaption{padding-bottom:14px}
+.sp-screen img{display:block;width:100%;height:auto}
+.sp-phone .sp-screen{height:560px;border:10px solid var(--ink);border-radius:38px;box-shadow:var(--shadow);background:#fff;scrollbar-width:none}
+.sp-phone .sp-screen::-webkit-scrollbar{display:none}
+.sp-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:40px}
+.sp-cta{text-align:center;margin-top:28px}
+@media (max-width:760px){.sp-grid{grid-template-columns:1fr}.sp-browser .sp-screen{max-height:420px}.sp-phone{max-width:280px;margin-inline:auto!important}.sp-checks{flex-direction:column;align-items:flex-start;max-width:340px;margin-inline:auto}}
