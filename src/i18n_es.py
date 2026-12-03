@@ -501,3 +501,12 @@ TR.update({
  "A little help from our friends.": "Con una pequeña ayuda de nuestros amigos.",
  "John and Conor are at every fair. On busy days, friends of the family come along to lend a hand.": "John y Conor están en todas las ferias. Los días con más trabajo, amigos de la familia vienen a echar una mano.",
 })
+
+TR.update({
+ "The English Libros stand ready for a fair": "El puesto de English Libros listo para una feria",
+ "Crates of English books at an outdoor fair": "Cajas de libros en inglés en una feria al aire libre",
+ "Pupils reading their new books on the floor": "Alumnos leyendo sus libros nuevos en el suelo",
+ "Colourful picture books on a fair table": "Álbumes ilustrados de colores en una mesa de la feria",
+ "Tables full of English books": "Mesas llenas de libros en inglés",
+ "The English Libros stand at a school": "El puesto de English Libros en un colegio",
+})

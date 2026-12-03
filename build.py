@@ -18,10 +18,14 @@ def expand(html, depth=0):
     return re.sub(r'\{\{> ([a-z\-]+)\}\}', rep, html)
 
 
+FOCUS = {'books-closeup': '50% 50%', 'conor': '50% 28%', 'john': '50% 28%', 'fair-books-tables': '50% 60%', 'fair-hall': '55% 50%', 'fair-hall-glass': '50% 65%', 'fair-tables': '50% 58%', 'fair-team': '50% 42%', 'fair-tom-gates': '53% 64%', 'ig-boy-browsing': '55% 45%', 'ig-crates': '50% 55%', 'ig-girl-browsing': '45% 40%', 'ig-kids-browsing': '62% 50%', 'ig-outdoor-fair': '50% 42%', 'kids-teen-table': '45% 50%', 'pupil-picture-books': '42% 50%', 'pupil-reading-open': '55% 62%', 'pupil-two-books': '50% 38%', 'pupils-choosing-table': '40% 55%', 'pupils-floor-top': '50% 50%', 'pupils-reading-floor': '55% 50%', 'reel-boy-book': '30% 30%', 'reel-girl-sound-book': '58% 38%', 'reel-girls-reading': '62% 42%', 'stand-outdoor': '50% 68%', 'stand-team': '50% 33%', 'team-friend': '50% 16%'}
+
 def responsive(page):
     """Give every large photo 600/1000/full-size versions so each screen downloads only what it needs."""
     def rep(m):
         tag, name = m.group(0), m.group(1)
+        if name in FOCUS and 'object-position' not in tag:
+            tag = tag.replace('<img ', f'<img style="object-position:{FOCUS[name]}" ', 1)
         if 'srcset=' in tag or not os.path.exists(os.path.join(ROOT, 'assets', 'img', name + '-600.webp')):
             return tag
         from PIL import Image
