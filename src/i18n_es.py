@@ -531,3 +531,9 @@ TR.update({
  "Our team helps each child choose": "Nuestro equipo ayuda a cada niño a elegir",
  "Classes visit in turns. Our team helps every child find the right book for their age and level.": "Las clases pasan por turnos. Nuestro equipo ayuda a cada niño a encontrar el libro ideal para su edad y su nivel.",
 })
+
+TR.update({
+ "Behind every fair there is a team that loves books as much as your pupils do. Cristian is part of it, helping us bring the fair to schools all over Spain.": "Detrás de cada feria hay un equipo al que le encantan los libros tanto como a tus alumnos. Cristian forma parte de él y nos ayuda a llevar la feria a colegios de toda España.",
+ "Our team runs every fair in person, so pupils and teachers always know who to ask.": "Nuestro equipo atiende cada feria en persona, así que alumnos y profesores siempre saben a quién preguntar.",
+ "family business, from 2010": "empresa familiar, desde 2010",
+})
