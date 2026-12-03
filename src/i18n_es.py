@@ -575,3 +575,5 @@ TR.update({"/ Shop": "/ Tienda"})
 JS.append(("`Ages ${a}? Tap me!`", "`¿${a} años? ¡Tócame!`"))
 
 TR.update({"The English Libros stand ready for a school fair": "El puesto de English Libros listo para una feria escolar"})
+
+TR.update({"Conor at an outdoor English Libros fair": "Conor en una feria de English Libros al aire libre"})
