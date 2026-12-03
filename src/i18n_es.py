@@ -496,3 +496,8 @@ TR.update({
  "Pupils choosing books together": "Alumnos eligiendo libros juntos",
  "A pupil reading the book she chose": "Una alumna leyendo el libro que ha elegido",
 })
+
+TR.update({
+ "A little help from our friends.": "Con una pequeña ayuda de nuestros amigos.",
+ "John and Conor are at every fair. On busy days, friends of the family come along to lend a hand.": "John y Conor están en todas las ferias. Los días con más trabajo, amigos de la familia vienen a echar una mano.",
+})
