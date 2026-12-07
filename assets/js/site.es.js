@@ -9,8 +9,8 @@ const __img = window.__img || (p => p);
 
 /* ---------- Data ---------- */
 const REG = {
-  madrid: ['Madrid', '#7B5BD6'], cat: ['Cataluña', '#FF5C8D'], val: ['Comunidad Valenciana', '#19B5BF'],
-  mur: ['Murcia', '#FF8A2B'], and: ['Andalucía', '#E0A800'], bal: ['Islas Baleares', '#5DBB46'], pt: ['Portugal', '#1B2550']
+  madrid: ['Madrid', '#7B5BD6', 'Madrid'], cat: ['Cataluña', '#FF5C8D', 'Cataluña'], val: ['Comunidad Valenciana', '#19B5BF', 'la Comunidad Valenciana'],
+  mur: ['Murcia', '#FF8A2B', 'Murcia'], and: ['Andalucía', '#E0A800', 'Andalucía'], bal: ['Islas Baleares', '#5DBB46', 'las Islas Baleares'], pt: ['Portugal', '#1B2550', 'Portugal']
 };
 const SCHOOLS = [
   ['International English School of Castellón', 'Castellón', 'iep-castellon', 'val'],
@@ -42,10 +42,7 @@ const SCHOOLS = [
   ['Littletown CEI', 'Villajoyosa · Alicante', 'littletown', 'val'],
   ['Lady Elizabeth School', 'Benitachell · Alicante', 'lady-elizabeth', 'val'],
   ['Green Valley International School', 'Palma · Mallorca', 'green-valley', 'bal'],
-  ['Engage International School', 'Majadahonda · Madrid', 'engage', 'madrid'],
-  ['Colegio Ramón y Cajal', 'Madrid', 'ramon-y-cajal', 'madrid'],
-  ['Colegio Fundación Santamarca', 'Madrid', 'santamarca', 'madrid'],
-  ['Colegio San Ramón y San Antonio', 'Madrid', 'san-ramon', 'madrid']
+  ['Engage International School', 'Majadahonda · Madrid', 'engage', 'madrid']
 ].map(([name, city, logo, reg], i) => ({ name, city, logo, reg, i }));
 const BADGE_ONLY = new Set([]); // schools still showing an initials badge instead of a real logo
 const logoSrc = l => `../assets/logos/${l}.webp`;
@@ -127,7 +124,7 @@ if (hv && !reduce && matchMedia('(pointer:fine)').matches) {
 const mq = $('#marquee');
 if (mq) {
   const seen = new Set(), uniq = SCHOOLS.filter(s => !BADGE_ONLY.has(s.logo) && !seen.has(s.logo) && seen.add(s.logo));
-  const html = uniq.map(s => `<figure><img src="${logoSrc(s.logo)}" alt="" loading="lazy"><figcaption>${s.name}</figcaption></figure>`).join('');
+  const html = uniq.map(s => `<figure><img src="${logoSrc(s.logo)}" alt="${s.name}" loading="lazy"></figure>`).join('');
   mq.innerHTML = html + html.replace(/<figure>/g, '<figure aria-hidden="true">');
 }
 
@@ -272,7 +269,7 @@ if (qs) {
 }
 const tg = $('#tGrid');
 if (tg) {
-  const extra = { short: '', full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'Colegio colaborador', l: null, c: '#FFC21A' };
+  const extra = { short: '', full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'British School of Alzira', l: null, c: '#FFC21A' };
   tg.innerHTML = [...QUOTES, extra].map((t, i) => `<figure class="t-card rv${i === 1 ? ' hl' : ''}" style="--c:${t.c}"><blockquote>${t.full}</blockquote><figcaption class="who">${t.l ? `<img src="${logoSrc(t.l)}" alt="${t.s} logo" loading="lazy">` : ''}<span><b>${t.n}</b><span>${t.r} · ${t.s}</span></span></figcaption></figure>`).join('');
 }
 
@@ -299,22 +296,23 @@ if (bk) {
 /* ---------- Logo wall ---------- */
 const lw = $('#logoWall');
 if (lw) {
-  lw.innerHTML = SCHOOLS.map(s => `<div class="logo-tile rv"><img src="${logoSrc(s.logo)}" alt="" loading="lazy"><b>${s.name}</b><small>${s.city}</small></div>`).join('');
+  { const seen = new Set(); lw.innerHTML = SCHOOLS.filter(s => !seen.has(s.logo) && seen.add(s.logo)).map(s => `<div class="logo-tile rv"><img src="${logoSrc(s.logo)}" alt="${s.name}" loading="lazy"></div>`).join(''); }
 }
 
-/* ---------- Partners map: clusters + zoom ---------- */
+/* ---------- Partners map: anonymous school dots, clusters + zoom ---------- */
 const svg = $('#map');
 if (svg && window.MAP) {
   const NS = 'http://www.w3.org/2000/svg', M = window.MAP;
-  const pts = SCHOOLS.map((s, i) => ({ ...s, x: M.pins[i].x, y: M.pins[i].y }));
+  const pts = M.dots.map((d, i) => ({ x: d.x, y: d.y, reg: d.r, i }));
   $('#es').setAttribute('d', M.es); $('#pt').setAttribute('d', M.pt); $('#nb').setAttribute('d', M.nb); $('#can').setAttribute('d', M.can);
-  const pinG = $('#pins'), card = $('#mapCard'), box = $('#mapBox'), reset = $('#mapReset'), hint = $('#mapHint');
-  const FULL = { x: 0, y: 0, w: 1000, h: 820 };
-  let vb = { ...FULL }, selected = null, tw;
-  const k = () => vb.w / (svg.getBoundingClientRect().width || 600); // svg units per screen pixel
+  const pinG = $('#pins'), reset = $('#mapReset'), hint = $('#mapHint');
+  const cntB = $('#mapCount b'), cntS = $('#mapCount span'), ALL = [cntB.textContent, cntS.textContent];
+  const FULL = { x: 0, y: 0, w: 1000, h: 820 }, MINW = 40;
+  let vb = { ...FULL }, tw;
+  const k = () => vb.w / (svg.getBoundingClientRect().width || 600);
   const setVB = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   function clusters() {
-    const th = 38 * k(), left = [...pts], out = [];
+    const th = 34 * k(), left = [...pts], out = [];
     while (left.length) {
       const a = left.shift(), g = [a];
       for (let i = left.length - 1; i >= 0; i--) if (Math.hypot(left[i].x - a.x, left[i].y - a.y) < th) g.push(...left.splice(i, 1));
@@ -322,145 +320,59 @@ if (svg && window.MAP) {
     }
     return out;
   }
-  function pinEl(p, s, x, y) {
-    const el = document.createElementNS(NS, 'g');
-    el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
-    p.sx = x; p.sy = y;
-    el.setAttribute('class', 'pin' + (selected === p ? ' sel' : '')); el.setAttribute('aria-label', `${p.name}, ${p.city}`);
-    el.style.setProperty('--pc', REG[p.reg][1]);
-    el.innerHTML = `<circle class="pulse" cx="${x}" cy="${y}" r="${9 * s}" style="animation-delay:${(p.i % 6) * .4}s"/><circle class="dot" cx="${x}" cy="${y}" r="${(selected === p ? 11 : 8) * s}" stroke-width="${2.5 * s}"/>`;
-    el.addEventListener('click', e => { e.stopPropagation(); hint?.classList.add('off'); show(p); });
-    el.addEventListener('keydown', e => { if (e.key === 'Enter') show(p); });
-    if (matchMedia('(pointer:fine)').matches) el.addEventListener('pointerenter', () => show(p));
-    return el;
-  }
-  function spider(g, s) {
-    // schools in the same town: fan them out in a small circle so each can be tapped
-    const cx = g.reduce((a, p) => a + p.x, 0) / g.length, cy = g.reduce((a, p) => a + p.y, 0) / g.length, R = 30 * s;
-    g.forEach((p, i) => {
-      const a = -Math.PI / 2 + i * 2 * Math.PI / g.length, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
-      const line = document.createElementNS(NS, 'line');
-      line.setAttribute('x1', cx); line.setAttribute('y1', cy); line.setAttribute('x2', x); line.setAttribute('y2', y);
-      line.setAttribute('stroke', '#1B2550'); line.setAttribute('stroke-width', 1.5 * s); line.setAttribute('stroke-dasharray', `${3 * s} ${3 * s}`);
-      pinG.appendChild(line); pinG.appendChild(pinEl(p, s, x, y));
-    });
-  }
   function render() {
     const s = k(); pinG.innerHTML = '';
     clusters().forEach(g => {
       const el = document.createElementNS(NS, 'g');
-      el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
-      if (g.length > 1 && vb.w <= MINW * 1.05) {
-        spider(g, s); return;
-      }
       if (g.length > 1) {
         const cx = g.reduce((a, p) => a + p.x, 0) / g.length, cy = g.reduce((a, p) => a + p.y, 0) / g.length;
-        el.setAttribute('class', 'cluster'); el.setAttribute('aria-label', `${g.length} colegios cerca de ${g[0].city}. Acercar`);
-        el.innerHTML = `<circle class="halo" cx="${cx}" cy="${cy}" r="${21 * s}"/><circle class="bg" cx="${cx}" cy="${cy}" r="${15 * s}" stroke-width="${2.5 * s}"/><text x="${cx}" y="${cy}" font-size="${14 * s}">${g.length}</text>`;
-        const go = () => { hint?.classList.add('off'); zoomTo(g, 'cluster'); };
+        const r = (13 + Math.min(g.length, 20) * .45) * s;
+        el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+        el.setAttribute('class', 'cluster'); el.setAttribute('aria-label', `${g.length} colegios colaboradores. Acercar`);
+        el.innerHTML = `<circle class="halo" cx="${cx}" cy="${cy}" r="${r + 6 * s}"/><circle class="bg" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${2.5 * s}"/><text x="${cx}" y="${cy}" font-size="${14 * s}">${g.length}</text>`;
+        const go = () => { hint?.classList.add('off'); zoomTo(g); };
         el.addEventListener('click', e => { e.stopPropagation(); go(); });
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-        pinG.appendChild(el);
-      } else pinG.appendChild(pinEl(g[0], s, g[0].x, g[0].y));
+      } else {
+        const p = g[0];
+        el.setAttribute('class', 'pin'); el.setAttribute('aria-hidden', 'true');
+        el.style.setProperty('--pc', REG[p.reg][1]);
+        el.innerHTML = `<circle class="pulse" cx="${p.x}" cy="${p.y}" r="${9 * s}" style="animation-delay:${(p.i % 6) * .4}s"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${7 * s}" stroke-width="${2.5 * s}"/>`;
+      }
+      pinG.appendChild(el);
     });
     reset.hidden = vb.w > 999;
     svg.classList.toggle('zoomed', vb.w < 700);
-    if (selected) place(selected);
   }
-  const MINW = 60; // deepest zoom (svg units shown across the map)
-  function zoomTo(list, minW = 260) {
-    const xs = list.map(p => p.x), ys = list.map(p => p.y), pxW = svg.getBoundingClientRect().width || 600;
+  function zoomTo(list) {
+    const xs = list.map(p => p.x), ys = list.map(p => p.y);
     const bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
-    const fit = Math.max(bw * 1.8, bh * 1.8 / .82);
-    let w;
-    if (list.length > 1 && minW === 'cluster') {
-      // zoom until the closest two schools are at least ~52px apart on screen
-      let md = 1e9;
-      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) md = Math.min(md, Math.hypot(list[i].x - list[j].x, list[i].y - list[j].y));
-      w = Math.max(fit, Math.min(md * pxW / 52, vb.w * .6));
-    } else if (list.length === 1) {
-      // a single school: zoom until its nearest neighbour is at least ~60px away on screen
-      const a = list[0], nd = Math.min(...pts.filter(q => q !== a).map(q => Math.hypot(q.x - a.x, q.y - a.y)));
-      w = Math.min(typeof minW === 'number' ? minW : 260, nd * pxW / 60);
-    } else w = Math.max(fit, typeof minW === 'number' ? minW : 260);
-    w = clamp(w, MINW, 1000); const h = w * .82;
+    const w = clamp(Math.max(bw * 1.6, bh * 1.6 / .82, 70), MINW, 1000), h = w * .82;
     const x = clamp((Math.max(...xs) + Math.min(...xs)) / 2 - w / 2, 0, 1000 - w), y = clamp((Math.max(...ys) + Math.min(...ys)) / 2 - h / 2, 0, 820 - h);
     animate({ x, y, w, h });
   }
   function animate(to) {
     cancelAnimationFrame(tw);
     const from = { ...vb }, t0 = performance.now(), d = reduce ? 1 : 650;
-    const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); for (const key in vb) vb[key] = from[key] + (to[key] - from[key]) * e; setVB(); render(); if (k < 1) tw = requestAnimationFrame(step); };
+    const step = t => { const q = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - q, 3); for (const key in vb) vb[key] = from[key] + (to[key] - from[key]) * e; setVB(); render(); if (q < 1) tw = requestAnimationFrame(step); };
     tw = requestAnimationFrame(step);
   }
-  function place(p) {
-    const r = svg.getBoundingClientRect(), br = box.getBoundingClientRect();
-    const px = p.sx ?? p.x, py = p.sy ?? p.y;
-    const x = (px - vb.x) / vb.w * r.width + (r.left - br.left), y = (py - vb.y) / vb.h * r.height + (r.top - br.top);
-    const half = card.offsetWidth / 2 + 8;
-    card.style.left = clamp(x, half, br.width - half) + 'px';
-    card.style.top = Math.max(y, card.offsetHeight + 30) + 'px';
-  }
-  function show(p) {
-    selected = p;
-    $('#mcLogo').src = logoSrc(p.logo); $('#mcName').textContent = p.name; $('#mcCity').textContent = p.city;
-    card.classList.add('show'); render();
-    $$('#schoolList button').forEach(b => b.classList.toggle('sel', +b.dataset.i === p.i));
-  }
-  function hide() { selected = null; card.classList.remove('show'); render(); $$('#schoolList button').forEach(b => b.classList.remove('sel')); }
-  box.addEventListener('click', e => { if (!e.target.closest('.pin,.cluster,.map-card,.map-tools')) hide(); });
-  $('#mcClose')?.addEventListener('click', e => { e.stopPropagation(); hide(); });
-  reset.addEventListener('click', e => { e.stopPropagation(); hide(); animate({ ...FULL }); $$('#regionChips .chip').forEach((c, i) => c.setAttribute('aria-pressed', i === 0)); });
-
+  const setCount = r => {
+    if (!r) { cntB.textContent = ALL[0]; cntS.textContent = ALL[1]; return; }
+    cntB.textContent = pts.filter(p => p.reg === r).length; cntS.textContent = `colegios en ${REG[r][2]}`;
+  };
   const chips = $('#regionChips');
-  chips.innerHTML = [['', 'Toda España y Portugal']].concat(Object.entries(REG).map(([k, v]) => [k, v[0]]))
-    .map(([k, l], i) => `<button type="button" class="chip" data-r="${k}" aria-pressed="${i === 0}">${l}</button>`).join('');
+  const pick = r => { $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x.dataset.r === r)); setCount(r); };
+  chips.innerHTML = [['', 'Toda España y Portugal']].concat(Object.entries(REG).map(([key, v]) => [key, v[0]]))
+    .map(([key, l], i) => `<button type="button" class="chip" data-r="${key}" aria-pressed="${i === 0}">${l}</button>`).join('');
   $$('.chip', chips).forEach(c => c.addEventListener('click', () => {
-    $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === c)); hide(); hint?.classList.add('off');
-    const r = c.dataset.r; if (!r) return animate({ ...FULL });
-    { const g = pts.filter(p => p.reg === r); zoomTo(g, g.length > 1 ? 'cluster' : 200); }
-    renderList(r);
+    const r = c.dataset.r; pick(r); hint?.classList.add('off');
+    if (!r) return animate({ ...FULL });
+    zoomTo(pts.filter(p => p.reg === r));
   }));
-  const list = $('#schoolList');
-  function renderList(reg) {
-    if (!list) return;
-    list.innerHTML = pts.filter(s => !reg || s.reg === reg).map(s =>
-      `<li><button type="button" data-i="${s.i}" style="--pc:${REG[s.reg][1]}"><img src="${logoSrc(s.logo)}" alt="" loading="lazy"><span><b>${s.name}</b><small>${s.city}</small></span><i class="reg"></i></button></li>`).join('');
-    $$('button', list).forEach(b => b.addEventListener('click', () => { const p = pts[+b.dataset.i]; zoomTo([p], 260); setTimeout(() => show(p), reduce ? 0 : 680); }));
-  }
-  renderList('');
-  /* C. School search */
-  const sIn = $('#schoolSearch'), sList = $('#searchList');
-  if (sIn) {
-    const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    let hits = [], act = -1;
-    const close = () => { sList.hidden = true; sIn.setAttribute('aria-expanded', 'false'); act = -1; };
-    const choose = p => {
-      sIn.value = p.name; close(); hint?.classList.add('off');
-      $$('#regionChips .chip').forEach((c, i) => c.setAttribute('aria-pressed', i === 0));
-      zoomTo([p], 200); setTimeout(() => show(p), reduce ? 0 : 700);
-      box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    };
-    const paint = () => {
-      const q = norm(sIn.value.trim());
-      if (!q) return close();
-      hits = pts.filter(p => norm(p.name + ' ' + p.city).includes(q)).slice(0, 6);
-      sList.innerHTML = hits.length
-        ? hits.map((p, i) => `<li role="option" id="sopt${i}" aria-selected="${i === act}"><img src="${logoSrc(p.logo)}" alt=""><span><b>${p.name}</b><small>${p.city}</small></span></li>`).join('')
-        : `<li class="none">Aún no está en el mapa. <a href="book-fair-experience.html#book">Lleva una feria a tu colegio →</a></li>`;
-      sList.hidden = false; sIn.setAttribute('aria-expanded', 'true');
-      $$('li[role="option"]', sList).forEach((li, i) => li.addEventListener('mousedown', e => { e.preventDefault(); choose(hits[i]); }));
-    };
-    sIn.addEventListener('input', () => { act = -1; paint(); });
-    sIn.addEventListener('keydown', e => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!hits.length) return; act = (act + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; paint(); sIn.setAttribute('aria-activedescendant', 'sopt' + act); }
-      if (e.key === 'Enter') { e.preventDefault(); if (hits.length) choose(hits[Math.max(act, 0)]); }
-      if (e.key === 'Escape') close();
-    });
-    sIn.addEventListener('blur', () => setTimeout(close, 120));
-  }
+  reset.addEventListener('click', e => { e.stopPropagation(); pick(''); animate({ ...FULL }); });
   setVB(); render();
-  addEventListener('resize', () => { render(); if (selected) place(selected); });
+  addEventListener('resize', render);
 }
 
 /* ---------- Full booking form ---------- */
@@ -649,7 +561,7 @@ if (cal) {
 /* ---------- D. Corkboard (Testimonials) ---------- */
 const cork = $('#cork');
 if (cork) {
-  const notes = [...QUOTES, { short: "¡Muchísimas gracias por los libros! ¡Habéis hecho muy feliz a esta profe de Year 4!", full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'Colegio colaborador', l: null, c: '#FFC21A' }];
+  const notes = [...QUOTES, { short: "¡Muchísimas gracias por los libros! ¡Habéis hecho muy feliz a esta profe de Year 4!", full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'British School of Alzira', l: null, c: '#FFC21A' }];
   const paper = ['#FFF3CC', '#DDF5F6', '#FFE3EC', '#E6F6DF', '#ECE6FA', '#FFE9D6'];
   cork.innerHTML = notes.map((t, i) => `<button type="button" class="note" data-i="${i}" style="--bg:${paper[i % paper.length]};--rot:${[-4, 3, -2, 5, -5, 2][i % 6]}deg;--pin:${t.c}">
       <i class="pin-head" aria-hidden="true"></i>
@@ -756,12 +668,13 @@ $$('.simple-form').forEach(f => {
 const tourImg = $('#tourImg');
 if (tourImg) {
   const SPOTS = [
-    { x: 70, y: 44, c: '#FF5C8D', t: 'Álbumes ilustrados y libros para bebés', a: '0–7 años', d: 'Libros con texturas, pop-up, con sonidos y álbumes ilustrados, colocados en plano para que los más pequeños vean todas las portadas.' },
-    { x: 45, y: 47, c: '#19B5BF', t: 'Primeros lectores y novelas por capítulos', a: '5–11 años', d: 'Primeras lecturas, las colecciones que más gustan, historias divertidas y aventuras, ordenadas por nivel de lectura.' },
-    { x: 26, y: 52, c: '#7B5BD6', t: 'Novela juvenil y divulgación', a: '11+ años', d: 'Novelas, novelas gráficas, ciencia, historia y libros de repaso para los mayores.' },
-    { x: 8, y: 56, c: '#5DBB46', t: 'Libros para profesores', a: 'Para el claustro', d: 'Lecturas para el aula, packs para la clase y libros para preparar las clases de inglés.' },
-    { x: 92, y: 84, c: '#FF8A2B', t: 'Los más vendidos y novedades', a: 'Todas las edades', d: 'Los libros de los que todo el mundo habla este trimestre, justo en la entrada.' },
-    { x: 83, y: 17, c: '#FFC21A', t: 'Caja', a: 'Nuestro equipo', d: 'Los alumnos pagan con el dinero de su sobre de English Libros. Los padres que vengan al final del día pueden pagar con tarjeta o Bizum.' }
+    { x: 87, y: 27, c: '#FF5C8D', t: 'Álbumes ilustrados y libros para bebés', a: '0–6 años', d: 'Libros con texturas, pop-up, con sonidos y álbumes ilustrados, colocados en plano para que los más pequeños vean todas las portadas.' },
+    { x: 77, y: 33, c: '#19B5BF', t: 'Primeros lectores y novelas por capítulos', a: '6–12 años', d: 'Desde los primeros libros para leer solos hasta las colecciones más populares, historias divertidas y aventuras. Para todos los niveles y gustos, y para que ganen confianza y amor por la lectura.' },
+    { x: 35, y: 50, c: '#7B5BD6', t: 'Novela juvenil y novela gráfica', a: '13–15 años', d: 'Desde novelas superventas y novelas gráficas hasta misterio, fantasía y aventuras que enganchan, para todos los gustos y niveles de lectura.' },
+    { x: 54, y: 68, c: '#5DBB46', t: 'Libros graduados por colores', a: '5–10 años', d: 'Libros de lectura por bandas de color, graduados por nivel, que acompañan a cada alumno en cada etapa y le ayudan a ganar confianza, fluidez y comprensión hasta leer solo.' },
+    { x: 57, y: 42, c: '#FF8A2B', t: 'Libros de conocimiento', a: '7–13 años', d: 'Descubre el mundo con libros fascinantes de ciencia, historia, geografía, naturaleza, tecnología y mucho más. Libros que despiertan la curiosidad más allá del aula.' },
+    { x: 14, y: 74, c: '#6FC3F2', t: 'Novela young adult', a: '15–18 años', d: 'Novelas superventas y contemporáneas, thrillers, fantasía, romance y distopías: historias a la altura de los gustos y la madurez de los lectores más mayores.' },
+    { x: 71, y: 17, c: '#FFC21A', t: 'Compra de libros', a: 'Efectivo y tarjeta', d: 'Cuando los alumnos han elegido sus libros, pagan con el dinero de su sobre de English Libros. Las familias también pueden visitar la feria, y aceptamos efectivo y tarjeta.' }
   ];
   tourImg.insertAdjacentHTML('beforeend', SPOTS.map((p, i) => `<button type="button" class="hs" style="left:${p.x}%;top:${p.y}%;--hc:${p.c}" data-i="${i}" aria-label="${p.t}"><span>${i + 1}</span></button>`).join(''));
   const panel = $('#tourPanel'), dots = $$('.hs', tourImg);
