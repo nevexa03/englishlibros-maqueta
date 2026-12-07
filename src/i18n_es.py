@@ -577,3 +577,17 @@ JS.append(("`Ages ${a}? Tap me!`", "`¿${a} años? ¡Tócame!`"))
 TR.update({"The English Libros stand ready for a school fair": "El puesto de English Libros listo para una feria escolar"})
 
 TR.update({"Conor at an outdoor English Libros fair": "Conor en una feria de English Libros al aire libre"})
+
+TR.update({
+ "Crates full of English books at a fair": "Cajas llenas de libros en inglés en una feria",
+ "A pupil reading her new book next to her English Libros bag": "Una alumna leyendo su libro nuevo junto a su bolsa de English Libros",
+ "A school hall full of colourful English books": "Un salón de colegio lleno de libros en inglés de colores",
+ "Graphic novels and comics laid out on a fair table": "Novelas gráficas y cómics en una mesa de la feria",
+ "Crates packed with English novels": "Cajas repletas de novelas en inglés",
+ "Two long tables of English books seen from above": "Dos mesas largas de libros en inglés vistas desde arriba",
+ "Pupils reading their new books on the floor": "Alumnos leyendo sus libros nuevos en el suelo",
+ "A fair set up in a school library": "Una feria montada en la biblioteca de un colegio",
+ "Book fair crates set up in a school hall": "Cajas de la feria montadas en el salón de un colegio",
+ "Pupils reading the books they chose": "Alumnos leyendo los libros que han elegido",
+ "Two pupils reading a picture book together": "Dos alumnas leyendo juntas un álbum ilustrado",
+})
