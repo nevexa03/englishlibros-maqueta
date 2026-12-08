@@ -668,13 +668,13 @@ $$('.simple-form').forEach(f => {
 const tourImg = $('#tourImg');
 if (tourImg) {
   const SPOTS = [
-    { x: 87, y: 27, c: '#FF5C8D', t: 'Álbumes ilustrados y libros para bebés', a: '0–6 años', d: 'Libros con texturas, pop-up, con sonidos y álbumes ilustrados, colocados en plano para que los más pequeños vean todas las portadas.' },
-    { x: 77, y: 33, c: '#19B5BF', t: 'Primeros lectores y novelas por capítulos', a: '6–12 años', d: 'Desde los primeros libros para leer solos hasta las colecciones más populares, historias divertidas y aventuras. Para todos los niveles y gustos, y para que ganen confianza y amor por la lectura.' },
-    { x: 35, y: 50, c: '#7B5BD6', t: 'Novela juvenil y novela gráfica', a: '13–15 años', d: 'Desde novelas superventas y novelas gráficas hasta misterio, fantasía y aventuras que enganchan, para todos los gustos y niveles de lectura.' },
-    { x: 54, y: 68, c: '#5DBB46', t: 'Libros graduados por colores', a: '5–10 años', d: 'Libros de lectura por bandas de color, graduados por nivel, que acompañan a cada alumno en cada etapa y le ayudan a ganar confianza, fluidez y comprensión hasta leer solo.' },
-    { x: 57, y: 42, c: '#FF8A2B', t: 'Libros de conocimiento', a: '7–13 años', d: 'Descubre el mundo con libros fascinantes de ciencia, historia, geografía, naturaleza, tecnología y mucho más. Libros que despiertan la curiosidad más allá del aula.' },
-    { x: 14, y: 74, c: '#6FC3F2', t: 'Novela young adult', a: '15–18 años', d: 'Novelas superventas y contemporáneas, thrillers, fantasía, romance y distopías: historias a la altura de los gustos y la madurez de los lectores más mayores.' },
-    { x: 71, y: 17, c: '#FFC21A', t: 'Compra de libros', a: 'Efectivo y tarjeta', d: 'Cuando los alumnos han elegido sus libros, pagan con el dinero de su sobre de English Libros. Las familias también pueden visitar la feria, y aceptamos efectivo y tarjeta.' }
+    { x: 89, y: 28, c: '#FF5C8D', t: 'Álbumes ilustrados y libros para bebés', a: '0–6 años', d: 'Libros con texturas, pop-up, con sonidos y álbumes ilustrados, colocados en plano para que los más pequeños vean todas las portadas.' },
+    { x: 72, y: 33, c: '#19B5BF', t: 'Primeros lectores y novelas por capítulos', a: '6–12 años', d: 'Desde los primeros libros para leer solos hasta las colecciones más populares, historias divertidas y aventuras. Para todos los niveles y gustos, y para que ganen confianza y amor por la lectura.' },
+    { x: 31, y: 50, c: '#7B5BD6', t: 'Novela juvenil y novela gráfica', a: '13–15 años', d: 'Desde novelas superventas y novelas gráficas hasta misterio, fantasía y aventuras que enganchan, para todos los gustos y niveles de lectura.' },
+    { x: 54, y: 67, c: '#5DBB46', t: 'Libros graduados por colores', a: '5–10 años', d: 'Libros de lectura por bandas de color, graduados por nivel, que acompañan a cada alumno en cada etapa y le ayudan a ganar confianza, fluidez y comprensión hasta leer solo.' },
+    { x: 58, y: 42, c: '#FF8A2B', t: 'Libros de conocimiento', a: '7–13 años', d: 'Descubre el mundo con libros fascinantes de ciencia, historia, geografía, naturaleza, tecnología y mucho más. Libros que despiertan la curiosidad más allá del aula.' },
+    { x: 14, y: 71, c: '#6FC3F2', t: 'Novela young adult', a: '15–18 años', d: 'Novelas superventas y contemporáneas, thrillers, fantasía, romance y distopías: historias a la altura de los gustos y la madurez de los lectores más mayores.' },
+    { x: 66, y: 16, c: '#FFC21A', t: 'Compra de libros', a: 'Efectivo y tarjeta', d: 'Cuando los alumnos han elegido sus libros, pagan con el dinero de su sobre de English Libros. Las familias también pueden visitar la feria, y aceptamos efectivo y tarjeta.' }
   ];
   tourImg.insertAdjacentHTML('beforeend', SPOTS.map((p, i) => `<button type="button" class="hs" style="left:${p.x}%;top:${p.y}%;--hc:${p.c}" data-i="${i}" aria-label="${p.t}"><span>${i + 1}</span></button>`).join(''));
   const panel = $('#tourPanel'), dots = $$('.hs', tourImg);

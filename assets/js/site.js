@@ -668,13 +668,13 @@ $$('.simple-form').forEach(f => {
 const tourImg = $('#tourImg');
 if (tourImg) {
   const SPOTS = [
-    { x: 87, y: 27, c: '#FF5C8D', t: 'Picture books & board books', a: 'Ages 0–6', d: 'Touch-and-feel, pop-up, sound books and picture books, laid out flat so little ones can see every cover.' },
-    { x: 77, y: 33, c: '#19B5BF', t: 'Early readers & chapter books', a: 'Ages 6–12', d: 'From first independent readers to popular series, funny stories and exciting adventures. A wide range of reading levels and interests that helps pupils build confidence and a love of reading.' },
-    { x: 35, y: 50, c: '#7B5BD6', t: 'Teen fiction & graphic novels', a: 'Ages 13–15', d: 'From bestselling novels and graphic novels to gripping mysteries, fantasy and adventure stories, for a wide range of interests and reading abilities.' },
-    { x: 54, y: 68, c: '#5DBB46', t: 'Book-banded readers', a: 'Ages 5–10', d: 'Colour-banded reading books, carefully graded by level, that support pupils at every stage and help them build confidence, fluency and comprehension on the way to reading on their own.' },
-    { x: 57, y: 42, c: '#FF8A2B', t: 'Non-fiction', a: 'Ages 7–13', d: 'Explore the world through fascinating books on science, history, geography, nature, technology and much more. Books that spark curiosity and discovery beyond the classroom.' },
-    { x: 14, y: 74, c: '#6FC3F2', t: 'Young adult fiction', a: 'Ages 15–18', d: 'Bestselling and contemporary novels, gripping thrillers, fantasy, romance and dystopian adventures: stories that match the interests and growing maturity of young adult readers.' },
-    { x: 71, y: 17, c: '#FFC21A', t: 'Book purchases', a: 'Cash & card', d: 'Once pupils have chosen their books, they pay with the money in their English Libros envelope. Parents are welcome to visit the fair too, and we accept both cash and card.' }
+    { x: 89, y: 28, c: '#FF5C8D', t: 'Picture books & board books', a: 'Ages 0–6', d: 'Touch-and-feel, pop-up, sound books and picture books, laid out flat so little ones can see every cover.' },
+    { x: 72, y: 33, c: '#19B5BF', t: 'Early readers & chapter books', a: 'Ages 6–12', d: 'From first independent readers to popular series, funny stories and exciting adventures. A wide range of reading levels and interests that helps pupils build confidence and a love of reading.' },
+    { x: 31, y: 50, c: '#7B5BD6', t: 'Teen fiction & graphic novels', a: 'Ages 13–15', d: 'From bestselling novels and graphic novels to gripping mysteries, fantasy and adventure stories, for a wide range of interests and reading abilities.' },
+    { x: 54, y: 67, c: '#5DBB46', t: 'Book-banded readers', a: 'Ages 5–10', d: 'Colour-banded reading books, carefully graded by level, that support pupils at every stage and help them build confidence, fluency and comprehension on the way to reading on their own.' },
+    { x: 58, y: 42, c: '#FF8A2B', t: 'Non-fiction', a: 'Ages 7–13', d: 'Explore the world through fascinating books on science, history, geography, nature, technology and much more. Books that spark curiosity and discovery beyond the classroom.' },
+    { x: 14, y: 71, c: '#6FC3F2', t: 'Young adult fiction', a: 'Ages 15–18', d: 'Bestselling and contemporary novels, gripping thrillers, fantasy, romance and dystopian adventures: stories that match the interests and growing maturity of young adult readers.' },
+    { x: 66, y: 16, c: '#FFC21A', t: 'Book purchases', a: 'Cash & card', d: 'Once pupils have chosen their books, they pay with the money in their English Libros envelope. Parents are welcome to visit the fair too, and we accept both cash and card.' }
   ];
   tourImg.insertAdjacentHTML('beforeend', SPOTS.map((p, i) => `<button type="button" class="hs" style="left:${p.x}%;top:${p.y}%;--hc:${p.c}" data-i="${i}" aria-label="${p.t}"><span>${i + 1}</span></button>`).join(''));
   const panel = $('#tourPanel'), dots = $$('.hs', tourImg);
