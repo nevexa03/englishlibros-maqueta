@@ -545,7 +545,7 @@ TR.update({"English Libros keyrings: Inspiring young readers, one book at a time
 TR.update({"Conor at the English Libros stand in a school": "Conor en el puesto de English Libros en un colegio"})
 
 TR.update({"The people behind every fair.": "Las personas detrás de cada feria.",
- "A team that loves books as much as your pupils do, bringing the fair to schools all over Spain.": "Un equipo al que le encantan los libros tanto como a tus alumnos y que lleva la feria a colegios de toda España."})
+ "A team that loves books as much as your pupils do, bringing the fair to schools across Spain and Portugal.": "Un equipo al que le encantan los libros tanto como a tus alumnos y que lleva la feria a colegios de toda España y Portugal."})
 
 TR.update({"Maqueta · Book Fair Experience.": "Maqueta · La feria.", "Maqueta · Our Partners.": "Maqueta · Colegios.", "Maqueta · Testimonials.": "Maqueta · Opiniones.",
  "Maqueta · About Us.": "Maqueta · Quiénes somos.", "Maqueta · Contact Us.": "Maqueta · Contacto."})
