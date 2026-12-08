@@ -49,4 +49,4 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
    solo con su OK. Quitar el `noindex` y el aviso "Maqueta" en la versión final.
 3. Logo: hay una versión vectorizada en `assets/brand/` (SVG, PDF, EPS, PNG) hecha a partir del PNG de 403 px; el texto
    está redibujado limpio y la ilustración vectorizada. Si Conor encuentra el original del diseñador, mejor ese.
-   `assets/img/logo.webp` (640 px) sale de esta versión.
+   `assets/img/logo-v2.webp` (640 px) sale de esta versión.
