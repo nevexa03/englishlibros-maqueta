@@ -48,5 +48,5 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
    la tienda se queda como está con el header/footer nuevos y el selector EN|ES) → vista previa a Conor → publicar
    solo con su OK. Quitar el `noindex` y el aviso "Maqueta" en la versión final.
 3. Logo: hay una versión vectorizada en `assets/brand/` (SVG, PDF, EPS, PNG) hecha a partir del PNG de 403 px; el texto
-   está redibujado limpio y la ilustración vectorizada. Si Conor encuentra el original del diseñador, mejor ese.
-   `assets/img/logo-v2.webp` (640 px) sale de esta versión.
+   está redibujado limpio y la ilustración se amplió con IA (Real-ESRGAN anime) antes de vectorizarla. Si Conor encuentra el original del diseñador, mejor ese.
+   `assets/img/logo-v3.webp` (640 px) sale de esta versión.
