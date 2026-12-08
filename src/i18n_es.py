@@ -724,3 +724,46 @@ TR.update({
  "You choose the date. We take care of the rest.": "Tú eliges la fecha. Nosotros nos encargamos del resto.",
  "Or reach us directly": "O escríbenos directamente",
 })
+
+# ---------- Video testimonials (v10) ----------
+TR.update({
+ "Video testimonials": "Testimonios en vídeo",
+ "Hear it from our schools.": "Escúchalo de nuestros colegios.",
+ "Teachers, parents and pupils tell us, in their own words, what they love about their English Libros book fair. Tap a video to play it with sound.": "Profesores, familias y alumnos nos cuentan, con sus propias palabras, lo que más les gusta de su feria de English Libros. Toca un vídeo para verlo con sonido.",
+ "Play video": "Ver vídeo",
+ "They always bring books that will include all of our students.": "Siempre traen libros pensados para incluir a todos nuestros alumnos.",
+ "It's a real chance for the children to see a book outside of the books in the classroom.": "Es una oportunidad de verdad para que los niños descubran libros más allá de los de clase.",
+ "We can find lots of English books we can't find elsewhere.": "Encontramos muchísimos libros en inglés que no encontramos en ningún otro sitio.",
+ "I love reading, and at this book fair I found this lovely book.": "Me encanta leer, y en esta feria he encontrado este libro precioso.",
+ "I found new books, like Harry Potter, and much more.": "He encontrado libros nuevos, como Harry Potter, y muchos más.",
+ "I love reading, and in my free time I always, always read this book.": "Me encanta leer, y en mi tiempo libre siempre, siempre leo este libro.",
+ "Special educational needs teacher, Newton College": "Profesora de necesidades educativas especiales, Newton College",
+ "Nursery 2 teacher": "Profesora de Nursery 2",
+ "Parent": "Madre de alumnas",
+ "Pupil, class 6B": "Alumna de 6B",
+ "Pupil, Year 4": "Alumna de Year 4",
+ "Pupil, Year 2": "Alumna de Year 2",
+ "Linda Robinson, Special educational needs teacher, Newton College": "Linda Robinson, profesora de necesidades educativas especiales, Newton College",
+ "Grace, Nursery 2 teacher": "Grace, profesora de Nursery 2",
+ "Katie, Parent": "Katie, madre de alumnas",
+ "Claudia, Pupil, class 6B": "Claudia, alumna de 6B",
+ "Bella, Pupil, Year 4": "Bella, alumna de Year 4",
+ "Laura, Pupil, Year 2": "Laura, alumna de Year 2",
+ "Read every review and watch the videos →": "Lee todas las opiniones y mira los vídeos →",
+})
+
+# ---------- New gallery photos (v10) ----------
+TR.update({
+ 'Pupils sitting in a circle reading their new books': 'Alumnos sentados en círculo leyendo sus libros nuevos',
+ 'A pupil reading next to her English Libros bag': 'Una alumna leyendo junto a su bolsa de English Libros',
+ 'Harry Potter books at the fair': 'Libros de Harry Potter en la feria',
+ 'An outdoor fair under the trees': 'Una feria al aire libre bajo los árboles',
+ 'Two pupils reading a picture book together': 'Dos alumnas leyendo juntas un álbum ilustrado',
+ 'Board books and sound books for the youngest readers': 'Libros de cartón y con sonidos para los más pequeños',
+ 'A fair in a large school hall, seen from above': 'Una feria en un gran vestíbulo de colegio, vista desde arriba',
+ 'Pupils reading on the floor after the fair': 'Alumnas leyendo en el suelo después de la feria',
+ 'Christmas books and activity packs': 'Libros de Navidad y packs de actividades',
+ 'A fair set up in a school courtyard': 'Una feria montada en el patio de un colegio',
+ 'Pupils reading on the school steps': 'Alumnas leyendo en las escaleras del colegio',
+ 'A table of picture books': 'Una mesa de álbumes ilustrados',
+})

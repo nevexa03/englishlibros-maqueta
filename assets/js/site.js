@@ -692,6 +692,16 @@ if (tourImg) {
   show(0);
 }
 
+/* ---------- Video testimonials: play one at a time, with sound ---------- */
+$$('.vt').forEach(f => {
+  const v = $('video', f);
+  $('.vt-play', f).addEventListener('click', () => {
+    $$('.vt video').forEach(o => { if (o !== v) o.pause(); });
+    f.classList.add('playing'); v.controls = true; v.play();
+  });
+  v.addEventListener('ended', () => { f.classList.remove('playing'); v.controls = false; v.load(); });
+});
+
 observeReveal();
 
 /* ---------- Footer shelf wave (phones) ---------- */
