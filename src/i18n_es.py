@@ -767,3 +767,21 @@ TR.update({
  'Pupils reading on the school steps': 'Alumnas leyendo en las escaleras del colegio',
  'A table of picture books': 'Una mesa de álbumes ilustrados',
 })
+
+# ---------- More gallery photos (v11) ----------
+TR.update({
+ 'A school hall full of crates and tables of English books': 'Un salón de colegio lleno de cajas y mesas de libros en inglés',
+ 'Rows of book crates ready for pupils': 'Filas de cajas de libros listas para los alumnos',
+ 'Dog Man and other graphic novels pupils love': 'Dog Man y otras novelas gráficas que encantan a los alumnos',
+ 'A fair set up in a school atrium': 'Una feria montada en el atrio de un colegio',
+ 'Picture books displayed in a school library corner': 'Álbumes ilustrados expuestos en un rincón de la biblioteca',
+ 'Pop-up and lift-the-flap books': 'Libros pop-up y con solapas',
+ 'A table of non-fiction books': 'Una mesa de libros de conocimiento',
+ 'A colourful display of picture books': 'Una exposición colorida de álbumes ilustrados',
+ 'A fair set up in a large school library': 'Una feria montada en una gran biblioteca escolar',
+ 'A long table of books in a school courtyard': 'Una mesa larga de libros en el patio de un colegio',
+ 'Tables of books across a school library': 'Mesas de libros por toda la biblioteca del colegio',
+ 'Picture books in a bright glass hall': 'Álbumes ilustrados en un vestíbulo luminoso',
+})
+
+TR.update({'Close notice': 'Cerrar aviso'})

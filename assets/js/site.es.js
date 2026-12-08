@@ -81,7 +81,8 @@ const onScroll = () => {
     bar.classList.toggle('show', scrollY > 320 && !formInView);
   }
 };
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
+let sTick = false;
+addEventListener('scroll', () => { if (!sTick) { sTick = true; requestAnimationFrame(() => { sTick = false; onScroll(); }); } }, { passive: true }); onScroll();
 const mnav = $('#mobileNav'), mbtn = $('#menuBtn');
 const setMenu = open => { mnav.classList.toggle('open', open); mnav.setAttribute('aria-hidden', !open); mbtn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
 mbtn?.addEventListener('click', () => setMenu(true));
@@ -126,6 +127,9 @@ if (mq) {
   const seen = new Set(), uniq = SCHOOLS.filter(s => !BADGE_ONLY.has(s.logo) && !seen.has(s.logo) && seen.add(s.logo));
   const html = uniq.map(s => `<figure><img src="${logoSrc(s.logo)}" alt="${s.name}" loading="lazy"></figure>`).join('');
   mq.innerHTML = html + html.replace(/<figure>/g, '<figure aria-hidden="true">');
+  // the track moves sideways, so lazy logos would pop in empty: fetch them once the page has loaded
+  const eagerLogos = () => setTimeout(() => $$('img', mq).forEach(i => { i.loading = 'eager'; }), 1200);
+  if (document.readyState === 'complete') eagerLogos(); else addEventListener('load', eagerLogos, { once: true });
 }
 
 /* ---------- Journey: the book van ---------- */
@@ -170,11 +174,11 @@ if (stage) {
     const r = stage.getBoundingClientRect(), vh = innerHeight;
     return clamp((vh * .8 - r.top) / (vh * .25 + r.height), 0, 1);
   }
-  let last = -1;
+  let last = -1, vanW = 0, jTick = false;
   function update() {
     if (!path) return;
     const l = override !== null ? override : progress() * L;
-    const p = path.getPointAtLength(l), vw = van.getBoundingClientRect().width || 80;
+    const p = path.getPointAtLength(l), vw = vanW || (vanW = van.getBoundingClientRect().width) || 80;
     van.style.transform = `translate(${p.x - vw / 2}px,${p.y - vw * .5}px)`;
     done.style.strokeDashoffset = L - l;
     const stops = $$('.stop', road);
@@ -188,9 +192,9 @@ if (stage) {
     requestAnimationFrame(step);
   }
   cards.forEach((c, i) => c.addEventListener('click', () => tweenTo(stopLen[i])));
-  addEventListener('scroll', () => { override = null; update(); }, { passive: true });
+  addEventListener('scroll', () => { override = null; if (!jTick) { jTick = true; requestAnimationFrame(() => { jTick = false; update(); }); } }, { passive: true });
   let lastW = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; layout(); } });
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; vanW = 0; layout(); } });
   addEventListener('load', layout);
   layout();
 }
@@ -444,7 +448,7 @@ if (gal) {
       $('.lb-x', lb).onclick = close; $('.lb-p', lb).onclick = () => open(li - 1); $('.lb-n', lb).onclick = () => open(li + 1);
       lb.addEventListener('click', e => { if (e.target === lb) close(); });
     }
-    lb.hidden = false; $('img', lb).src = img.src.replace(/-(600|1000)\.webp$/, '.webp'); $('img', lb).alt = img.alt; document.body.style.overflow = 'hidden'; $('.lb-x', lb).focus();
+    lb.hidden = false; $('img', lb).src = img.src.replace(/-(320|600|1000)\.webp$/, '.webp'); $('img', lb).alt = img.alt; document.body.style.overflow = 'hidden'; $('.lb-x', lb).focus();
   };
   const close = () => { lb.hidden = true; document.body.style.overflow = ''; items[li].focus(); };
   items.forEach((b, i) => b.addEventListener('click', () => open(i)));
@@ -676,7 +680,7 @@ if (tourImg) {
     { x: 14, y: 71, c: '#6FC3F2', t: 'Novela young adult', a: '15–18 años', d: 'Novelas superventas y contemporáneas, thrillers, fantasía, romance y distopías: historias a la altura de los gustos y la madurez de los lectores más mayores.' },
     { x: 66, y: 16, c: '#FFC21A', t: 'Compra de libros', a: 'Efectivo y tarjeta', d: 'Cuando los alumnos han elegido sus libros, pagan con el dinero de su sobre de English Libros. Las familias también pueden visitar la feria, y aceptamos efectivo y tarjeta.' }
   ];
-  tourImg.insertAdjacentHTML('beforeend', SPOTS.map((p, i) => `<button type="button" class="hs" style="left:${p.x}%;top:${p.y}%;--hc:${p.c}" data-i="${i}" aria-label="${p.t}"><span>${i + 1}</span></button>`).join(''));
+  tourImg.insertAdjacentHTML('beforeend', SPOTS.map((p, i) => `<button type="button" class="hs" style="left:${p.x}%;top:${p.y}%;--hc:${p.c}" data-i="${i}" aria-label="${i + 1}. ${p.t}"><span>${i + 1}</span></button>`).join(''));
   const panel = $('#tourPanel'), dots = $$('.hs', tourImg);
   let cur = 0;
   const show = i => {

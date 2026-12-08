@@ -1233,3 +1233,18 @@ html[lang="es"] .hero h1{font-size:clamp(40px,5.3vw,70px)}
   .gallery.collapsed button:nth-child(n+13){display:none}
   .gallery.collapsed + .gallery-more{display:flex}
 }
+/* v11: bigger touch areas for the small header controls on phones */
+@media (pointer:coarse){.lang-sw a,#closeNote{position:relative}.lang-sw a::after{content:"";position:absolute;inset:-10px -3px}#closeNote::after{content:"";position:absolute;inset:-8px}}
+/* v11: never squash the logo when the header row is tight */
+.logo{flex-shrink:0}
+@media (min-width:1241px){.site-header .wrap{gap:18px}.logo img{height:54px}}
+@media (max-width:400px){.site-header .logo img{height:38px}.header-actions{gap:0}.header-actions .icon-btn{width:40px;height:40px}.site-header .wrap{gap:6px}}
+@media (max-width:350px){.site-header .logo img{height:34px}.header-actions a.icon-btn[href$="/search"]{display:none}}
+/* v11: readable text on the pink card + 24px testimonial dots (easier to tap) */
+.bento .b4 p{color:var(--ink);opacity:1}
+.dots{gap:0;margin-left:2px}
+.dots button{width:24px;height:24px;background:transparent;display:grid;place-items:center;transition:width .3s}
+.dots button::before{content:"";width:10px;height:10px;border-radius:999px;background:rgba(27,37,80,.25);transition:width .3s,background .3s}
+.dots button[aria-current="true"]{width:38px;background:transparent}
+.dots button[aria-current="true"]::before{width:30px;background:var(--ink)}
+@media (min-width:641px){.bento .b4{display:flex;flex-direction:column;justify-content:center}}
