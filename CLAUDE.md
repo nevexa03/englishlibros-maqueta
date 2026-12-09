@@ -52,6 +52,10 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   nos encargamos de todo. Sin caras de niños en primer plano (se manda a colegios nuevos). Email: `englishlibros@hotmail.com`
   hasta que funcione bookfairs@. Sin web por ahora:
   Pablo añadirá web y correo nuevo cuando la web nueva esté publicada (`WEB` sigue en build_dossier.py). Las fotos van como JPEG (`dossier/img/`) para que el PDF pese ~2 MB.
+  Sin `box-shadow` con desenfoque, `opacity` ni `rgba` en el dossier: en el visor de PDF del iPhone salen como rectángulos grises
+  (se quitaron el 9 dic 2026 porque Conor los veía en su móvil).
+- **"Students", no "pupils"** (lo pidió Conor el 9 dic 2026), en la web y en los dossiers. Los nombres de archivo `pupil-*.webp`
+  y los id de formulario (`q-pupils`, `f-pupils`) se quedan como están porque no se ven.
 
 ## Acuerdos con Conor (traídos de los chats de la cuenta anterior de Claude, nov–dic 2026)
 - **Fases**: ahora la **fase A = la web** (inicio, Book Fair Experience, Our Partners, Testimonials, About Us, Contact, FAQ).

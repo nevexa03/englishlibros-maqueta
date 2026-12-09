@@ -202,7 +202,7 @@ if (stage) {
 /* ---------- Library calculator ---------- */
 const calc = $('#calc');
 if (calc) {
-  // Example assumptions until Conor confirms: 60% of pupils buy, €12 average, [20%] back to the library, €10 per library book.
+  // Example assumptions until Conor confirms: 60% of students buy, €12 average, [20%] back to the library, €10 per library book.
   const A = { buy: .6, spend: 12, pct: .2, book: 10 };
   const range = $('#pupils', calc), out = $('#pupilsOut', calc), num = $('#booksNum', calc), yr = $('#booksYear', calc), shelf = $('#calcShelf', calc);
   const cols = ['#19B5BF', '#FFC21A', '#FF5C8D', '#5DBB46', '#FF8A2B', '#7B5BD6', '#1B2550'];
@@ -210,7 +210,7 @@ if (calc) {
   const books = () => Math.round(+range.value * A.buy * A.spend * A.pct / A.book);
   function render() {
     const v = +range.value, b = books();
-    out.textContent = fmt(v) + ' pupils';
+    out.textContent = fmt(v) + ' students';
     range.style.setProperty('--p', ((v - range.min) / (range.max - range.min) * 100) + '%');
     yr.textContent = fmt(b * fairs);
     cancelAnimationFrame(anim);
