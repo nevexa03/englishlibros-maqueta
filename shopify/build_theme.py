@@ -1,0 +1,692 @@
+"""Turns the mockup (src/) into Shopify theme files (shopify/theme/) for the new Dawn theme.
+
+The mockup stays the single source of truth: run `python3 -I shopify/build_theme.py` after any change
+to src/, assets/css/site.css or assets/js/site.js, then upload the files in shopify/theme/.
+
+- Every text that has a Spanish translation in src/i18n_es.py becomes a locale key (el.*), so the
+  page renders in English or Spanish depending on the shop language (locales/en.default.json, es.json).
+- Photos, logos and videos come from Shopify > Content > Files (same file names as in assets/).
+- Each top-level <section> of a page becomes a theme section, so they can be hidden or reordered
+  in the theme editor.
+"""
+import json, re, os, sys, hashlib, html as H, unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'src'))
+from i18n_es import TR, JS  # noqa: E402
+
+OUT = os.path.join(ROOT, 'shopify', 'theme')
+S = lambda *p: os.path.join(ROOT, 'src', *p)
+read = lambda p: open(p, encoding='utf-8').read()
+ALIAS = {'form': 'form-full', 'form-light': 'form-full'}
+
+# ---------------------------------------------------------------- pages
+# mockup file -> (template, page handle in Shopify, short label for the theme editor)
+PAGES = {
+    'index.html': ('index', None, 'Home'),
+    'book-fair-experience.html': ('page.book-fair-experience', 'book-fair-experience', 'Fair'),
+    'our-partners.html': ('page.where-you-can-find-us', 'where-can-you-find-us', 'Partners'),
+    'testimonials.html': ('page.testimonials', 'testimonials', 'Reviews'),
+    'about-us.html': ('page.about-us', 'about-us', 'About'),
+    'contact-us.html': ('page.contact', 'contact', 'Contact'),
+    'shop.html': ('page.shop', 'shop', 'Shop'),
+    'legal-notice.html': ('page.legal-notice', 'legal-notice', 'Legal'),
+    'privacy-policy.html': ('page.privacy-policy', 'privacy-policy', 'Privacy'),
+}
+LINK = {fn: ('/' if h is None else '/pages/' + h) for fn, (_, h, _l) in PAGES.items()}
+
+# Texts that only exist in the Shopify version (not in the mockup)
+EXTRA_TR = {
+    "English books for every age.": "Libros en inglés para todas las edades.",
+    "Picture books, early readers, fiction and non-fiction, chosen by the team behind our school book fairs and delivered to your door.":
+        "Álbumes ilustrados, primeros lectores, ficción y no ficción, elegidos por el equipo de nuestras ferias escolares y enviados a tu casa.",
+    "All books": "Todos los libros",
+    "Shop by age:": "Comprar por edad:",
+    "View book →": "Ver libro →",
+    "book cover": "portada del libro",
+    "Sold out": "Agotado",
+    "Ages {{ lo }}–{{ hi }}": "{{ lo }}–{{ hi }} años",
+    "Ages {{ lo }}+": "{{ lo }}+ años",
+    "Previous page": "Página anterior",
+    "Next page": "Página siguiente",
+    "Basket": "Cesta",
+    "items": "artículos",
+    "Sorry, something went wrong. Please check the form and try again.":
+        "Lo sentimos, algo ha fallado. Revisa el formulario e inténtalo de nuevo.",
+    "WA_TEXT": "Hola%20Conor%2C%20me%20gustar%C3%ADa%20organizar%20una%20feria%20del%20libro%20en%20mi%20colegio.",
+}
+ALL_TR = dict(TR, **EXTRA_TR)
+
+# ---------------------------------------------------------------- locale keys
+KEYS, EN, ES = {}, {}, {}
+def key(text, ns='el'):
+    """Stable, readable locale key for an English text."""
+    if (ns, text) in KEYS:
+        return KEYS[(ns, text)]
+    base = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+    base = re.sub(r'\{\{[^}]*\}\}', '', base)
+    base = re.sub(r'[^a-z0-9]+', '_', base).strip('_')[:44].rstrip('_') or 'text'
+    k, n = base, 2
+    while f'{ns}.{k}' in EN:
+        k = f'{base}_{n}'; n += 1
+    full = f'{ns}.{k}'
+    KEYS[(ns, text)] = full
+    EN[full] = text
+    ES[full] = ALL_TR.get(text, text)
+    return full
+
+def t(text, ns='el'):
+    return "{{ '%s' | t }}" % key(text, ns)
+
+# ---------------------------------------------------------------- html helpers
+def expand(html):
+    def rep(m):
+        name = m.group(1)
+        body = read(S('snippets', ALIAS.get(name, name) + '.html'))
+        if name == 'form-light':
+            body = body.replace('class="form-card"', 'class="form-card light"', 1)
+        return expand(body)
+    return re.sub(r'\{\{> ([a-z\-]+)\}\}', rep, html)
+
+ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'content')
+def translate(page):
+    """Whole text nodes and attribute values with a Spanish translation become locale keys."""
+    out, pos, skip = [], 0, 0
+    for m in re.finditer(r'<[^>]+>', page):
+        seg = page[pos:m.start()]
+        out.append(seg if skip else tr_text(seg))
+        tag = m.group(0); low = tag.lower()
+        if re.match(r'<(script|style)\b', low): skip += 1
+        elif re.match(r'</(script|style)\b', low): skip -= 1
+        else:
+            def ra(a):
+                v = H.unescape(a.group(2))
+                return a.group(1) + '="' + (t(v) if v in ALL_TR else a.group(2)) + '"'
+            tag = re.sub(r'\b(' + '|'.join(ATTRS) + r')="([^"]*)"', ra, tag)
+        out.append(tag); pos = m.end()
+    out.append(page[pos:])
+    return ''.join(out)
+
+def tr_text(seg):
+    core = seg.strip()
+    if not core or '{{' in core or '{%' in core:
+        return seg
+    k = H.unescape(core)
+    if k in ALL_TR:
+        return seg[:len(seg) - len(seg.lstrip())] + t(k) + seg[len(seg.rstrip()):]
+    return seg
+
+FOCUS = {}
+exec(re.search(r'^FOCUS = .*$', read(os.path.join(ROOT, 'build.py')), re.M).group(0))
+FILES_USED = set()
+def responsive(page):
+    """Photos come from Shopify Files; the CDN resizes them with ?width= (600/1000/full)."""
+    from PIL import Image
+    def rep(m):
+        tag, name = m.group(0), m.group(1)
+        FILES_USED.add(name + '.webp')
+        if name in FOCUS and 'object-position' not in tag:
+            tag = tag.replace('<img ', f'<img style="object-position:{FOCUS[name]}" ', 1)
+        sizes = '(max-width: 700px) 60vw, 34vw'
+        ds = re.search(r' data-sizes="([^"]+)"', tag)
+        if ds:
+            sizes = ds.group(1); tag = tag.replace(ds.group(0), '', 1)
+        if 'srcset=' in tag or not os.path.exists(os.path.join(ROOT, 'assets', 'img', name + '-600.webp')):
+            return tag
+        w = Image.open(os.path.join(ROOT, 'assets', 'img', name + '.webp')).width
+        u = '{{ F }}' + name + '.webp'
+        ws = [x for x in (320, 600, 1000) if x < w]
+        srcset = ', '.join(f'{u}?width={x} {x}w' for x in ws) + f', {u} {w}w'
+        return tag.replace(f'src="assets/img/{name}.webp"', f'src="{u}?width=1000" srcset="{srcset}" sizes="{sizes}"', 1)
+    page = re.sub(r'<img [^>]*src="assets/img/([a-z0-9\-]+)\.webp"[^>]*>', rep, page)
+    def f(m):
+        name = m.group(2)
+        v = re.match(r'(.+)-(320|600|1000)(\.webp)$', name)
+        if v:  # the CDN makes the smaller versions
+            FILES_USED.add(v.group(1) + v.group(3)); return '{{ F }}' + v.group(1) + v.group(3) + '?width=' + v.group(2)
+        FILES_USED.add(name); return '{{ F }}' + name
+    return re.sub(r'(\.\./)?assets/(?:img|logos|video)/([A-Za-z0-9_.\-]+)', f, page)
+
+def links(page):
+    def rep(m):
+        url = m.group(2)
+        page_, _, frag = url.partition('#')
+        if page_ in LINK:
+            path = LINK[page_]
+            new = ('{{ R }}/' if path == '/' else '{{ R }}' + path) + ('#' + frag if frag else '')
+            return m.group(1) + new + '"'
+        return m.group(0)
+    page = re.sub(r'(href=")([a-z\-]+\.html(?:#[\w\-]+)?)"', rep, page)
+    # the shop lives in the same Shopify store now: same tab, same language
+    page = re.sub(r'href="https://englishlibros\.com(/[^"]*)"( target="_blank" rel="noopener")?', r'href="{{ R }}\1"', page)
+    wa_en = "Hi%20Conor%2C%20I%27d%20like%20to%20organise%20a%20book%20fair%20at%20my%20school."
+    page = page.replace(wa_en, "{{ 'el.wa_text' | t }}")
+    return page
+
+FORM_IDS = iter(['formOrder', 'formOther'])
+FIELD = {'email': 'email', 'message': 'body', 'msg': 'body', 'pupils': 'Students', 'school': 'School', 'name': 'Name',
+         'city': 'Town or city', 'role': 'Role', 'phone': 'Phone', 'month': 'Preferred month', 'order': 'Order number'}
+def forms(page):
+    """Mockup forms become native Shopify contact forms (emails go to the shop's contact address)."""
+    def open_form(m):
+        attrs = dict(re.findall(r'([\w-]+)(?:="([^"]*)")?', m.group(1)))
+        fid = attrs.get('id') or next(FORM_IDS)
+        label = {'quickForm': 'Quick fair request', 'fairForm': 'Book a fair (full form)',
+                 'formOrder': 'Online order question', 'formOther': 'Other question'}[fid]
+        cls = attrs.get('class', '')
+        params = f"id: '{fid}'" + (f", class: '{cls}'" if cls else '') + ", novalidate: 'novalidate'"
+        return ("{%- form 'contact', " + params + " -%}"
+                f'<input type="hidden" name="contact[Form]" value="{label}">'
+                "{%- if form.errors %}<p class=\"form-err\" role=\"alert\">" + t('Sorry, something went wrong. Please check the form and try again.') + "</p>{% endif -%}")
+    page = re.sub(r'<form\b([^>]*)>', open_form, page)
+    page = page.replace('</form>', '{%- endform -%}')
+    def field(m):
+        tag, name = m.group(0), m.group(2)
+        if 'type="checkbox"' in tag or name.startswith('contact['):
+            return tag
+        if name not in FIELD:
+            print('  ! form field without a Shopify name:', name)
+            return tag
+        return tag.replace(f'name="{name}"', f'name="contact[{FIELD[name]}]"', 1)
+    # the contact page forms have no name attributes in the mockup
+    by_id = {'name': 'Name', 'email': 'email', 'num': 'Order number', 'msg': 'body'}
+    page = re.sub(r'<(input|textarea) id="[ox]-(name|email|num|msg)"', lambda m: m.group(0) + f' name="contact[{by_id[m.group(2)]}]"', page)
+    page = re.sub(r'<(input|select|textarea)\b[^>]*\bname="([^"]+)"[^>]*>', field, page)
+    return page
+
+def liquify(html, meta):
+    html = re.sub(r'<!--.*?-->', '', html, flags=re.S)
+    html = translate(html)
+    html = links(html)
+    html = responsive(html)
+    html = forms(html)
+    return html
+
+# ---------------------------------------------------------------- page pieces
+HEAD_LIQUID = """{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+"""
+NAV_LIQUID = """{%- liquid
+  assign EL_NAV = ''
+  if template.name == 'index'
+    assign EL_NAV = 'home'
+  elsif template.name == 'page'
+    case page.handle
+      when 'book-fair-experience'
+        assign EL_NAV = 'bfe'
+      when 'where-can-you-find-us'
+        assign EL_NAV = 'partners'
+      when 'testimonials'
+        assign EL_NAV = 'testimonials'
+      when 'about-us'
+        assign EL_NAV = 'about'
+      when 'shop'
+        assign EL_NAV = 'shop'
+      when 'contact'
+        assign EL_NAV = 'contact'
+      when 'legal-notice', 'privacy-policy'
+        assign EL_NAV = 'legal'
+    endcase
+  elsif template.name == 'collection' or template.name == 'product' or template.name == 'list-collections' or template.name == 'cart' or template.name == 'search'
+    assign EL_NAV = 'shop'
+  endif
+  assign EL_PATH = request.path
+  if R != ''
+    assign EL_PATH = request.path | remove_first: R
+  endif
+  if EL_PATH == ''
+    assign EL_PATH = '/'
+  endif
+  assign EL_ES = '/es' | append: EL_PATH
+  if EL_PATH == '/'
+    assign EL_ES = '/es'
+  endif
+-%}
+"""
+
+def top_level_sections(body):
+    out, depth, start = [], 0, None
+    for m in re.finditer(r'<(/?)section\b[^>]*>', body):
+        if not m.group(1):
+            if depth == 0: start = m.start()
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0: out.append(body[start:m.end()])
+    rest = body
+    for s in out: rest = rest.replace(s, '', 1)
+    rest = re.sub(r'<!--.*?-->', '', rest, flags=re.S)
+    assert not re.sub(r'\s+', '', rest), ('content outside sections', rest[:300])
+    return out
+
+def sec_name(chunk):
+    tag = re.match(r'<section\b([^>]*)>', chunk).group(1)
+    m = re.search(r'\bid="([\w-]+)"', tag)
+    if m: return m.group(1).lower()
+    cls = re.search(r'\bclass="([^"]+)"', tag).group(1).split()
+    cls = [c for c in cls if c != 'section'] or ['block']
+    return cls[0]
+
+def schema(name, extra=None):
+    s = {'name': name[:25], 'settings': []}
+    if extra: s.update(extra)
+    return '\n{% schema %}\n' + json.dumps(s, ensure_ascii=False, indent=2) + '\n{% endschema %}\n'
+
+def write(rel, text):
+    p = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8').write(text)
+
+# ---------------------------------------------------------------- page-specific overrides
+HERO_COVERS = re.compile(r'<img src="assets/books/([a-z0-9\-]+)-1\.webp" alt="">')
+def overrides(fn, html):
+    # hero: the three book covers are real products from the shop
+    html = HERO_COVERS.sub(lambda m: "{%- assign p = all_products['" + m.group(1) + "'] -%}{%- if p.featured_image -%}<img src=\"{{ p.featured_image | image_url: width: 420 }}\" alt=\"\" width=\"420\" height=\"420\">{%- endif -%}", html)
+    if fn == 'shop.html':
+        html = re.sub(r'<section class="section shop-preview">.*?</section>', '{{> el-shop-grid}}', html, flags=re.S)
+        html = html.replace('<h1>Your shop, just as it is.</h1>', '<h1>English books for every age.</h1>')
+        html = re.sub(r'<p class="lead">The online shop stays exactly.*?</p>',
+                      '<p class="lead">Picture books, early readers, fiction and non-fiction, chosen by the team behind our school book fairs and delivered to your door.</p>', html, flags=re.S)
+        html = html.replace('{{> el-shop-grid}}', '<section class="section" id="all-books">{{> el-shop-grid}}</section>')
+    return html
+
+SHOP_GRID = """<div class="wrap">
+    {%- paginate collections.all.products by 48 -%}
+    <div class="age-row" style="margin:0 0 28px">
+      <b>""" + t('Shop by age:') + """</b>
+      {%- for c in section.settings.age_collections -%}<a class="chip" href="{{ c.url }}">{{ c.title | remove: ' years' | replace: ' - ', '–' }}</a>{%- endfor -%}
+    </div>
+    <div class="book-grid book-grid--all">
+      {%- for p in collections.all.products -%}{% render 'el-book', p: p, i: forloop.index0 %}{%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+    <nav class="el-pages" aria-label="Pagination">
+      {%- if paginate.previous %}<a class="btn ghost" href="{{ paginate.previous.url }}">← """ + t('Previous page') + """</a>{% endif -%}
+      {%- if paginate.next %}<a class="btn ghost" href="{{ paginate.next.url }}">""" + t('Next page') + """ →</a>{% endif -%}
+    </nav>
+    {%- endif -%}
+    {%- endpaginate -%}
+  </div>"""
+
+BOOK_CARD = """{%- comment -%} One book card, same design as the best sellers of the mockup. {%- endcomment -%}
+{%- liquid
+  assign ages = '0 - 3 years|3 - 5 years|5 - 7 years|7 - 11 years|11 - 13 years|13+ years' | split: '|'
+  assign los = '0,3,5,7,11,13' | split: ','
+  assign his = '3,5,7,11,13,13+' | split: ','
+  assign lo = nil
+  assign hi = nil
+  for a in ages
+    if p.tags contains a
+      if lo == nil
+        assign lo = los[forloop.index0]
+      endif
+      assign hi = his[forloop.index0]
+    endif
+  endfor
+  assign bgs = '#FFF3CC,#DDF5F6,#ECE6FA,#FFE3EC' | split: ','
+  assign bi = i | modulo: 4
+  assign img2 = p.images[1] | default: p.featured_image
+-%}
+<a class="book rv" href="{{ p.url }}" style="transition-delay:{{ i | modulo: 4 | times: 80 }}ms">
+  <div class="cover" style="--bgc:{{ bgs[bi] }}">
+    {%- if lo -%}<span class="age">{% if hi == '13+' %}""" + "{{ '%s' | t: lo: lo }}" % key('Ages {{ lo }}+') + """{% else %}""" + "{{ '%s' | t: lo: lo, hi: hi }}" % key('Ages {{ lo }}–{{ hi }}') + """{% endif %}</span>{%- endif -%}
+    {%- unless p.available %}<span class="badge">""" + t('Sold out') + """</span>{% endunless -%}
+    <div class="inner">
+      {%- if img2 -%}<img class="page" src="{{ img2 | image_url: width: 500 }}" alt="" loading="lazy" width="500" height="500">{%- endif -%}
+      {%- if p.featured_image -%}<img class="front" src="{{ p.featured_image | image_url: width: 500 }}" alt="{{ p.title | escape }} """ + t('book cover') + """" loading="lazy" width="500" height="500">{%- endif -%}
+      <span class="spine"></span>
+    </div>
+  </div>
+  <h3>{{ p.title }}</h3>
+  <div class="meta"><span class="price">{{ p.price | money }}</span><span class="view">""" + t('View book →') + """</span></div>
+</a>
+"""
+
+PRODUCTS_JSON = """{%- comment -%} Shop products for the best sellers and the book finder (site JS reads window.EL_P). {%- endcomment -%}
+<script>window.EL_P={
+{%- for p in collections.all.products limit: 50 -%}
+{%- assign img2 = p.images[1] | default: p.featured_image -%}
+{{ p.handle | json }}:{"t":{{ p.title | json }},"p":{{ p.price | divided_by: 100.0 | json }},"a":{{ p.available | json }},"u":{{ p.url | json }},"tags":{{ p.tags | json }},"i1":{{ p.featured_image | image_url: width: 420 | json }},"i2":{{ img2 | image_url: width: 420 | json }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+};</script>
+"""
+
+# ---------------------------------------------------------------- build pages
+sections, templates, chunk_owner = {}, {}, {}
+page_chunks = {}
+for fn in PAGES:
+    raw = read(S('pages', fn))
+    meta_line, body = raw.split('\n', 1)
+    meta = json.loads(meta_line)
+    tail = '' if meta['nav'] in ('home', 'legal') else '{{> cta}}'
+    html = expand(body + tail)
+    html = overrides(fn, html)
+    vars_ = {'cta-title': meta.get('cta-title', ''), 'testi-link': meta.get('testi-link', ''), 'crumb-home': meta.get('crumb-home', 'Home')}
+    html = re.sub(r'\{\{([a-z\-]+)\}\}', lambda m: vars_[m.group(1)], html)
+    key(meta['title'], 'el_meta'); key(meta['desc'], 'el_meta')
+    PAGES[fn] = PAGES[fn] + (meta,)
+    html = re.sub(r'<div class="hide-mobile">\s*(?:<!--.*?-->\s*)?<section class="([^"]+)"(.*?</section>)\s*</div>',
+                  r'<section class="\1 hide-mobile"\2', html, flags=re.S)
+    chunks = top_level_sections(html)
+    if meta['nav'] == 'legal':
+        # the legal text itself lives in the Shopify page (so private data never enters this public repo)
+        chunks[1] = re.sub(r'(<div class="wrap legal">).*(</div>\s*</section>)$', r'\1{{ page.content }}\2', chunks[1], flags=re.S)
+    page_chunks[fn] = []
+    for ch in chunks:
+        if '{{> el-shop-grid}}' in ch:
+            liq = ch.replace('{{> el-shop-grid}}', SHOP_GRID)
+        else:
+            liq = liquify(ch, meta)
+        h = hashlib.md5(liq.encode()).hexdigest()
+        page_chunks[fn].append((sec_name(ch), h, liq))
+        chunk_owner.setdefault(h, []).append(fn)
+
+pagekey = {fn: os.path.splitext(fn)[0].replace('index', 'home').replace('book-fair-experience', 'fair').replace('our-partners', 'partners').replace('contact-us', 'contact').replace('about-us', 'about').replace('legal-notice', 'legal').replace('privacy-policy', 'privacy') for fn in PAGES}
+done = {}
+for fn, items in page_chunks.items():
+    tpl, handle, label, meta = PAGES[fn]
+    order, secs = [], {}
+    for name, h, liq in items:
+        shared = len(set(chunk_owner[h])) > 1
+        if h not in done:
+            stype = ('el-' + name) if shared else f'el-{pagekey[fn]}-{name}'
+            stype = re.sub(r'[^a-z0-9\-]', '-', stype)
+            while stype in done.values():
+                stype += '-2'
+            done[h] = stype
+            title = (name.replace('-', ' ').capitalize() if shared else f'{label} · {name.replace("-", " ")}')
+            extra = None
+            if '{{> el-shop-grid}}' in liq or 'collections.all.products' in liq:
+                extra = {'settings': [{'type': 'collection_list', 'id': 'age_collections', 'label': 'Age collections', 'limit': 8}]}
+            write(f'sections/{stype}.liquid', HEAD_LIQUID + liq.strip() + '\n' + schema(title, extra))
+        sid = name.replace('-', '_')
+        while sid in secs: sid += '_2'
+        secs[sid] = {'type': done[h], 'settings': {}}
+        if 'age_collections' in read(os.path.join(OUT, 'sections', done[h] + '.liquid')):
+            secs[sid]['settings'] = {'age_collections': ['0-3-years', '3-5-years', '5-7-years', '7-11-years', '11-13-years', '13-years']}
+        order.append(sid)
+    templates[tpl] = {'layout': 'el', 'sections': secs, 'order': order}
+for tpl, data in templates.items():
+    write(f'templates/{tpl}.json', json.dumps(data, indent=2))
+
+# ---------------------------------------------------------------- header & footer
+top = read(S('partials', 'top.html'))
+top = top[top.index('<aside class="topbar"'):top.index('<main id="top">')]
+nav_cur = {k: "{% if EL_NAV == '" + k + "' %} aria-current=\"page\"{% endif %}" for k in ['bfe', 'partners', 'testimonials', 'about', 'shop', 'contact']}
+top = re.sub(r'\{\{nav-([a-z]+)\}\}', lambda m: nav_cur[m.group(1)], top)
+top = top.replace('{{lang-en}}', '{{ EL_PATH }}').replace('{{lang-es}}', '{{ EL_ES }}')
+top = top.replace('{{cur-en}}', "{% if request.locale.iso_code == 'en' %} aria-current=\"true\"{% endif %}")
+top = top.replace('{{cur-es}}', "{% if request.locale.iso_code == 'es' %} aria-current=\"true\"{% endif %}")
+top = top.replace('aria-label="Basket, 0 items"', 'aria-label="BASKET_LABEL"').replace('<span class="cart-count">0</span>', '<span class="cart-count" id="cartCount"{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>')
+top = liquify(top, {})
+top = top.replace('BASKET_LABEL', t('Basket') + ', {{ cart.item_count }} ' + t('items'))
+write('sections/el-header.liquid', HEAD_LIQUID + NAV_LIQUID + top.strip() + '\n' + schema('EL header', {'class': 'el-chrome', 'enabled_on': {'groups': ['header']}}))
+
+bot = read(S('partials', 'bottom.html'))
+bot = bot[bot.index('<footer>'):bot.index('{{extra-scripts}}')]
+bot = bot.replace('© 2026 English Libros.', "© {{ 'now' | date: '%Y' }} English Libros.")
+bot = liquify(bot, {})
+write('sections/el-footer.liquid', HEAD_LIQUID + bot.strip() + '\n' + schema('EL footer', {'class': 'el-chrome', 'enabled_on': {'groups': ['footer']}}))
+write('sections/header-group.json', json.dumps({'type': 'header', 'name': 'Header group', 'sections': {'el_header': {'type': 'el-header', 'settings': {}}}, 'order': ['el_header']}, indent=2))
+write('sections/footer-group.json', json.dumps({'type': 'footer', 'name': 'Footer group', 'sections': {'el_footer': {'type': 'el-footer', 'settings': {}}}, 'order': ['el_footer']}, indent=2))
+
+# ---------------------------------------------------------------- snippets
+write('snippets/el-book.liquid', BOOK_CARD)
+write('snippets/el-products-json.liquid', PRODUCTS_JSON)
+fonts = read(os.path.join(ROOT, 'assets', 'css', 'fonts.css'))
+fonts = re.sub(r"url\(\.\./fonts/([\w\-]+\.woff2)\)", lambda m: "url({{ 'el-%s' | asset_url }})" % m.group(1), fonts)
+write('snippets/el-fonts.liquid', '<style>\n' + fonts + '</style>\n')
+
+# ---------------------------------------------------------------- css
+css = read(os.path.join(ROOT, 'assets', 'css', 'site.css'))
+# each theme section is wrapped in <div class="shopify-section">, so sibling selectors across sections need :has()
+css = css.replace('.page-hero + .testi', '.shopify-section:has(> .page-hero) + .shopify-section > .testi')
+css += """
+/* ===== Shopify version ===== */
+.el-pages{display:flex;justify-content:center;gap:14px;margin-top:40px}
+.book-grid--all{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.book-grid--all{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.book-grid--all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.form-err{grid-column:1/-1;background:#FFE3EC;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700}
+.cart-count[hidden]{display:none}
+.shopify-section{display:block}
+"""
+css += '.shopify-section.el-chrome{display:contents}\n'
+write('assets/el.css', css)
+
+def scope(css, pre='.el-chrome'):
+    """Same styles, limited to the new header and footer, for the shop pages that keep Dawn's layout."""
+    out, i = [], 0
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    while i < len(css):
+        j = css.find('{', i)
+        if j < 0: break
+        sel = css[i:j].strip()
+        depth, k = 1, j + 1
+        while depth:
+            depth += {'{': 1, '}': -1}.get(css[k], 0); k += 1
+        body = css[j + 1:k - 1]
+        if sel.startswith('@media') or sel.startswith('@supports'):
+            inner = scope(body, pre)
+            if inner.strip(): out.append(sel + '{' + inner + '}')
+        elif sel.startswith('@'):
+            out.append(sel + '{' + body + '}')
+        else:
+            parts = []
+            for s_ in sel.split(','):
+                s_ = s_.strip()
+                if s_.startswith(':root'): parts.append(s_)
+                elif s_ == 'body': parts.append(pre)
+                elif s_.startswith(('html', 'body')): continue
+                elif s_.startswith('.js '): parts.append('.js ' + pre + ' ' + s_[4:])
+                elif s_.startswith('.page-'): continue
+                else: parts.append(pre + ' ' + s_)
+            if parts: out.append(','.join(parts) + '{' + body + '}')
+        i = k
+    return '\n'.join(out)
+write('assets/el-chrome.css', scope(css) + '\n.shopify-section.el-chrome{display:contents}\n')
+
+# ---------------------------------------------------------------- js
+js_en = read(os.path.join(ROOT, 'assets', 'js', 'site.js'))
+js_es = js_en
+for a, z in JS:
+    assert a in js_es, ('JS string not found', a[:60])
+    js_es = js_es.replace(a, z)
+
+HELPERS = r"""
+/* ---------- Shopify: shared data and native contact forms ---------- */
+const EL_F = window.EL_F || '', EL_R = window.EL_R || '', EL_P = window.EL_P || {};
+// Send a mockup form as a native Shopify contact form (the page reloads with ?contact_posted=true)
+function elSend(form, data) {
+  const groups = {};
+  $$('input[type=checkbox][name]:not([name^="contact["])', form).forEach(c => { (groups[c.name] = groups[c.name] || []); if (c.checked) groups[c.name].push(c.value); });
+  Object.entries(groups).forEach(([n, v]) => {
+    const name = `contact[${n.charAt(0).toUpperCase() + n.slice(1)}]`;
+    let h = form.querySelector(`input[type=hidden][name="${name}"]`);
+    if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = name; form.appendChild(h); }
+    h.value = v.join(', ');
+  });
+  try { sessionStorage.setItem('elForm', JSON.stringify(Object.assign({ id: form.id }, data || {}))); } catch (e) {}
+  HTMLFormElement.prototype.submit.call(form);
+}
+// After the reload, show the success message of the form that was sent
+function elDone(form, show) {
+  if (!form || !/[?&]contact_posted=true/.test(location.search)) return;
+  let d = {};
+  try { d = JSON.parse(sessionStorage.getItem('elForm') || '{}'); } catch (e) {}
+  if (d.id ? d.id !== form.id : location.hash !== '#' + form.id) return;
+  try { sessionStorage.removeItem('elForm'); } catch (e) {}
+  const pane = form.closest('[id^="pane"]');
+  if (pane) $(`[data-pane="${pane.id.slice(4).toLowerCase()}"]`)?.click();
+  show(d);
+  setTimeout(() => form.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }), 60);
+}
+"""
+
+PATCHES = [
+    # helpers after the small utilities at the top
+    ("const __img = window.__img || (p => p);\n", "const __img = window.__img || (p => p);\n" + HELPERS),
+    # logos from Shopify Files
+    ("const logoSrc = l => `assets/logos/${l}.webp`;", "const logoSrc = l => `${EL_F}${l}.webp`;"),
+    # quick form: real submission
+    ("""    if (!ok) return;
+    $$('.field, .btn, .small', qf).forEach(el => el.hidden = true);
+    $('#qfSchool').textContent = $('#q-school').value;
+    $('#quickDone').classList.add('on');
+  });""", """    if (!ok) return;
+    elSend(qf, { school: $('#q-school').value });
+  });
+  elDone(qf, d => {
+    $$('.field, .btn, .small', qf).forEach(el => el.hidden = true);
+    if (d.school) $('#qfSchool').textContent = d.school;
+    $('#quickDone').classList.add('on');
+  });"""),
+    # full fair form
+    ("""    fsteps.forEach(f => f.classList.remove('on'));
+    $('#progress').hidden = true; $('#formActions').hidden = true;
+    $('#sName').textContent = $('#f-name').value.split(' ')[0];
+    $('#sSchool').textContent = $('#f-school').value;
+    $('#success').classList.add('on');
+    confetti($('.form-card', form.parentElement.parentElement) || form);
+  });
+  showF(0);""", """    elSend(form, { name: $('#f-name').value.split(' ')[0], school: $('#f-school').value });
+  });
+  showF(0);
+  elDone(form, d => {
+    fsteps.forEach(f => f.classList.remove('on'));
+    $('#progress').hidden = true; $('#formActions').hidden = true;
+    if (d.name) $('#sName').textContent = d.name;
+    if (d.school) $('#sSchool').textContent = d.school;
+    $('#success').classList.add('on');
+    setTimeout(() => confetti($('.form-card', form.parentElement.parentElement) || form), 500);
+  });"""),
+    # contact page forms
+    ("""    if (!ok) return;
+    $$('.field, .btn', f).forEach(el => el.hidden = true);
+    $('.simple-done', f).classList.add('on');
+  });""", """    if (!ok) return;
+    elSend(f);
+  });
+  elDone(f, () => {
+    $$('.field, .btn', f).forEach(el => el.hidden = true);
+    $('.simple-done', f).classList.add('on');
+  });"""),
+    # best sellers: real products (photos, prices and links from the shop)
+    ("bk.innerHTML = BOOKS.map((b, i) => `", "bk.innerHTML = BOOKS.filter(b => EL_P[b.h]).map(b => Object.assign({}, b, { p: EL_P[b.h].p, u: EL_P[b.h].u, i1: EL_P[b.h].i1, i2: EL_P[b.h].i2 })).map((b, i) => `"),
+    ('<a class="book rv" href="https://englishlibros.com/products/${b.h}" target="_blank" rel="noopener" style=', '<a class="book rv" href="${EL_R}${b.u}" style='),
+    ('<img class="page" src="assets/books/${b.h}-2.webp" alt="" loading="lazy"><img class="front" src="assets/books/${b.h}-1.webp"',
+     '<img class="page" src="${b.i2}" alt="" loading="lazy"><img class="front" src="${b.i1}"'),
+    # book finder: every product of the shop, with its tags
+    ('<a class="f-main" href="https://englishlibros.com/products/${m.h}" target="_blank" rel="noopener">', '<a class="f-main" href="${EL_R}${m.u}">'),
+    ('<img src="${__img(`assets/books/${m.h}-1.webp`)}"', '<img src="${m.i}"'),
+    ('<a href="https://englishlibros.com/products/${a.h}" target="_blank" rel="noopener"><img src="${__img(`assets/books/${a.h}-1.webp`)}"', '<a href="${EL_R}${a.u}"><img src="${a.i}"'),
+]
+def patch(js):
+    for a, z in PATCHES:
+        assert js.count(a) == 1, ('JS patch target not found once', a[:70])
+        js = js.replace(a, z)
+    js, n = re.subn(r'const DB = \[\[.*?\]\]\.map\(\(\[h, t, p, tags\]\) => \(\{ h, t, p, tags \}\)\);',
+                    'const DB = Object.entries(EL_P).filter(([h, v]) => v.a && v.i1).map(([h, v]) => ({ h, t: v.t, p: v.p, tags: v.tags, u: v.u, i: v.i1 }));', js, flags=re.S)
+    assert n == 1, 'finder DB not found'
+    assert 'assets/' not in js, re.findall(r'.{40}assets/.{40}', js)
+    return js
+wrap = lambda js: '(() => {\n' + js + '\n})();\n'  # own scope: also loaded next to Dawn's scripts on shop pages
+write('assets/el.js', wrap(patch(js_en)))
+write('assets/el.es.js', wrap(patch(js_es)))
+write('assets/el-map-data.js', read(os.path.join(ROOT, 'assets', 'js', 'map-data.js')))
+
+# ---------------------------------------------------------------- layout
+meta_map = {PAGES[fn][1] or 'index': PAGES[fn][3] for fn in PAGES}
+case = '\n'.join(
+    f"    when '{h}'\n      assign EL_TITLE = '{key(m['title'], 'el_meta')}' | t\n      assign EL_DESC = '{key(m['desc'], 'el_meta')}' | t"
+    for h, m in meta_map.items() if h != 'index')
+home = meta_map['index']
+LAYOUT = HEAD_LIQUID + NAV_LIQUID + """{%- liquid
+  assign EL_TITLE = page_title
+  assign EL_DESC = page_description
+  if template.name == 'index'
+    assign EL_TITLE = '""" + key(home['title'], 'el_meta') + """' | t
+    assign EL_DESC = '""" + key(home['desc'], 'el_meta') + """' | t
+  elsif template.name == 'page'
+    case page.handle
+""" + case + """
+    endcase
+  endif
+-%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ EL_TITLE | escape }}</title>
+<meta name="description" content="{{ EL_DESC | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="alternate" hreflang="en" href="{{ request.origin }}{{ EL_PATH }}">
+<link rel="alternate" hreflang="es" href="{{ request.origin }}{{ EL_ES }}">
+<link rel="alternate" hreflang="x-default" href="{{ request.origin }}{{ EL_PATH }}">
+<link rel="icon" type="image/png" href="{{ F }}favicon.png">
+<link rel="apple-touch-icon" href="{{ F }}apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Libros">
+<meta property="og:title" content="{{ EL_TITLE | escape }}">
+<meta property="og:description" content="{{ EL_DESC | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="https:{{ F }}og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B2550">
+<link rel="preload" href="{{ 'el-fredoka-500-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ 'el-nunito-400-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+{% render 'el-fonts' %}
+{{ 'el.css' | asset_url | stylesheet_tag }}
+<script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};</script>
+{%- if template.name == 'index' or page.handle == 'shop' %}{% render 'el-products-json' %}{% endif %}
+{{ content_for_header }}
+</head>
+<body class="page-{{ EL_NAV }}">
+{% sections 'header-group' %}
+<main id="top">
+{{ content_for_layout }}
+</main>
+{% sections 'footer-group' %}
+{%- if EL_NAV == 'partners' %}<script src="{{ 'el-map-data.js' | asset_url }}"></script>{% endif %}
+{%- if request.locale.iso_code == 'es' -%}
+<script src="{{ 'el.es.js' | asset_url }}"></script>
+{%- else -%}
+<script src="{{ 'el.js' | asset_url }}"></script>
+{%- endif %}
+</body>
+</html>
+"""
+write('layout/el.liquid', LAYOUT)
+
+# ---------------------------------------------------------------- locales (merged into Dawn's files on upload)
+key('WA_TEXT')
+EN['el.wa_text'] = "Hi%20Conor%2C%20I%27d%20like%20to%20organise%20a%20book%20fair%20at%20my%20school."
+ES['el.wa_text'] = EXTRA_TR['WA_TEXT']
+def nest(d):
+    out = {}
+    for k, v in sorted(d.items()):
+        a, b = k.split('.', 1)
+        out.setdefault(a, {})[b] = v
+    return out
+write('locales/el.en.json', json.dumps(nest(EN), ensure_ascii=False, indent=1))
+write('locales/el.es.json', json.dumps(nest(ES), ensure_ascii=False, indent=1))
+
+# ---------------------------------------------------------------- legal page bodies (created as Shopify pages)
+legal = {}
+for fn in ('legal-notice.html', 'privacy-policy.html'):
+    for lang, path in (('en', S('pages', fn)), ('es', S('pages_es', fn))):
+        body = read(path).split('\n', 1)[1]
+        m = re.search(r'<div class="wrap legal">(.*)</div>\s*</section>\s*$', body, re.S)
+        b = links(m.group(1)).replace('{{ R }}', '/es' if lang == 'es' else '')
+        legal.setdefault(fn, {})[lang] = re.sub(r'\n\s*', '\n', b.strip())
+json.dump(legal, open(os.path.join(ROOT, 'shopify', 'legal_pages.json'), 'w'), ensure_ascii=False, indent=1)
+
+json.dump(sorted(FILES_USED), open(os.path.join(ROOT, 'shopify', 'files_used.json'), 'w'), indent=0)
+print('theme files:', sum(len(f) for _, _, f in os.walk(OUT)), '| locale keys:', len(EN), '| Files used:', len(FILES_USED))
+print('untranslated (kept in English):', sum(1 for k in EN if EN[k] == ES[k] and k.startswith('el.')))

@@ -1,0 +1,121 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+{%- liquid
+  assign EL_NAV = ''
+  if template.name == 'index'
+    assign EL_NAV = 'home'
+  elsif template.name == 'page'
+    case page.handle
+      when 'book-fair-experience'
+        assign EL_NAV = 'bfe'
+      when 'where-can-you-find-us'
+        assign EL_NAV = 'partners'
+      when 'testimonials'
+        assign EL_NAV = 'testimonials'
+      when 'about-us'
+        assign EL_NAV = 'about'
+      when 'shop'
+        assign EL_NAV = 'shop'
+      when 'contact'
+        assign EL_NAV = 'contact'
+      when 'legal-notice', 'privacy-policy'
+        assign EL_NAV = 'legal'
+    endcase
+  elsif template.name == 'collection' or template.name == 'product' or template.name == 'list-collections' or template.name == 'cart' or template.name == 'search'
+    assign EL_NAV = 'shop'
+  endif
+  assign EL_PATH = request.path
+  if R != ''
+    assign EL_PATH = request.path | remove_first: R
+  endif
+  if EL_PATH == ''
+    assign EL_PATH = '/'
+  endif
+  assign EL_ES = '/es' | append: EL_PATH
+  if EL_PATH == '/'
+    assign EL_ES = '/es'
+  endif
+-%}
+{%- liquid
+  assign EL_TITLE = page_title
+  assign EL_DESC = page_description
+  if template.name == 'index'
+    assign EL_TITLE = 'el_meta.english_libros_english_book_fairs_for_school' | t
+    assign EL_DESC = 'el_meta.english_libros_brings_english_book_fairs_to' | t
+  elsif template.name == 'page'
+    case page.handle
+    when 'book-fair-experience'
+      assign EL_TITLE = 'el_meta.the_book_fair_experience_english_libros' | t
+      assign EL_DESC = 'el_meta.how_an_english_libros_book_fair_works_what_y' | t
+    when 'where-can-you-find-us'
+      assign EL_TITLE = 'el_meta.our_partners_english_libros' | t
+      assign EL_DESC = 'el_meta.80_international_and_bilingual_schools_in_sp' | t
+    when 'testimonials'
+      assign EL_TITLE = 'el_meta.testimonials_english_libros' | t
+      assign EL_DESC = 'el_meta.what_teachers_and_heads_of_english_say_about' | t
+    when 'about-us'
+      assign EL_TITLE = 'el_meta.about_us_english_libros' | t
+      assign EL_DESC = 'el_meta.english_libros_is_a_family_business_bringing' | t
+    when 'contact'
+      assign EL_TITLE = 'el_meta.contact_us_english_libros' | t
+      assign EL_DESC = 'el_meta.contact_english_libros_to_book_a_fair_or_ask' | t
+    when 'shop'
+      assign EL_TITLE = 'el_meta.shop_english_libros' | t
+      assign EL_DESC = 'el_meta.the_english_libros_online_shop_for_english_c' | t
+    when 'legal-notice'
+      assign EL_TITLE = 'el_meta.legal_notice_english_libros' | t
+      assign EL_DESC = 'el_meta.legal_notice_of_the_english_libros_website' | t
+    when 'privacy-policy'
+      assign EL_TITLE = 'el_meta.privacy_policy_english_libros' | t
+      assign EL_DESC = 'el_meta.how_english_libros_uses_your_personal_data' | t
+    endcase
+  endif
+-%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ EL_TITLE | escape }}</title>
+<meta name="description" content="{{ EL_DESC | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="alternate" hreflang="en" href="{{ request.origin }}{{ EL_PATH }}">
+<link rel="alternate" hreflang="es" href="{{ request.origin }}{{ EL_ES }}">
+<link rel="alternate" hreflang="x-default" href="{{ request.origin }}{{ EL_PATH }}">
+<link rel="icon" type="image/png" href="{{ F }}favicon.png">
+<link rel="apple-touch-icon" href="{{ F }}apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Libros">
+<meta property="og:title" content="{{ EL_TITLE | escape }}">
+<meta property="og:description" content="{{ EL_DESC | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="https:{{ F }}og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B2550">
+<link rel="preload" href="{{ 'el-fredoka-500-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ 'el-nunito-400-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+{% render 'el-fonts' %}
+{{ 'el.css' | asset_url | stylesheet_tag }}
+<script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};</script>
+{%- if template.name == 'index' or page.handle == 'shop' %}{% render 'el-products-json' %}{% endif %}
+{{ content_for_header }}
+</head>
+<body class="page-{{ EL_NAV }}">
+{% sections 'header-group' %}
+<main id="top">
+{{ content_for_layout }}
+</main>
+{% sections 'footer-group' %}
+{%- if EL_NAV == 'partners' %}<script src="{{ 'el-map-data.js' | asset_url }}"></script>{% endif %}
+{%- if request.locale.iso_code == 'es' -%}
+<script src="{{ 'el.es.js' | asset_url }}"></script>
+{%- else -%}
+<script src="{{ 'el.js' | asset_url }}"></script>
+{%- endif %}
+</body>
+</html>

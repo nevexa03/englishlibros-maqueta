@@ -1,0 +1,23 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="values">
+      <article class="card rv"><h3>{{ 'el.carefully_selected_books' | t }}</h3><p>{{ 'el.every_title_is_handpicked_by_our_experienced' | t }}</p></article>
+      <article class="card rv"><h3>{{ 'el.a_team_that_inspires' | t }}</h3><p>{{ 'el.our_friendly_and_knowledgeable_team_helps_st' | t }}</p></article>
+      <article class="card rv"><h3>{{ 'el.tailored_to_your_school' | t }}</h3><p>{{ 'el.we_work_closely_with_teachers_and_librarians' | t }}</p></article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About · block",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="sticker"><span class="flags"><i></i><i></i></span>{{ 'el.english_book_fairs_in_spain_portugal_for_16' | t }}</span>
+      <h1>{{ 'el.the_book_fair_your_students' | t }} <span class="mark">{{ 'el.look_forward_to' | t }}<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 70 6, 150 4, 296 14" stroke="#FFC21A" stroke-width="14" fill="none" stroke-linecap="round"/></svg></span>.</h1>
+      <p class="lead">{{ 'el.your_students_discover_books_they_love_your' | t }} <b>{{ 'el.no_cost' | t }}</b> {{ 'el.to_your_school' | t }}</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#quick">{{ 'el.book_your_school_s_fair' | t }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#how">{{ 'el.see_how_it_works' | t }}</a>
+      </div>
+      <div class="hero-trust">
+        <span class="logos">
+          <span><img src="{{ F }}kings.webp" alt="King's College"></span>
+          <span><img src="{{ F }}st-george.webp" alt="St. George"></span>
+          <span><img src="{{ F }}bsb.webp" alt="The British School of Barcelona"></span>
+          <span><img src="{{ F }}caxton.webp" alt="Caxton College"></span>
+          <span><img src="{{ F }}newton.webp" alt="Newton College"></span>
+        </span>
+        <span>{{ 'el.trusted_by' | t }} <b>{{ 'el.80_international_bilingual_schools' | t }}</b></span>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <svg class="doodle star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6Z"/></svg>
+      <svg class="doodle star2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6Z"/></svg>
+      <div class="frame" id="heroFrame">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="{{ F }}hero-poster.webp" aria-label="{{ 'el.students_choosing_books_at_an_english_libros' | t }}">
+          <source src="{{ F }}hero-loop-420.mp4" type="video/mp4" media="(max-width: 700px)">
+          <source src="{{ F }}hero-loop.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="covers" id="heroCovers" aria-hidden="true">
+        {%- assign p = all_products['worries-big-and-small-when-you-are-6'] -%}{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 420 }}" alt="" width="420" height="420">{%- endif -%}
+        {%- assign p = all_products['the-gloriumptious-worlds-of-roald-dahl'] -%}{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 420 }}" alt="" width="420" height="420">{%- endif -%}
+        {%- assign p = all_products['the-big-big-dinosaur-dig'] -%}{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 420 }}" alt="" width="420" height="420">{%- endif -%}
+      </div>
+      <div class="hero-note">{{ 'el.your_school' | t }}<br>{{ 'el.earns_books' | t }}</div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home · hero",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{
+  "layout": "el",
+  "sections": {
+    "hero": {
+      "type": "el-home-hero",
+      "settings": {}
+    },
+    "trusted": {
+      "type": "el-home-trusted",
+      "settings": {}
+    },
+    "how": {
+      "type": "el-home-how",
+      "settings": {}
+    },
+    "quick": {
+      "type": "el-home-quick",
+      "settings": {}
+    },
+    "stats": {
+      "type": "el-home-stats",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "el-home-testimonials",
+      "settings": {}
+    },
+    "shop": {
+      "type": "el-home-shop",
+      "settings": {}
+    },
+    "finder": {
+      "type": "el-home-finder",
+      "settings": {}
+    },
+    "insta": {
+      "type": "el-home-insta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "trusted",
+    "how",
+    "quick",
+    "stats",
+    "testimonials",
+    "shop",
+    "finder",
+    "insta"
+  ]
+}

@@ -1,0 +1,7 @@
+{%- comment -%} Shop products for the best sellers and the book finder (site JS reads window.EL_P). {%- endcomment -%}
+<script>window.EL_P={
+{%- for p in collections.all.products limit: 50 -%}
+{%- assign img2 = p.images[1] | default: p.featured_image -%}
+{{ p.handle | json }}:{"t":{{ p.title | json }},"p":{{ p.price | divided_by: 100.0 | json }},"a":{{ p.available | json }},"u":{{ p.url | json }},"tags":{{ p.tags | json }},"i1":{{ p.featured_image | image_url: width: 420 | json }},"i2":{{ img2 | image_url: width: 420 | json }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+};</script>

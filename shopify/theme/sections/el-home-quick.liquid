@@ -1,0 +1,35 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="quick" id="quick">
+  <div class="wrap">
+    <div class="quick-box">
+      <div style="display:grid;gap:14px">
+        <span class="eyebrow" style="color:var(--sun)">{{ 'el.book_a_fair' | t }}</span>
+        <h2>{{ 'el.want_a_fair_at_your_school' | t }}</h2>
+        <p>{{ 'el.leave_us_three_details_and_conor_will_get_in' | t }}</p>
+      </div>
+      {%- form 'contact', id: 'quickForm', class: 'quick-form', novalidate: 'novalidate' -%}<input type="hidden" name="contact[Form]" value="Quick fair request">{%- if form.errors %}<p class="form-err" role="alert">{{ 'el.sorry_something_went_wrong_please_check_the' | t }}</p>{% endif -%}
+  <div class="field full"><label for="q-school">{{ 'el.school_name' | t }} <em>*</em></label><input id="q-school" name="contact[School]" required autocomplete="organization" placeholder="{{ 'el.e_g_caxton_college' | t }}"><span class="msg">{{ 'el.please_add_your_school_s_name' | t }}</span></div>
+  <div class="field"><label for="q-name">{{ 'el.your_name' | t }} <em>*</em></label><input id="q-name" name="contact[Name]" required autocomplete="name"><span class="msg">{{ 'el.please_add_your_name' | t }}</span></div>
+  <div class="field"><label for="q-email">{{ 'el.email' | t }} <em>*</em></label><input id="q-email" name="contact[email]" type="email" required autocomplete="email"><span class="msg">{{ 'el.please_add_a_valid_email' | t }}</span></div>
+  <div class="field full"><label for="q-pupils">{{ 'el.number_of_students' | t }}</label><select id="q-pupils" name="contact[Students]"><option value="">{{ 'el.choose' | t }}</option><option value="Under 200">{{ 'el.under_200' | t }}</option><option value="200–500">{{ 'el.200500' | t }}</option><option value="500–1,000">{{ 'el.5001_000' | t }}</option><option value="Over 1,000">{{ 'el.over_1_000' | t }}</option></select></div>
+  <button class="btn sun" type="submit">{{ 'el.request_a_fair' | t }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <p class="small full">{{ 'el.prefer_to_give_more_details' | t }} <a href="{{ R }}/pages/book-fair-experience#book">{{ 'el.use_the_full_form' | t }}</a> {{ 'el.or_whatsapp_conor_on_34_663_069_998' | t }}</p>
+  <div class="quick-done" id="quickDone"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b style="color:#fff">{{ 'el.thank_you' | t }}</b> {{ 'el.we_ve_received_the_request_for' | t }} <b id="qfSchool" style="color:#fff">{{ 'el.your_school_2' | t }}</b>{{ 'el.conor_will_be_in_touch_very_soon' | t }}</p></div>
+{%- endform -%}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home · quick",
+  "settings": []
+}
+{% endschema %}

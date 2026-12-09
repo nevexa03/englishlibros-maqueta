@@ -1,0 +1,17 @@
+{
+  "layout": "el",
+  "sections": {
+    "page_hero": {
+      "type": "el-privacy-page-hero",
+      "settings": {}
+    },
+    "block": {
+      "type": "el-block",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "block"
+  ]
+}

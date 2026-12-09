@@ -1,0 +1,28 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section">
+  <div class="wrap team-grid" style="align-items:start">
+    <div style="display:grid;gap:16px">
+      <span class="eyebrow">{{ 'el.our_story' | t }}</span>
+      <h2 class="h2">{{ 'el.from_a_handful_of_schools_to_thousands_of_yo' | t }}</h2>
+    </div>
+    <div style="display:grid;gap:18px">
+      <p class="lead">{{ 'el.english_libros_began_over_16_years_ago_as_a' | t }}</p>
+      <p class="lead">{{ 'el.what_started_with_a_handful_of_local_schools' | t }}</p>
+      <p class="lead">{{ 'el.we_believe_books_have_the_power_to_open_door' | t }}</p>
+      <p class="lead">{{ 'el.after_all_these_years_our_purpose_remains_th' | t }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About · block",
+  "settings": []
+}
+{% endschema %}

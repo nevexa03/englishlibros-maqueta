@@ -1,0 +1,39 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section" id="map-sec" style="background:var(--mist)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">{{ 'el.the_map' | t }}</span>
+      <h2 class="h2">{{ 'el.where_our_book_van_goes' | t }}</h2>
+      <p class="lead">{{ 'el.each_dot_is_one_of_our_partner_schools_tap_a' | t }}</p>
+    </div>
+    <div class="region-chips" id="regionChips" role="group" aria-label="{{ 'el.zoom_to_a_region' | t }}"></div>
+    <div class="map-box map-box--wide" id="mapBox">
+      <svg id="map" viewBox="0 0 1000 820" role="img" aria-label="{{ 'el.map_of_spain_and_portugal_with_more_than_80' | t }}">
+        <path class="land-nb" id="nb"></path>
+        <path class="land-pt" id="pt"></path>
+        <path class="land-es" id="es"></path>
+        <rect class="inset-box" x="676" y="676" width="298" height="122" rx="16"></rect>
+        <path class="land-es" id="can"></path>
+        <text class="sea-label" x="770" y="620">{{ 'el.mediterranean' | t }}</text>
+        <text class="geo-label" x="690" y="668" font-size="15" font-weight="800" fill="#4B5378">{{ 'el.canary_islands' | t }}</text>
+        <g id="pins"></g>
+      </svg>
+      <div class="map-count" id="mapCount"><b>80+</b><span>{{ 'el.partner_schools_2' | t }}</span></div>
+      <div class="map-tools"><button type="button" id="mapReset" hidden>{{ 'el.show_all' | t }}</button></div>
+      <span class="map-hint" id="mapHint">{{ 'el.tap_a_number_to_zoom_in' | t }}</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Partners · map sec",
+  "settings": []
+}
+{% endschema %}

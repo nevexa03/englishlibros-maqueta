@@ -1,0 +1,23 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="cta-band">
+  <img class="floaty f1" src="{{ F }}cta-zog.webp" loading="lazy" alt="" aria-hidden="true">
+  <img class="floaty f2" src="{{ F }}cta-astrochimp.webp" loading="lazy" alt="" aria-hidden="true">
+  <div class="wrap">
+    <h2>{{ 'el.want_the_same_buzz_at_your_school' | t }}</h2>
+    <p class="cta-sub">{{ 'el.let_s_inspire_the_next_generation_of_readers' | t }}</p>
+    <a class="btn white" href="{{ R }}/pages/book-fair-experience#book">{{ 'el.book_your_school_s_fair' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews · cta band",
+  "settings": []
+}
+{% endschema %}

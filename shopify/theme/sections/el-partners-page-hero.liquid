@@ -1,0 +1,25 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="page-hero" style="--bgc:var(--sun-soft)">
+  <div class="wrap">
+    <div class="copy">
+      <p class="crumbs"><a href="{{ R }}/">{{ 'el.home' | t }}</a> {{ 'el.our_partners' | t }}</p>
+      <h1>{{ 'el.trusted_by_leading_schools_across_spain_and' | t }}</h1>
+      <p class="lead">{{ 'el.we_are_proud_to_work_with_more_than_80_inter' | t }}</p>
+      <div class="hero-ctas"><a class="btn" href="{{ R }}/pages/book-fair-experience#book">{{ 'el.bring_a_fair_to_your_school' | t }}</a></div>
+    </div>
+    <div class="ph-big" style="justify-self:center;text-align:center"><span data-count="80" data-suffix="+">80+</span><small>{{ 'el.partner_schools_and_growing' | t }}</small></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Partners · page hero",
+  "settings": []
+}
+{% endschema %}

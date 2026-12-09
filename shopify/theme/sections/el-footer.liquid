@@ -1,0 +1,63 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<footer>
+  <div class="wrap shelf-wrap">
+    <div class="shelf-head"><b>{{ 'el.pick_a_shelf' | t }}</b><span>{{ 'el.books_for_every_age_delivered_home' | t }}</span></div>
+    <nav class="bookshelf" aria-label="{{ 'el.shop_by_age_2' | t }}">
+      <a href="{{ R }}/collections/0-3-years" style="--c:#FF5C8D;--h:78%" data-age="0–3"><span>{{ 'el.ages_03' | t }}</span></a>
+      <a href="{{ R }}/collections/3-5-years" style="--c:#FFC21A;--h:92%" data-age="3–5"><span>{{ 'el.ages_35' | t }}</span></a>
+      <a href="{{ R }}/collections/5-7-years" style="--c:#19B5BF;--h:84%" data-age="5–7"><span>{{ 'el.ages_57' | t }}</span></a>
+      <a href="{{ R }}/collections/7-11-years" style="--c:#5DBB46;--h:100%" data-age="7–11"><span>{{ 'el.ages_711' | t }}</span></a>
+      <a href="{{ R }}/collections/11-13-years" style="--c:#FF8A2B;--h:88%" data-age="11–13"><span>{{ 'el.ages_1113' | t }}</span></a>
+      <a href="{{ R }}/collections/13-years" style="--c:#7B5BD6;--h:96%" data-age="13+"><span>{{ 'el.ages_13' | t }}</span></a>
+      <a class="lean" href="{{ R }}/pages/shop" style="--c:#fff;--h:80%"><span>{{ 'el.all_books' | t }}</span></a>
+    </nav>
+  </div>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="{{ F }}logo-v3.webp" alt="English Libros" width="180" height="74">
+      <p>{{ 'el.family_run_english_book_fairs_for_internatio' | t }}</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/english_libros/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.facebook.com/englishlibros/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a>
+        <a href="https://www.linkedin.com/company/english-libros/" target="_blank" rel="noopener" aria-label="{{ 'el.linkedin' | t }}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v11H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm4 6h3.8v1.6A4.2 4.2 0 0 1 17.6 9C21 9 21 11.4 21 14.3V20h-4v-5c0-1.2 0-2.8-1.7-2.8S13.4 13.5 13.4 15v5H10Z"/></svg></a>
+      </div>
+    </div>
+    <div><p class="foot-h">{{ 'el.book_fairs' | t }}</p><ul><li><a href="{{ R }}/pages/book-fair-experience">{{ 'el.the_book_fair_experience' | t }}</a></li><li><a href="{{ R }}/pages/where-can-you-find-us">{{ 'el.our_partners_2' | t }}</a></li><li><a href="{{ R }}/pages/testimonials">{{ 'el.testimonials' | t }}</a></li><li><a href="{{ R }}/pages/book-fair-experience#book">{{ 'el.book_a_fair' | t }}</a></li></ul></div>
+    <div><p class="foot-h">{{ 'el.shop_2' | t }}</p><ul><li><a href="{{ R }}/pages/shop">{{ 'el.all_books' | t }}</a></li><li><a href="{{ R }}/pages/shop">{{ 'el.shop_by_age_2' | t }}</a></li><li><a href="{{ R }}/pages/shop">{{ 'el.best_sellers' | t }}</a></li></ul></div>
+    <div><p class="foot-h">{{ 'el.contact' | t }}</p><ul><li><span style="user-select:all">bookfairs@englishlibros.com</span></li><li><span style="user-select:all">+34 663 069 998</span></li><li><a href="{{ R }}/pages/contact">{{ 'el.contact_us_3' | t }}</a></li><li><a href="{{ R }}/pages/about-us">{{ 'el.about_us_3' | t }}</a></li><li><a href="{{ R }}/pages/legal-notice">{{ 'el.legal_notice' | t }}</a></li><li><a href="{{ R }}/pages/privacy-policy">{{ 'el.privacy_policy_2' | t }}</a></li></ul></div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© {{ 'now' | date: '%Y' }} English Libros. All rights reserved.</span>
+    <button type="button" class="to-top" id="toTop" aria-label="{{ 'el.back_to_top' | t }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>{{ 'el.back_to_top' | t }}</button>
+    <span class="pay"><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span></span>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/34663069998?text={{ 'el.wa_text' | t }}" target="_blank" rel="noopener" aria-label="{{ 'el.chat_with_conor_on_whatsapp' | t }}">
+  <span class="bubble">{{ 'el.hi_questions_about_a_fair' | t }}</span>
+  <i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></i>
+</a>
+
+<nav class="m-bar" id="mBar" aria-label="{{ 'el.quick_actions' | t }}">
+  <a class="btn sun" href="{{ R }}/pages/book-fair-experience#book">{{ 'el.book_a_fair' | t }}</a>
+  <a class="m-wa" href="https://wa.me/34663069998?text={{ 'el.wa_text' | t }}" target="_blank" rel="noopener" aria-label="{{ 'el.whatsapp_conor' | t }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+</nav>
+
+{% schema %}
+{
+  "name": "EL footer",
+  "settings": [],
+  "class": "el-chrome",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  }
+}
+{% endschema %}

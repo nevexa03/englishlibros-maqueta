@@ -1,0 +1,27 @@
+{
+  "layout": "el",
+  "sections": {
+    "page_hero": {
+      "type": "el-testimonials-page-hero",
+      "settings": {}
+    },
+    "videos": {
+      "type": "el-testimonials-videos",
+      "settings": {}
+    },
+    "block": {
+      "type": "el-testimonials-block",
+      "settings": {}
+    },
+    "cta_band": {
+      "type": "el-testimonials-cta-band",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "videos",
+    "block",
+    "cta_band"
+  ]
+}

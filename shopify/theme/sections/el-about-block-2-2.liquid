@@ -1,0 +1,29 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section" style="background:var(--mist)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">{{ 'el.our_journey' | t }}</span>
+      <h2 class="h2">{{ 'el.16_years_countless_stories' | t }}</h2>
+      <p class="lead">{{ 'el.thousands_of_miles_countless_stories_one_pas' | t }}</p>
+    </div>
+    <ol class="timeline">
+      <li style="--c:var(--teal)"><span class="yr">2010</span><h3>{{ 'el.the_first_chapter' | t }}</h3><p>{{ 'el.our_story_begins_with_a_book_fair_in_elche' | t }}</p></li>
+      <li style="--c:var(--orange)"><span class="yr">{{ 'el.growing' | t }}</span><h3>{{ 'el.the_adventure_continues' | t }}</h3><p>{{ 'el.more_books_more_schools_more_readers_across' | t }}</p></li>
+      <li style="--c:var(--pink)"><span class="yr">Portugal</span><h3>{{ 'el.beyond_borders' | t }}</h3><p>{{ 'el.our_book_van_takes_the_adventure_to_portugal' | t }}</p></li>
+      <li style="--c:var(--green)"><span class="yr">{{ 'el.today' | t }}</span><h3>{{ 'el.80_schools_and_counting' | t }}</h3><p>{{ 'el.thousands_of_young_readers_countless_stories' | t }}</p></li>
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About · block",
+  "settings": []
+}
+{% endschema %}

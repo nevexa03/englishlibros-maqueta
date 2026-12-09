@@ -1,0 +1,13 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "el_footer": {
+      "type": "el-footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "el_footer"
+  ]
+}

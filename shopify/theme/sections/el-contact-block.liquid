@@ -1,0 +1,141 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section">
+  <div class="wrap contact-grid">
+    <div style="display:grid;gap:22px">
+      <div class="sec-head next-light" style="margin:0"><span class="eyebrow">{{ 'el.book_a_fair' | t }}</span>
+      <h2 class="h2">{{ 'el.your_book_fair_starts_here' | t }}</h2>
+      <p class="lead">{{ 'el.fill_in_our_quick_enquiry_form_to_request_av' | t }}</p>
+      <ul class="next">
+        <li><span>1</span><p><b>{{ 'el.a_response_within_2448_hours' | t }}</b>{{ 'el.our_team_will_be_in_touch_to_talk_about_avai' | t }}</p></li>
+        <li><span>2</span><p><b>{{ 'el.let_s_build_the_excitement' | t }}</b>{{ 'el.we_send_promotional_posters_and_information' | t }}</p></li>
+        <li><span>3</span><p><b>{{ 'el.let_the_adventure_begin' | t }}</b>{{ 'el.we_bring_the_books_set_up_run_the_fair_and_p' | t }}</p></li>
+      </ul>
+      </div>
+      <h3 class="c-title">{{ 'el.or_reach_us_directly' | t }}</h3>
+      <div class="c-cards">
+        <a class="c-card" style="--c:var(--wa)" href="https://wa.me/34663069998?text={{ 'el.wa_text' | t }}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></i><div><b>{{ 'el.whatsapp_conor' | t }}</b><span>+34 663 069 998</span></div></a>
+        <div class="c-card" style="--c:var(--teal)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></i><div><b>{{ 'el.call_us' | t }}</b><span>+34 663 069 998</span></div></div>
+        <div class="c-card" style="--c:var(--pink)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></i><div><b>{{ 'el.email' | t }}</b><span>bookfairs@englishlibros.com</span></div></div>
+        <div class="c-card" style="--c:var(--violet)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>{{ 'el.where_we_go' | t }}</b><span>{{ 'el.schools_all_over_spain_portugal' | t }}</span></div></div>
+      </div>
+    </div>
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="chooser" id="chooser" role="tablist" aria-label="{{ 'el.what_can_we_help_with' | t }}">
+        <p class="f-q" style="grid-column:1/-1;margin:0">{{ 'el.what_can_we_help_with' | t }}</p>
+        <button type="button" role="tab" data-pane="fair" aria-selected="true"><i aria-hidden="true">📚</i><b>{{ 'el.book_a_fair' | t }}</b><small>{{ 'el.for_schools' | t }}</small></button>
+        <button type="button" role="tab" data-pane="order" aria-selected="false"><i aria-hidden="true">📦</i><b>{{ 'el.my_online_order' | t }}</b><small>{{ 'el.for_families' | t }}</small></button>
+        <button type="button" role="tab" data-pane="other" aria-selected="false"><i aria-hidden="true">💬</i><b>{{ 'el.something_else' | t }}</b><small>{{ 'el.any_question' | t }}</small></button>
+      </div>
+      <div id="paneFair" class="pane"><div class="form-card light">
+      {%- form 'contact', id: 'fairForm', novalidate: 'novalidate' -%}<input type="hidden" name="contact[Form]" value="Book a fair (full form)">{%- if form.errors %}<p class="form-err" role="alert">{{ 'el.sorry_something_went_wrong_please_check_the' | t }}</p>{% endif -%}
+        <div class="month-banner" id="monthBanner" hidden><span class="mb-ico" aria-hidden="true">📅</span><span>{{ 'el.your_fair' | t }} <b id="mbText"></b></span><button type="button" id="mbClear" aria-label="{{ 'el.remove_the_chosen_month' | t }}">{{ 'el.change' | t }}</button></div>
+        <div class="progress" id="progress">
+          <div class="cur"><i></i><span>{{ 'el.your_school' | t }}</span></div>
+          <div><i></i><span>{{ 'el.about_you' | t }}</span></div>
+          <div><i></i><span>{{ 'el.your_fair_2' | t }}</span></div>
+        </div>
+
+        <fieldset class="fstep on" data-step="0" style="border:0;padding:0;margin:0">
+          <h3>{{ 'el.tell_us_about_your_school' | t }}</h3>
+          <div class="field"><label for="f-school">{{ 'el.school_name' | t }} <em>*</em></label><input id="f-school" name="contact[School]" autocomplete="organization" required placeholder="{{ 'el.e_g_newton_college' | t }}"><span class="msg">{{ 'el.please_add_your_school_s_name' | t }}</span></div>
+          <div class="row2">
+            <div class="field"><label for="f-city">{{ 'el.town_or_city' | t }} <em>*</em></label><input id="f-city" name="contact[Town or city]" required placeholder="{{ 'el.e_g_elche' | t }}"><span class="msg">{{ 'el.please_add_the_town_or_city' | t }}</span></div>
+            <div class="field"><label for="f-pupils">{{ 'el.number_of_students' | t }}</label>
+              <select id="f-pupils" name="contact[Students]"><option value="">{{ 'el.choose' | t }}</option><option value="Under 200">{{ 'el.under_200' | t }}</option><option value="200–500">{{ 'el.200500' | t }}</option><option value="500–1,000">{{ 'el.5001_000' | t }}</option><option value="Over 1,000">{{ 'el.over_1_000' | t }}</option></select></div>
+          </div>
+          <div class="field"><span class="lbl">{{ 'el.stages_at_your_school' | t }}</span>
+            <div class="opts">
+              <input type="checkbox" id="st1" name="stages" value="Infant"><label for="st1">{{ 'el.infant' | t }}</label>
+              <input type="checkbox" id="st2" name="stages" value="Primary"><label for="st2">{{ 'el.primary' | t }}</label>
+              <input type="checkbox" id="st3" name="stages" value="Secondary"><label for="st3">{{ 'el.secondary' | t }}</label>
+              <input type="checkbox" id="st4" name="stages" value="Sixth form"><label for="st4">{{ 'el.sixth_form_bachillerato' | t }}</label>
+            </div></div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="1" style="border:0;padding:0;margin:0">
+          <h3>{{ 'el.who_should_we_talk_to' | t }}</h3>
+          <div class="row2">
+            <div class="field"><label for="f-name">{{ 'el.your_name' | t }} <em>*</em></label><input id="f-name" name="contact[Name]" autocomplete="name" required><span class="msg">{{ 'el.please_add_your_name' | t }}</span></div>
+            <div class="field"><label for="f-role">{{ 'el.your_role' | t }}</label>
+              <select id="f-role" name="contact[Role]"><option value="">{{ 'el.choose' | t }}</option><option>{{ 'el.head_director' | t }}</option><option>{{ 'el.head_of_english' | t }}</option><option>{{ 'el.librarian' | t }}</option><option>{{ 'el.teacher' | t }}</option><option>{{ 'el.parents_association' | t }}</option><option>{{ 'el.other' | t }}</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-email">{{ 'el.email' | t }} <em>*</em></label><input id="f-email" name="contact[email]" type="email" autocomplete="email" required><span class="msg">{{ 'el.please_add_a_valid_email' | t }}</span></div>
+            <div class="field"><label for="f-phone">{{ 'el.phone' | t }}</label><input id="f-phone" name="contact[Phone]" type="tel" autocomplete="tel" placeholder="+34"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="2" style="border:0;padding:0;margin:0">
+          <h3>{{ 'el.when_would_you_like_your_fair' | t }}</h3>
+          <div class="field"><label for="f-month">{{ 'el.preferred_month' | t }}</label>
+            <select id="f-month" name="contact[Preferred month]"><option value="">{{ 'el.not_sure_yet' | t }}</option><option value="September">{{ 'el.september' | t }}</option><option value="October">{{ 'el.october' | t }}</option><option value="November">{{ 'el.november' | t }}</option><option value="December">{{ 'el.december' | t }}</option><option value="January">{{ 'el.january' | t }}</option><option value="February">{{ 'el.february' | t }}</option><option value="March">{{ 'el.march' | t }}</option><option value="April">{{ 'el.april' | t }}</option><option value="May">{{ 'el.may' | t }}</option><option value="June">{{ 'el.june' | t }}</option></select></div>
+          <div class="field"><span class="lbl">{{ 'el.preferred_term' | t }}</span>
+            <div class="opts">
+              <input type="checkbox" id="t1" name="term" value="Autumn"><label for="t1">{{ 'el.autumn_term' | t }}</label>
+              <input type="checkbox" id="t2" name="term" value="Before Christmas"><label for="t2">{{ 'el.before_christmas' | t }}</label>
+              <input type="checkbox" id="t3" name="term" value="Spring"><label for="t3">{{ 'el.spring_term' | t }}</label>
+              <input type="checkbox" id="t4" name="term" value="World Book Day"><label for="t4">{{ 'el.world_book_day' | t }}</label>
+              <input type="checkbox" id="t5" name="term" value="Summer"><label for="t5">{{ 'el.summer_term' | t }}</label>
+            </div></div>
+          <div class="field"><label for="f-msg">{{ 'el.anything_else_we_should_know' | t }}</label><textarea id="f-msg" name="contact[body]" placeholder="{{ 'el.dates_you_have_in_mind_space_available_quest' | t }}"></textarea></div>
+          <label class="consent"><input type="checkbox" id="f-consent" required><span>{{ 'el.i_agree_that_english_libros_may_contact_me_a' | t }} <a href="{{ R }}/pages/privacy-policy">{{ 'el.privacy_policy' | t }}</a>.</span></label>
+          <p class="field err" id="consentErr" style="display:none"><span class="msg" style="display:block">{{ 'el.please_tick_the_box_so_we_can_reply_to_you' | t }}</span></p>
+        </fieldset>
+
+        <div class="success" id="success">
+          <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3>{{ 'el.thank_you_2' | t }} <span id="sName">{{ 'el.teacher_2' | t }}</span>!</h3>
+          <p class="lead" style="text-align:center">{{ 'el.we_ve_received_your_request_for' | t }} <b id="sSchool">{{ 'el.your_school_2' | t }}</b>{{ 'el.conor_will_be_in_touch_very_soon' | t }}</p>
+          <p style="font-size:13px;color:var(--ink-2)">(Maqueta: en la web real esto envía un email a Conor y guarda una fila en Google Sheets.)</p>
+        </div>
+
+        <div class="form-actions" id="formActions">
+          <button type="button" class="btn ghost" id="fBack" hidden>{{ 'el.back' | t }}</button>
+          <button type="submit" class="btn sun" id="fNext" style="margin-left:auto">{{ 'el.next_step' | t }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      {%- endform -%}
+    
+    </div>
+</div>
+      <div id="paneOrder" class="pane" hidden>
+        {%- form 'contact', id: 'formOrder', class: 'form-card light simple-form', novalidate: 'novalidate' -%}<input type="hidden" name="contact[Form]" value="Online order question">{%- if form.errors %}<p class="form-err" role="alert">{{ 'el.sorry_something_went_wrong_please_check_the' | t }}</p>{% endif -%}
+          <h3 style="font-size:26px;margin-bottom:6px">{{ 'el.questions_about_an_order' | t }}</h3>
+          <div class="row2">
+            <div class="field"><label for="o-name">{{ 'el.your_name' | t }} <em>*</em></label><input id="o-name" name="contact[Name]" required autocomplete="name"><span class="msg">{{ 'el.please_add_your_name' | t }}</span></div>
+            <div class="field"><label for="o-email">{{ 'el.email' | t }} <em>*</em></label><input id="o-email" name="contact[email]" type="email" required autocomplete="email"><span class="msg">{{ 'el.please_add_a_valid_email' | t }}</span></div>
+          </div>
+          <div class="field"><label for="o-num">{{ 'el.order_number' | t }}</label><input id="o-num" name="contact[Order number]" placeholder="{{ 'el.e_g_1024' | t }}"></div>
+          <div class="field"><label for="o-msg">{{ 'el.how_can_we_help' | t }} <em>*</em></label><textarea id="o-msg" name="contact[body]" required></textarea><span class="msg">{{ 'el.please_tell_us_what_you_need' | t }}</span></div>
+          <button type="submit" class="btn sun" style="justify-self:start">{{ 'el.send_message' | t }}</button>
+          <div class="simple-done"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b>{{ 'el.message_sent' | t }}</b> {{ 'el.we_ll_reply_by_email_very_soon' | t }}</p></div>
+        {%- endform -%}
+      </div>
+      <div id="paneOther" class="pane" hidden>
+        {%- form 'contact', id: 'formOther', class: 'form-card light simple-form', novalidate: 'novalidate' -%}<input type="hidden" name="contact[Form]" value="Other question">{%- if form.errors %}<p class="form-err" role="alert">{{ 'el.sorry_something_went_wrong_please_check_the' | t }}</p>{% endif -%}
+          <h3 style="font-size:26px;margin-bottom:6px">{{ 'el.send_us_a_message' | t }}</h3>
+          <div class="row2">
+            <div class="field"><label for="x-name">{{ 'el.your_name' | t }} <em>*</em></label><input id="x-name" name="contact[Name]" required autocomplete="name"><span class="msg">{{ 'el.please_add_your_name' | t }}</span></div>
+            <div class="field"><label for="x-email">{{ 'el.email' | t }} <em>*</em></label><input id="x-email" name="contact[email]" type="email" required autocomplete="email"><span class="msg">{{ 'el.please_add_a_valid_email' | t }}</span></div>
+          </div>
+          <div class="field"><label for="x-msg">{{ 'el.your_message' | t }} <em>*</em></label><textarea id="x-msg" name="contact[body]" required></textarea><span class="msg">{{ 'el.please_write_your_message' | t }}</span></div>
+          <button type="submit" class="btn sun" style="justify-self:start">{{ 'el.send_message' | t }}</button>
+          <div class="simple-done"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b>{{ 'el.message_sent' | t }}</b> {{ 'el.we_ll_get_back_to_you_very_soon' | t }}</p></div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact · block",
+  "settings": []
+}
+{% endschema %}

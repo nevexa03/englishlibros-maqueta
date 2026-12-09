@@ -1,0 +1,49 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section finder" id="finder">
+  <div class="wrap finder-grid">
+    <div style="display:grid;gap:18px;align-content:start">
+      <span class="eyebrow e-pink">{{ 'el.book_finder' | t }}</span>
+      <h2 class="h2">{{ 'el.find_the_perfect_book_in_two_taps' | t }}</h2>
+      <p class="lead">{{ 'el.tell_us_the_reader_s_age_and_what_they_love' | t }}</p>
+    </div>
+    <div class="finder-card">
+      <div class="f-step">
+        <p class="f-q"><span>1</span>{{ 'el.how_old_is_the_reader' | t }}</p>
+        <div class="f-opts">
+          <button type="button" class="f-chip" data-age="0 - 3 years" aria-pressed="false">0–3</button>
+          <button type="button" class="f-chip" data-age="3 - 5 years" aria-pressed="false">3–5</button>
+          <button type="button" class="f-chip" data-age="5 - 7 years" aria-pressed="false">5–7</button>
+          <button type="button" class="f-chip" data-age="7 - 11 years" aria-pressed="false">7–11</button>
+          <button type="button" class="f-chip" data-age="11 - 13 years" aria-pressed="false">11–13</button>
+          <button type="button" class="f-chip" data-age="13+ years" aria-pressed="false">13+</button>
+        </div>
+      </div>
+      <div class="f-step">
+        <p class="f-q"><span>2</span>{{ 'el.what_do_they_love' | t }}</p>
+        <div class="f-opts">
+          <button type="button" class="f-chip big" data-love="dino" aria-pressed="false"><i aria-hidden="true">🦕</i>{{ 'el.dinosaurs_animals' | t }}</button>
+          <button type="button" class="f-chip big" data-love="magic" aria-pressed="false"><i aria-hidden="true">🧙</i>{{ 'el.magic_fairy_tales' | t }}</button>
+          <button type="button" class="f-chip big" data-love="space" aria-pressed="false"><i aria-hidden="true">🚀</i>{{ 'el.space_science' | t }}</button>
+          <button type="button" class="f-chip big" data-love="adv" aria-pressed="false"><i aria-hidden="true">🔍</i>{{ 'el.adventure_mystery' | t }}</button>
+          <button type="button" class="f-chip big" data-love="feel" aria-pressed="false"><i aria-hidden="true">💛</i>{{ 'el.feelings' | t }}</button>
+          <button type="button" class="f-chip big" data-love="touch" aria-pressed="false"><i aria-hidden="true">✋</i>{{ 'el.pop_up_sounds_touch' | t }}</button>
+        </div>
+      </div>
+      <div class="f-result" id="finderResult" aria-live="polite"></div>
+      <button type="button" class="f-reset" id="finderReset">{{ 'el.start_again' | t }}</button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home · finder",
+  "settings": []
+}
+{% endschema %}

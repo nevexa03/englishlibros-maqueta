@@ -1,0 +1,23 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="page-hero page-hero--slim" style="--bgc:var(--mist)">
+  <div class="wrap">
+    <div class="copy">
+      <p class="crumbs"><a href="{{ R }}/">{{ 'el.home' | t }}</a> / Privacy policy</p>
+      <h1>{{ 'el.privacy_policy_2' | t }}</h1>
+      <p class="lead">What we do with the data you send us, and your rights.</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Privacy · page hero",
+  "settings": []
+}
+{% endschema %}

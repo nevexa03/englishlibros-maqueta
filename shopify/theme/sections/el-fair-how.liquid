@@ -1,0 +1,56 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section journey" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">{{ 'el.how_it_works' | t }}</span>
+      <h2 class="h2">{{ 'el.from_choosing_a_date_to_inspiring_young_read' | t }}</h2>
+      <p class="lead">{{ 'el.hosting_a_book_fair_is_simple_follow_our_boo' | t }}</p>
+    </div>
+    <div class="journey-stage" id="journeyStage">
+  <svg class="road" id="road" aria-hidden="true"></svg>
+  <svg class="van" id="van" viewBox="0 0 120 84" aria-hidden="true">
+    <rect x="22" y="2" width="9" height="16" rx="2" fill="#FF5C8D"/><rect x="32" y="5" width="8" height="13" rx="2" fill="#5DBB46"/><rect x="41" y="1" width="10" height="17" rx="2" fill="#7B5BD6"/><rect x="52" y="6" width="8" height="12" rx="2" fill="#FF8A2B"/><rect x="61" y="3" width="9" height="15" rx="2" fill="#19B5BF"/>
+    <rect x="16" y="17" width="62" height="4" rx="2" fill="#1B2550"/>
+    <path d="M8 26a8 8 0 0 1 8-8h64v46H8Z" fill="#FFC21A"/>
+    <path d="M80 30h18c3 0 5.6 1.6 7 4.2l9 16.6c.7 1.3 1 2.7 1 4.2V64H80Z" fill="#FFC21A"/>
+    <path d="M86 36h11c1.4 0 2.6.8 3.2 2l5.6 11H86Z" fill="#DDF5F6"/>
+    <rect x="4" y="60" width="113" height="8" rx="4" fill="#1B2550"/>
+    <text x="44" y="47" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="13" fill="#1B2550">BOOKS</text>
+    <g class="wheel"><circle cx="28" cy="70" r="11" fill="#1B2550"/><circle cx="28" cy="70" r="4.5" fill="#fff"/><rect x="27" y="61" width="2" height="5" fill="#fff"/></g>
+    <g class="wheel"><circle cx="94" cy="70" r="11" fill="#1B2550"/><circle cx="94" cy="70" r="4.5" fill="#fff"/><rect x="93" y="61" width="2" height="5" fill="#fff"/></g>
+  </svg>
+  <ol class="j-cards">
+    <li class="j-card" style="--c:var(--teal)">
+      <div class="ph"><img style="object-position:50% 62%" src="{{ F }}stand-tablecloth-full.webp?width=1000" srcset="{{ F }}stand-tablecloth-full.webp?width=320 320w, {{ F }}stand-tablecloth-full.webp?width=600 600w, {{ F }}stand-tablecloth-full.webp?width=1000 1000w, {{ F }}stand-tablecloth-full.webp 1122w" sizes="(max-width: 900px) 110px, 290px" alt="{{ 'el.the_english_libros_stand_ready_for_a_fair' | t }}" loading="lazy"><b>{{ 'el.step_1' | t }}</b></div>
+      <div class="tx"><h3>{{ 'el.choose_your_book_fair_date' | t }}</h3><p>{{ 'el.we_work_with_you_to_find_a_suitable_date_for' | t }}</p></div>
+    </li>
+    <li class="j-card" style="--c:var(--orange)">
+      <div class="ph"><img style="object-position:50% 60%" src="{{ F }}fair-hall-crates.webp?width=1000" srcset="{{ F }}fair-hall-crates.webp?width=320 320w, {{ F }}fair-hall-crates.webp?width=600 600w, {{ F }}fair-hall-crates.webp?width=1000 1000w, {{ F }}fair-hall-crates.webp 1536w" sizes="(max-width: 900px) 110px, 290px" alt="{{ 'el.book_fair_crates_set_up_in_a_school_hall' | t }}" loading="lazy"><b>{{ 'el.step_2' | t }}</b></div>
+      <div class="tx"><h3>{{ 'el.we_bring_the_book_fair_to_you' | t }}</h3><p>{{ 'el.our_team_arrives_with_thousands_of_carefully' | t }}</p></div>
+    </li>
+    <li class="j-card" style="--c:var(--pink)">
+      <div class="ph"><img style="object-position:62% 50%" src="{{ F }}ig-kids-browsing.webp?width=1000" srcset="{{ F }}ig-kids-browsing.webp?width=320 320w, {{ F }}ig-kids-browsing.webp?width=600 600w, {{ F }}ig-kids-browsing.webp?width=1000 1000w, {{ F }}ig-kids-browsing.webp 1440w" sizes="(max-width: 900px) 110px, 290px" alt="{{ 'el.children_browsing_the_book_fair' | t }}" loading="lazy"><b>{{ 'el.step_3' | t }}</b></div>
+      <div class="tx"><h3>{{ 'el.discover_explore_and_enjoy' | t }}</h3><p>{{ 'el.students_explore_our_wide_selection_and_choo' | t }}</p></div>
+    </li>
+    <li class="j-card" style="--c:var(--green)">
+      <div class="ph"><img style="object-position:50% 55%" src="{{ F }}pupils-picture-book-two.webp?width=1000" srcset="{{ F }}pupils-picture-book-two.webp?width=320 320w, {{ F }}pupils-picture-book-two.webp?width=600 600w, {{ F }}pupils-picture-book-two.webp?width=1000 1000w, {{ F }}pupils-picture-book-two.webp 1200w" sizes="(max-width: 900px) 110px, 290px" alt="{{ 'el.two_students_reading_a_picture_book_together' | t }}" loading="lazy"><b>{{ 'el.step_4' | t }}</b></div>
+      <div class="tx"><h3>{{ 'el.earn_books_for_your_school' | t }}</h3><p>{{ 'el.every_book_fair_rewards_your_school_with_fre' | t }}</p></div>
+    </li>
+  </ol>
+</div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fair · how",
+  "settings": []
+}
+{% endschema %}

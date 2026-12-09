@@ -1,0 +1,38 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section" id="all-books"><div class="wrap">
+    {%- paginate collections.all.products by 48 -%}
+    <div class="age-row" style="margin:0 0 28px">
+      <b>{{ 'el.shop_by_age' | t }}</b>
+      {%- for c in section.settings.age_collections -%}<a class="chip" href="{{ c.url }}">{{ c.title | remove: ' years' | replace: ' - ', '–' }}</a>{%- endfor -%}
+    </div>
+    <div class="book-grid book-grid--all">
+      {%- for p in collections.all.products -%}{% render 'el-book', p: p, i: forloop.index0 %}{%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+    <nav class="el-pages" aria-label="Pagination">
+      {%- if paginate.previous %}<a class="btn ghost" href="{{ paginate.previous.url }}">← {{ 'el.previous_page' | t }}</a>{% endif -%}
+      {%- if paginate.next %}<a class="btn ghost" href="{{ paginate.next.url }}">{{ 'el.next_page' | t }} →</a>{% endif -%}
+    </nav>
+    {%- endif -%}
+    {%- endpaginate -%}
+  </div></section>
+
+{% schema %}
+{
+  "name": "Shop · all books",
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "age_collections",
+      "label": "Age collections",
+      "limit": 8
+    }
+  ]
+}
+{% endschema %}

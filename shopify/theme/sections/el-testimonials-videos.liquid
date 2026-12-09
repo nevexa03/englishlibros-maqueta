@@ -1,0 +1,73 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section vtesti" id="videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow e-pink">{{ 'el.video_testimonials' | t }}</span>
+      <h2 class="h2">{{ 'el.hear_it_from_our_schools' | t }}</h2>
+      <p class="lead">{{ 'el.teachers_parents_and_students_tell_us_in_the' | t }}</p>
+    </div>
+    <div class="vt-grid">
+      <figure class="vt rv" style="--c:var(--teal)">
+        <div class="vt-media">
+          <video preload="none" playsinline poster="{{ F }}vt-linda.webp" aria-label="{{ 'el.linda_robinson_special_educational_needs_tea' | t }}"><source src="{{ F }}vt-linda.mp4" type="video/mp4"></video>
+          <button type="button" class="vt-play" aria-label="{{ 'el.play_video' | t }}"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg></span></button>
+          <span class="vt-len">0:11</span>
+        </div>
+        <figcaption><blockquote>{{ 'el.they_always_bring_books_that_will_include_al' | t }}</blockquote><b>Linda Robinson</b><small>{{ 'el.special_educational_needs_teacher_newton_col' | t }}</small></figcaption>
+      </figure>
+      <figure class="vt rv" style="--c:var(--orange)">
+        <div class="vt-media">
+          <video preload="none" playsinline poster="{{ F }}vt-grace.webp" aria-label="{{ 'el.grace_nursery_2_teacher' | t }}"><source src="{{ F }}vt-grace.mp4" type="video/mp4"></video>
+          <button type="button" class="vt-play" aria-label="{{ 'el.play_video' | t }}"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg></span></button>
+          <span class="vt-len">0:14</span>
+        </div>
+        <figcaption><blockquote>{{ 'el.it_s_a_real_chance_for_the_children_to_see_a' | t }}</blockquote><b>Grace</b><small>{{ 'el.nursery_2_teacher' | t }}</small></figcaption>
+      </figure>
+      <figure class="vt rv" style="--c:var(--pink)">
+        <div class="vt-media">
+          <video preload="none" playsinline poster="{{ F }}vt-katie.webp" aria-label="{{ 'el.katie_parent' | t }}"><source src="{{ F }}vt-katie.mp4" type="video/mp4"></video>
+          <button type="button" class="vt-play" aria-label="{{ 'el.play_video' | t }}"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg></span></button>
+          <span class="vt-len">0:13</span>
+        </div>
+        <figcaption><blockquote>{{ 'el.we_can_find_lots_of_english_books_we_can_t_f' | t }}</blockquote><b>Katie</b><small>{{ 'el.parent' | t }}</small></figcaption>
+      </figure>
+      <figure class="vt rv" style="--c:var(--violet)">
+        <div class="vt-media">
+          <video preload="none" playsinline poster="{{ F }}vt-claudia.webp" aria-label="{{ 'el.claudia_student_class_6b' | t }}"><source src="{{ F }}vt-claudia.mp4" type="video/mp4"></video>
+          <button type="button" class="vt-play" aria-label="{{ 'el.play_video' | t }}"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg></span></button>
+          <span class="vt-len">0:14</span>
+        </div>
+        <figcaption><blockquote>{{ 'el.i_love_reading_and_at_this_book_fair_i_found' | t }}</blockquote><b>Claudia</b><small>{{ 'el.student_class_6b' | t }}</small></figcaption>
+      </figure>
+      <figure class="vt rv" style="--c:var(--green)">
+        <div class="vt-media">
+          <video preload="none" playsinline poster="{{ F }}vt-bella.webp" aria-label="{{ 'el.bella_student_year_4' | t }}"><source src="{{ F }}vt-bella.mp4" type="video/mp4"></video>
+          <button type="button" class="vt-play" aria-label="{{ 'el.play_video' | t }}"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg></span></button>
+          <span class="vt-len">0:17</span>
+        </div>
+        <figcaption><blockquote>{{ 'el.i_found_new_books_like_harry_potter_and_much' | t }}</blockquote><b>Bella</b><small>{{ 'el.student_year_4' | t }}</small></figcaption>
+      </figure>
+      <figure class="vt rv" style="--c:var(--sun)">
+        <div class="vt-media">
+          <video preload="none" playsinline poster="{{ F }}vt-laura.webp" aria-label="{{ 'el.laura_student_year_2' | t }}"><source src="{{ F }}vt-laura.mp4" type="video/mp4"></video>
+          <button type="button" class="vt-play" aria-label="{{ 'el.play_video' | t }}"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg></span></button>
+          <span class="vt-len">0:17</span>
+        </div>
+        <figcaption><blockquote>{{ 'el.i_love_reading_and_in_my_free_time_i_always' | t }}</blockquote><b>Laura</b><small>{{ 'el.student_year_2' | t }}</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews · videos",
+  "settings": []
+}
+{% endschema %}

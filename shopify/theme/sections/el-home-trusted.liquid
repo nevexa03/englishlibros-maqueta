@@ -1,0 +1,19 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="trusted" aria-label="{{ 'el.partner_schools' | t }}">
+  <p>{{ 'el.schools_that_invite_us_back_every_year' | t }}</p>
+  <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+  <div class="more"><a class="link-arrow" href="{{ R }}/pages/where-can-you-find-us">{{ 'el.see_all_80_partner_schools_on_the_map' | t }}</a></div>
+</section>
+
+{% schema %}
+{
+  "name": "Home · trusted",
+  "settings": []
+}
+{% endschema %}

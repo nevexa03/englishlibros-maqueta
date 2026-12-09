@@ -1,0 +1,24 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section rebook">
+  <div class="wrap rebook-grid">
+    <div class="rebook-num"><b data-count="100" data-suffix="%">100%</b><span>{{ 'el.rebooking_rate' | t }}</span></div>
+    <div>
+      <h2 class="h2">{{ 'el.every_school_welcomes_us_back' | t }}</h2>
+      <p class="lead">{{ 'el.every_school_that_has_hosted_an_english_libr_2' | t }}</p>
+      <p class="lead">{{ 'el.our_100_rebooking_rate_reflects_the_quality' | t }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Partners · rebook",
+  "settings": []
+}
+{% endschema %}

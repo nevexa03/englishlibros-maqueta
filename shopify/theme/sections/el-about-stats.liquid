@@ -1,0 +1,22 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="stats" aria-label="{{ 'el.english_libros_in_numbers' | t }}">
+  <div class="wrap">
+    <div class="stat"><b data-count="16">16</b><span>{{ 'el.years_inspiring_young_readers' | t }}</span></div>
+    <div class="stat"><b data-count="1">1</b><span>{{ 'el.van_filled_with_endless_adventures' | t }}</span></div>
+    <div class="stat"><b data-count="1">1</b><span>{{ 'el.mission_to_make_reading_magical' | t }}</span></div>
+    <div class="stat"><b data-count="80" data-suffix="+">80+</b><span>{{ 'el.schools_that_welcome_us_back' | t }}</span></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About · stats",
+  "settings": []
+}
+{% endschema %}

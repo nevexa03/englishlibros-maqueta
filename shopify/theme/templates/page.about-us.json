@@ -1,0 +1,42 @@
+{
+  "layout": "el",
+  "sections": {
+    "page_hero": {
+      "type": "el-about-page-hero",
+      "settings": {}
+    },
+    "block": {
+      "type": "el-about-block",
+      "settings": {}
+    },
+    "block_2": {
+      "type": "el-about-block-2",
+      "settings": {}
+    },
+    "team_strip": {
+      "type": "el-about-team-strip",
+      "settings": {}
+    },
+    "block_2_2": {
+      "type": "el-about-block-2-2",
+      "settings": {}
+    },
+    "stats": {
+      "type": "el-about-stats",
+      "settings": {}
+    },
+    "cta_band": {
+      "type": "el-about-cta-band",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "block",
+    "block_2",
+    "team_strip",
+    "block_2_2",
+    "stats",
+    "cta_band"
+  ]
+}

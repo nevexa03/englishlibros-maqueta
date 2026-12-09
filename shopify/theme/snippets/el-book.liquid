@@ -1,0 +1,32 @@
+{%- comment -%} One book card, same design as the best sellers of the mockup. {%- endcomment -%}
+{%- liquid
+  assign ages = '0 - 3 years|3 - 5 years|5 - 7 years|7 - 11 years|11 - 13 years|13+ years' | split: '|'
+  assign los = '0,3,5,7,11,13' | split: ','
+  assign his = '3,5,7,11,13,13+' | split: ','
+  assign lo = nil
+  assign hi = nil
+  for a in ages
+    if p.tags contains a
+      if lo == nil
+        assign lo = los[forloop.index0]
+      endif
+      assign hi = his[forloop.index0]
+    endif
+  endfor
+  assign bgs = '#FFF3CC,#DDF5F6,#ECE6FA,#FFE3EC' | split: ','
+  assign bi = i | modulo: 4
+  assign img2 = p.images[1] | default: p.featured_image
+-%}
+<a class="book rv" href="{{ p.url }}" style="transition-delay:{{ i | modulo: 4 | times: 80 }}ms">
+  <div class="cover" style="--bgc:{{ bgs[bi] }}">
+    {%- if lo -%}<span class="age">{% if hi == '13+' %}{{ 'el.ages' | t: lo: lo }}{% else %}{{ 'el.ages_2' | t: lo: lo, hi: hi }}{% endif %}</span>{%- endif -%}
+    {%- unless p.available %}<span class="badge">{{ 'el.sold_out' | t }}</span>{% endunless -%}
+    <div class="inner">
+      {%- if img2 -%}<img class="page" src="{{ img2 | image_url: width: 500 }}" alt="" loading="lazy" width="500" height="500">{%- endif -%}
+      {%- if p.featured_image -%}<img class="front" src="{{ p.featured_image | image_url: width: 500 }}" alt="{{ p.title | escape }} {{ 'el.book_cover' | t }}" loading="lazy" width="500" height="500">{%- endif -%}
+      <span class="spine"></span>
+    </div>
+  </div>
+  <h3>{{ p.title }}</h3>
+  <div class="meta"><span class="price">{{ p.price | money }}</span><span class="view">{{ 'el.view_book' | t }}</span></div>
+</a>

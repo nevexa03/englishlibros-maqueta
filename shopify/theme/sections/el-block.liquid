@@ -1,0 +1,17 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section">
+  <div class="wrap legal">{{ page.content }}</div>
+</section>
+
+{% schema %}
+{
+  "name": "Block",
+  "settings": []
+}
+{% endschema %}

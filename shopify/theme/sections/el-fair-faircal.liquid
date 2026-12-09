@@ -1,0 +1,27 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section" id="fairCal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">{{ 'el.plan_your_fair' | t }}</span>
+      <h2 class="h2">{{ 'el.pick_a_month_we_ll_bring_the_theme' | t }}</h2>
+      <p class="lead">{{ 'el.every_time_of_the_school_year_has_its_own_ki' | t }}</p>
+    </div>
+    <div class="cal-wrap">
+      <div class="cal-grid" id="calGrid" role="group" aria-label="{{ 'el.months_of_the_school_year' | t }}"></div>
+      <div class="cal-panel" id="calPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fair · faircal",
+  "settings": []
+}
+{% endschema %}

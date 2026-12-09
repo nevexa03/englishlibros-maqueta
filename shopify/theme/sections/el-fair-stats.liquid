@@ -1,0 +1,22 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="stats hide-mobile" aria-label="{{ 'el.english_libros_in_numbers' | t }}">
+  <div class="wrap">
+    <div class="stat"><b data-count="80" data-suffix="+">80+</b><span>{{ 'el.partner_schools_in_spain_and_portugal' | t }}</span></div>
+    <div class="stat"><b data-count="16">16</b><span>{{ 'el.years_bringing_english_books_to_schools' | t }}</span></div>
+    <div class="stat"><b data-count="45000" data-suffix="+">{{ 'el.45_000' | t }}</b><span>{{ 'el.students_at_our_fairs_every_year' | t }}</span></div>
+    <div class="stat"><b>0–18</b><span>{{ 'el.books_for_every_age_from_early_years_to_sixt' | t }}</span></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fair · stats",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{
+  "layout": "el",
+  "sections": {
+    "page_hero": {
+      "type": "el-fair-page-hero",
+      "settings": {}
+    },
+    "how": {
+      "type": "el-fair-how",
+      "settings": {}
+    },
+    "tour": {
+      "type": "el-fair-tour",
+      "settings": {}
+    },
+    "reel": {
+      "type": "el-fair-reel",
+      "settings": {}
+    },
+    "benefits": {
+      "type": "el-fair-benefits",
+      "settings": {}
+    },
+    "stats": {
+      "type": "el-fair-stats",
+      "settings": {}
+    },
+    "gallery_sec": {
+      "type": "el-fair-gallery-sec",
+      "settings": {}
+    },
+    "faircal": {
+      "type": "el-fair-faircal",
+      "settings": {}
+    },
+    "book": {
+      "type": "el-fair-book",
+      "settings": {}
+    },
+    "faq": {
+      "type": "el-fair-faq",
+      "settings": {}
+    },
+    "cta_band": {
+      "type": "el-cta-band",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "how",
+    "tour",
+    "reel",
+    "benefits",
+    "stats",
+    "gallery_sec",
+    "faircal",
+    "book",
+    "faq",
+    "cta_band"
+  ]
+}

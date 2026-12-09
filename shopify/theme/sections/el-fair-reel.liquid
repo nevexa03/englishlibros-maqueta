@@ -1,0 +1,36 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section reel-sec" id="reel">
+  <div class="wrap reel-grid">
+    <div class="reel-copy">
+      <span class="eyebrow e-pink">{{ 'el.book_fair_day' | t }}</span>
+      <h2 class="h2">{{ 'el.experience_the_magic_in_30_seconds' | t }}</h2>
+      <p class="lead">{{ 'el.thousands_of_books_endless_discoveries_the_e' | t }}</p>
+      <p class="lead">{{ 'el.our_experienced_team_is_there_every_step_of' | t }}</p>
+      <ul class="checks">
+        <li>{{ 'el.over_1_500_english_language_books_to_discove' | t }}</li>
+        <li>{{ 'el.personal_book_recommendations_from_our_team' | t }}</li>
+        <li>{{ 'el.every_student_gets_the_chance_to_explore' | t }}</li>
+        <li>{{ 'el.an_unforgettable_experience_that_brings_read' | t }}</li>
+      </ul>
+    </div>
+    <div class="reel-phone">
+      <video id="reelVideo" playsinline preload="metadata" poster="{{ F }}fair-reel-poster.webp" aria-label="{{ 'el.a_real_english_libros_book_fair' | t }}">
+        <source src="{{ F }}fair-reel.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="reel-play" id="reelPlay" aria-label="{{ 'el.play_video' | t }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fair · reel",
+  "settings": []
+}
+{% endschema %}

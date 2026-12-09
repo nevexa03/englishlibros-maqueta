@@ -1,0 +1,22 @@
+{
+  "layout": "el",
+  "sections": {
+    "page_hero": {
+      "type": "el-contact-page-hero",
+      "settings": {}
+    },
+    "block": {
+      "type": "el-contact-block",
+      "settings": {}
+    },
+    "cta_band": {
+      "type": "el-cta-band",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "block",
+    "cta_band"
+  ]
+}

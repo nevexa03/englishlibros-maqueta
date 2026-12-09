@@ -1,0 +1,30 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="page-hero" style="--bgc:var(--teal-soft)">
+  <div class="wrap">
+    <div class="copy">
+      <p class="crumbs"><a href="{{ R }}/">{{ 'el.home' | t }}</a> {{ 'el.book_fair_experience' | t }}</p>
+      <h1>{{ 'el.bringing_the_english_book_fair_experience_di' | t }}</h1>
+      <p class="lead">{{ 'el.we_travel_to_international_and_bilingual_sch' | t }}</p>
+      <p class="lead">{{ 'el.all_you_need_to_provide_is_a_space_from_tran' | t }} <b>{{ 'el.no_cost' | t }}</b> {{ 'el.to_your_school' | t }}</p>
+      <div class="hero-ctas"><a class="btn" href="#book">{{ 'el.book_your_school_s_fair' | t }}</a><a class="btn ghost" href="#faq">{{ 'el.read_the_faq' | t }}</a></div>
+    </div>
+    <div class="ph-visual">
+      <img style="object-position:50% 60%" src="{{ F }}fair-hall-colour.webp?width=1000" srcset="{{ F }}fair-hall-colour.webp?width=320 320w, {{ F }}fair-hall-colour.webp?width=600 600w, {{ F }}fair-hall-colour.webp?width=1000 1000w, {{ F }}fair-hall-colour.webp 1320w" sizes="(max-width: 700px) 60vw, 34vw" alt="{{ 'el.a_school_hall_full_of_colourful_english_book' | t }}">
+      <img style="object-position:50% 38%" src="{{ F }}pupil-two-books.webp?width=1000" srcset="{{ F }}pupil-two-books.webp?width=320 320w, {{ F }}pupil-two-books.webp?width=600 600w, {{ F }}pupil-two-books.webp?width=1000 1000w, {{ F }}pupil-two-books.webp 1440w" sizes="(max-width: 700px) 60vw, 34vw" alt="{{ 'el.a_student_holding_the_two_books_she_chose' | t }}">
+      <span class="sticker">{{ 'el.we_do_all_the_work' | t }}</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fair · page hero",
+  "settings": []
+}
+{% endschema %}

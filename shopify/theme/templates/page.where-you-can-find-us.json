@@ -1,0 +1,32 @@
+{
+  "layout": "el",
+  "sections": {
+    "page_hero": {
+      "type": "el-partners-page-hero",
+      "settings": {}
+    },
+    "rebook": {
+      "type": "el-partners-rebook",
+      "settings": {}
+    },
+    "map_sec": {
+      "type": "el-partners-map-sec",
+      "settings": {}
+    },
+    "block": {
+      "type": "el-partners-block",
+      "settings": {}
+    },
+    "cta_band": {
+      "type": "el-partners-cta-band",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "rebook",
+    "map_sec",
+    "block",
+    "cta_band"
+  ]
+}

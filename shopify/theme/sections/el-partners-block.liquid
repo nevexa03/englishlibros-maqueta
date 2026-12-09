@@ -1,0 +1,23 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">{{ 'el.our_partner_schools' | t }}</span>
+      <h2 class="h2">{{ 'el.proud_to_work_with_them' | t }}</h2>
+    </div>
+    <div class="logo-wall" id="logoWall"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Partners · block",
+  "settings": []
+}
+{% endschema %}

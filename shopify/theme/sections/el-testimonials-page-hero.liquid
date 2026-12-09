@@ -1,0 +1,29 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="page-hero" style="--bgc:var(--sun-soft)">
+  <div class="wrap">
+    <div class="copy">
+      <p class="crumbs"><a href="{{ R }}/">{{ 'el.home' | t }}</a> {{ 'el.testimonials_2' | t }}</p>
+      <h1>{{ 'el.don_t_just_take_our_word_for_it' | t }}</h1>
+      <p class="lead">{{ 'el.the_relationships_we_build_with_our_schools' | t }}</p>
+      <p class="lead">{{ 'el.discover_what_headteachers_librarians_and_te' | t }}</p>
+    </div>
+    <div class="ph-visual">
+      <img style="object-position:50% 58%" src="{{ F }}fair-tables.webp?width=1000" srcset="{{ F }}fair-tables.webp?width=320 320w, {{ F }}fair-tables.webp?width=600 600w, {{ F }}fair-tables.webp?width=1000 1000w, {{ F }}fair-tables.webp 1800w" sizes="(max-width: 700px) 60vw, 34vw" alt="{{ 'el.a_busy_book_fair_at_la_devesa_school' | t }}">
+      <img style="object-position:50% 50%" src="{{ F }}pupils-picture-book-top.webp?width=1000" srcset="{{ F }}pupils-picture-book-top.webp?width=320 320w, {{ F }}pupils-picture-book-top.webp?width=600 600w, {{ F }}pupils-picture-book-top.webp?width=1000 1000w, {{ F }}pupils-picture-book-top.webp 1335w" sizes="(max-width: 700px) 60vw, 34vw" alt="{{ 'el.two_students_reading_a_picture_book_together' | t }}">
+      <span class="sticker">{{ 'el.real_notes_from_real_teachers' | t }}</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews · page hero",
+  "settings": []
+}
+{% endschema %}

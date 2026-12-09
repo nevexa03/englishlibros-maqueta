@@ -1,0 +1,24 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow e-orange">{{ 'el.the_staffroom_board' | t }}</span>
+      <h2 class="h2">{{ 'el.trusted_by_schools_recommended_by_educators' | t }}</h2>
+      <p class="lead">{{ 'el.first_hand_experiences_from_the_teachers_lib' | t }}</p>
+    </div>
+    <div class="cork" id="cork"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews · block",
+  "settings": []
+}
+{% endschema %}

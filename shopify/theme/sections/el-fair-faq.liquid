@@ -1,0 +1,34 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section" id="faq">
+  <div class="wrap faq-grid">
+    <div class="sec-head" style="align-content:start">
+      <span class="eyebrow">{{ 'el.faq' | t }}</span>
+      <h2 class="h2">{{ 'el.frequently_asked_questions' | t }}</h2>
+      <p class="lead">{{ 'el.can_t_find_the_answer_you_re_looking_for' | t }} <a href="{{ R }}/pages/contact">{{ 'el.get_in_touch_with_our_friendly_team' | t }}</a> {{ 'el.we_ll_be_happy_to_help' | t }}</p>
+    </div>
+    <div class="faq">
+      <details><summary>{{ 'el.does_hosting_a_fair_cost_the_school_anything' | t }}<i></i></summary><p>{{ 'el.no_hosting_an_english_libros_book_fair_is_co' | t }}</p></details>
+      <details><summary>{{ 'el.what_does_the_school_get' | t }}<i></i></summary><p>{{ 'el.every_book_fair_rewards_your_school_with_fre_2' | t }}</p></details>
+      <details><summary>{{ 'el.how_long_does_a_fair_last' | t }}<i></i></summary><p>{{ 'el.our_book_fairs_usually_last_one_full_school' | t }}</p></details>
+      <details><summary>{{ 'el.how_much_space_do_you_need' | t }}<i></i></summary><p>{{ 'el.a_school_hall_library_gym_or_spacious_classr' | t }}</p></details>
+      <details><summary>{{ 'el.how_do_students_and_families_pay' | t }}<i></i></summary><p>{{ 'el.we_accept_both_cash_and_card_students_can_br' | t }}</p></details>
+      <details><summary>{{ 'el.what_do_you_send_before_the_fair' | t }}<i></i></summary><p>{{ 'el.promotional_posters_information_letters_for' | t }}</p></details>
+      <details><summary>{{ 'el.how_far_ahead_should_we_book' | t }}<i></i></summary><p>{{ 'el.the_earlier_the_better_our_calendar_fills_up' | t }}</p></details>
+      <details><summary>{{ 'el.which_ages_do_you_cover' | t }}<i></i></summary><p>{{ 'el.all_ages_from_early_years_through_to_sixth_f' | t }}</p></details>
+      <details><summary>{{ 'el.do_you_come_to_my_area' | t }}<i></i></summary><p>{{ 'el.we_organise_book_fairs_throughout_spain_and' | t }}</p></details>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fair · faq",
+  "settings": []
+}
+{% endschema %}

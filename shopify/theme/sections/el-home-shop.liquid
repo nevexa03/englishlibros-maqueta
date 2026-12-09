@@ -1,0 +1,36 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign F = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="books-head">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow e-pink">{{ 'el.shop_online' | t }}</span>
+        <h2 class="h2">{{ 'el.can_t_wait_for_the_next_fair' | t }}</h2>
+        <p class="lead">{{ 'el.our_families_favourite_books_delivered_to_yo' | t }}</p>
+      </div>
+      <a class="btn ghost" href="{{ R }}/pages/shop">{{ 'el.browse_all_books' | t }}</a>
+    </div>
+    <div class="book-grid" id="books"></div>
+    <div class="age-row">
+      <b>{{ 'el.shop_by_age' | t }}</b>
+      <a class="chip" href="{{ R }}/collections/0-3-years">0–3</a>
+      <a class="chip" href="{{ R }}/collections/3-5-years">3–5</a>
+      <a class="chip" href="{{ R }}/collections/5-7-years">5–7</a>
+      <a class="chip" href="{{ R }}/collections/7-11-years">7–11</a>
+      <a class="chip" href="{{ R }}/collections/11-13-years">11–13</a>
+      <a class="chip" href="{{ R }}/collections/13-years">13+</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home · shop",
+  "settings": []
+}
+{% endschema %}

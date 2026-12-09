@@ -1,0 +1,13 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "el_header": {
+      "type": "el-header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "el_header"
+  ]
+}
