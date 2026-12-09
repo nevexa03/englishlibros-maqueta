@@ -103,7 +103,9 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 ## Pendiente
 1. **Dominio y correo**: ver en el Shopify de Conor si `englishlibros.com` está gestionado por Shopify o por otro
    proveedor (DNS/registrador), para montar el correo profesional `bookfairs@englishlibros.com`.
-2. **Pasar la maqueta al tema de Shopify de Conor** (regla 3): duplicar tema activo → copia sin publicar →
+2. **Pasar la maqueta al tema de Shopify de Conor** (regla 3). **Fecha prometida a Conor (9 dic 2026): vista previa entre el sábado 12 y el
+   lunes 14 de diciembre, como muy tarde el jueves 17**; quiere mandar la web a Óscar (director de un colegio) en cuanto esté publicada.
+   Formularios con el formulario nativo de Shopify (sin apps) y `englishlibros@hotmail.com` en la web hasta que funcione bookfairs@: duplicar tema activo → copia sin publicar →
    secciones/plantillas a partir de esta maqueta (páginas de feria, partners, testimonios, about, contacto;
    la tienda se queda como está con el header/footer nuevos y el selector EN|ES) → vista previa a Conor → publicar
    solo con su OK. Quitar el `noindex` y el aviso "Maqueta" en la versión final.
