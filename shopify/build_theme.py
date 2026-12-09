@@ -147,7 +147,10 @@ def responsive(page):
         FILES_USED.add(name); return '{{ F }}' + name
     return re.sub(r'(\.\./)?assets/(?:img|logos|video)/([A-Za-z0-9_.\-]+)', f, page)
 
+# Until bookfairs@englishlibros.com works, the Shopify site shows the shop's current address (Pablo changes it here).
+EMAIL = 'englishlibros@hotmail.com'
 def links(page):
+    page = page.replace('bookfairs@englishlibros.com', EMAIL)
     def rep(m):
         url = m.group(2)
         page_, _, frag = url.partition('#')
@@ -286,7 +289,7 @@ def write(rel, text):
 HERO_COVERS = re.compile(r'<img src="assets/books/([a-z0-9\-]+)-1\.webp" alt="">')
 def overrides(fn, html):
     # hero: the three book covers are real products from the shop
-    html = HERO_COVERS.sub(lambda m: "{%- assign p = all_products['" + m.group(1) + "'] -%}{%- if p.featured_image -%}<img src=\"{{ p.featured_image | image_url: width: 420 }}\" alt=\"\" width=\"420\" height=\"420\">{%- endif -%}", html)
+    html = HERO_COVERS.sub(lambda m: "{%- assign p = all_products['" + m.group(1) + "'] -%}{%- if p.featured_image -%}<img src=\"{{ p.featured_image | image_url: width: 420 }}\" alt=\"\">{%- endif -%}", html)
     if fn == 'shop.html':
         html = re.sub(r'<section class="section shop-preview">.*?</section>', '{{> el-shop-grid}}', html, flags=re.S)
         html = html.replace('<h1>Your shop, just as it is.</h1>', '<h1>English books for every age.</h1>')
@@ -337,8 +340,8 @@ BOOK_CARD = """{%- comment -%} One book card, same design as the best sellers of
     {%- if lo -%}<span class="age">{% if hi == '13+' %}""" + "{{ '%s' | t: lo: lo }}" % key('Ages {{ lo }}+') + """{% else %}""" + "{{ '%s' | t: lo: lo, hi: hi }}" % key('Ages {{ lo }}–{{ hi }}') + """{% endif %}</span>{%- endif -%}
     {%- unless p.available %}<span class="badge">""" + t('Sold out') + """</span>{% endunless -%}
     <div class="inner">
-      {%- if img2 -%}<img class="page" src="{{ img2 | image_url: width: 500 }}" alt="" loading="lazy" width="500" height="500">{%- endif -%}
-      {%- if p.featured_image -%}<img class="front" src="{{ p.featured_image | image_url: width: 500 }}" alt="{{ p.title | escape }} """ + t('book cover') + """" loading="lazy" width="500" height="500">{%- endif -%}
+      {%- if img2 -%}<img class="page" src="{{ img2 | image_url: width: 500 }}" alt="" loading="lazy">{%- endif -%}
+      {%- if p.featured_image -%}<img class="front" src="{{ p.featured_image | image_url: width: 500 }}" alt="{{ p.title | escape }} """ + t('book cover') + """" loading="lazy">{%- endif -%}
       <span class="spine"></span>
     </div>
   </div>
@@ -689,6 +692,29 @@ for loc, data in (('en.default', EN), ('es', ES)):
     head = raw[:raw.index('*/') + 2] + '\n' if raw.startswith('/*') else ''
     base = json.loads(raw[len(head):] if head else raw)
     write(f'locales/{loc}.json', head + json.dumps(merge(base, nest(data)), ensure_ascii=False, indent=2))
+
+# Dawn's global settings in the brand colours, for the shop pages (collections, product, cart, search)
+sd = json.loads(read(os.path.join(DAWN, 'settings_data.json')))
+cur = dict(sd['presets']['Dawn'])
+def scheme(bg, text, button, label):
+    return {'settings': {'background': bg, 'background_gradient': '', 'text': text, 'button': button,
+                         'button_label': label, 'secondary_button_label': text, 'shadow': '#1B2550'}}
+cur['color_schemes'] = {
+    'scheme-1': scheme('#FFFFFF', '#1B2550', '#1B2550', '#FFFFFF'),
+    'scheme-2': scheme('#F3F8FB', '#1B2550', '#1B2550', '#FFFFFF'),
+    'scheme-3': scheme('#1B2550', '#FFFFFF', '#FFC21A', '#1B2550'),
+    'scheme-4': scheme('#FF5C8D', '#FFFFFF', '#FFFFFF', '#FF5C8D'),
+    'scheme-5': scheme('#FFC21A', '#1B2550', '#1B2550', '#FFFFFF'),
+}
+cur.update({'currency_code_enabled': False, 'cart_type': 'page', 'page_width': 1240,
+            'buttons_radius': 40, 'buttons_border_thickness': 2, 'inputs_radius': 14, 'variant_pills_radius': 40,
+            'card_corner_radius': 16, 'collection_card_corner_radius': 16, 'blog_card_corner_radius': 16,
+            'media_radius': 14, 'media_border_opacity': 0, 'text_boxes_radius': 16, 'popup_corner_radius': 16,
+            'badge_corner_radius': 40, 'animations_hover_elements': 'vertical-lift',
+            'social_instagram_link': 'https://www.instagram.com/english_libros/',
+            'social_facebook_link': 'https://www.facebook.com/englishlibros/'})
+sd['current'] = cur
+write('config/settings_data.json', json.dumps(sd, indent=2))
 
 theme = read(os.path.join(DAWN, 'theme.liquid'))
 EL_HEAD = """    {%- comment -%} English Libros: new header/footer and brand fonts on the shop pages {%- endcomment -%}

@@ -22,8 +22,8 @@
     {%- if lo -%}<span class="age">{% if hi == '13+' %}{{ 'el.ages' | t: lo: lo }}{% else %}{{ 'el.ages_2' | t: lo: lo, hi: hi }}{% endif %}</span>{%- endif -%}
     {%- unless p.available %}<span class="badge">{{ 'el.sold_out' | t }}</span>{% endunless -%}
     <div class="inner">
-      {%- if img2 -%}<img class="page" src="{{ img2 | image_url: width: 500 }}" alt="" loading="lazy" width="500" height="500">{%- endif -%}
-      {%- if p.featured_image -%}<img class="front" src="{{ p.featured_image | image_url: width: 500 }}" alt="{{ p.title | escape }} {{ 'el.book_cover' | t }}" loading="lazy" width="500" height="500">{%- endif -%}
+      {%- if img2 -%}<img class="page" src="{{ img2 | image_url: width: 500 }}" alt="" loading="lazy">{%- endif -%}
+      {%- if p.featured_image -%}<img class="front" src="{{ p.featured_image | image_url: width: 500 }}" alt="{{ p.title | escape }} {{ 'el.book_cover' | t }}" loading="lazy">{%- endif -%}
       <span class="spine"></span>
     </div>
   </div>
