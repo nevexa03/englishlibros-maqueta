@@ -67,8 +67,8 @@ img{display:block}
 .checks li::before{content:"✓";display:grid;place-items:center;flex:none;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--green);color:#fff;font-size:8pt;font-weight:800}
 .checks li.you{color:var(--teal-ink)}
 .checks li.you::before{content:"★";background:var(--teal)}
-.side{display:grid;gap:3.5mm}
-.side img{width:100%;height:36mm;object-fit:cover;border-radius:4mm}
+.side{display:flex;flex-direction:column;gap:3.5mm;align-self:stretch}
+.side img{width:100%;height:36mm;flex:1 1 auto;object-fit:cover;border-radius:4mm}
 .ages{background:var(--mist);border-radius:4mm;padding:3.8mm 4mm}
 .ages h3{font-size:10.5pt;margin-bottom:1.4mm}
 .ages p{font-size:8.3pt;line-height:1.42;color:var(--ink-2);margin-bottom:2.4mm}
@@ -79,9 +79,9 @@ img{display:block}
 .rebook b{font-family:var(--f-display);font-weight:600;font-size:10.5pt;display:block}
 .rebook p{font-size:8.4pt;line-height:1.4;color:#e4e7f0}
 
-.quotes{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
-.quote{border-radius:4mm;padding:4.2mm 4.5mm;background:var(--c-soft);position:relative}
-.quote blockquote{margin:0 0 3mm;font-size:9pt;line-height:1.48}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm;margin-top:3mm}
+.quote{border-radius:4mm;padding:4mm 4mm;background:var(--c-soft);position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.quote blockquote{margin:0 0 3mm;font-size:8.6pt;line-height:1.45}
 .quote blockquote::before{content:"\201C";font-family:var(--f-display);font-size:26pt;line-height:0;vertical-align:-3.6mm;color:var(--c);margin-right:1mm}
 .quote .who{display:flex;gap:2.6mm;align-items:center}
 .quote .who img{width:10mm;height:10mm;object-fit:contain;background:#fff;border-radius:2mm;padding:.8mm}
@@ -125,16 +125,16 @@ img{display:block}
     <div>
       <span class="eyebrow">English book fairs · Spain &amp; Portugal</span>
       <h1>The book fair your students look forward to.</h1>
-      <p class="lead">We bring thousands of English-language books for every age to your school. Your students discover books they love, your school inspires a passion for reading, and your school receives 15% of all sales. <b>No cost and no extra work for your school.</b></p>
+      <p class="lead">We bring thousands of English-language books for every age to your school. Your students discover books they love, your school inspires a passion for reading, and your school receives books worth 15% of all sales. <b>No cost and no extra work for your school.</b></p>
     </div>
     <div class="ph">
       <img src="img/fair-tour-v2.jpg" alt="">
-      <span class="sticker">15% of sales for your school!</span>
+      <span class="sticker">15% of sales back in books!</span>
     </div>
   </div>
 
   <div class="keys">
-    <div class="key" style="--c:#FFC21A;--c-soft:#FFF6DC;--c-ink:#A86B00"><div class="n">15%</div><h3>of sales for your school</h3><p>Your school benefits from 15% of everything sold at the fair.</p></div>
+    <div class="key" style="--c:#FFC21A;--c-soft:#FFF6DC;--c-ink:#A86B00"><div class="n">15%</div><h3>of fair sales back in books</h3><p>Your school receives books worth 15% of total sales at the fair.</p></div>
     <div class="key" style="--c:#5DBB46;--c-soft:#EAF7E6;--c-ink:#2F7A20"><div class="n">€0</div><h3>no cost at all</h3><p>Hosting the fair costs your school nothing. No fees and no commitment.</p></div>
     <div class="key" style="--c:#19B5BF;--c-soft:#DDF5F6;--c-ink:#0A757D"><div class="n">✓</div><h3>we take care of everything</h3><p>Transport, setup, sales and packing away. All you provide is a space.</p></div>
   </div>
@@ -144,7 +144,7 @@ img{display:block}
     <div class="step" style="--c:var(--teal)"><i>1</i><h3>Choose your date</h3><p>We work with you to find a suitable date for your school.</p></div>
     <div class="step" style="--c:var(--orange)"><i>2</i><h3>We bring the fair</h3><p>We arrive with thousands of carefully selected English-language books and take care of the entire setup.</p></div>
     <div class="step" style="--c:var(--pink)"><i>3</i><h3>Discover and enjoy</h3><p>Students explore and choose books they love. Parents and staff are also welcome to visit.</p></div>
-    <div class="step" style="--c:var(--green)"><i>4</i><h3>15% for your school</h3><p>After the fair, your school receives 15% of all sales.</p></div>
+    <div class="step" style="--c:var(--green)"><i>4</i><h3>15% back in books</h3><p>After the fair, your school receives books worth 15% of all sales.</p></div>
   </div>
 
   <div class="strip">
@@ -188,6 +188,7 @@ img{display:block}
   <div class="quotes">
     <figure class="quote" style="margin:0;--c:var(--pink);--c-soft:#FFEAF0"><blockquote>English Libros have been visiting our school for the last 3 years and there is always a buzz of excitement before, after and during their arrival. They have become a big part of our yearly calendar.</blockquote><figcaption class="who"><img src="../assets/logos/bsb.webp" alt=""><div><b>Gilly Clifford</b><span>Head of English · The British School of Barcelona (Sitges)</span></div></figcaption></figure>
     <figure class="quote" style="margin:0;--c:var(--green);--c-soft:#EAF7E6"><blockquote>Twice a year, we eagerly welcome John and his family to Morna. His thoughtfully curated selection engages every reader, from nursery to teens. We can't wait for his next visit!</blockquote><figcaption class="who"><img src="../assets/logos/morna.webp" alt=""><div><b>Fiona Robertson</b><span>Head of Primary · Morna International College, Ibiza</span></div></figcaption></figure>
+    <figure class="quote" style="margin:0;--c:var(--teal);--c-soft:#E2F5F6"><blockquote>Students left with books in hand and a renewed enthusiasm for reading in English. We wish to thank John and Conor for making everything run so smoothly.</blockquote><figcaption class="who"><img src="../assets/logos/la-devesa.webp" alt=""><div><b>Paul O'Neil</b><span>Teacher · La Devesa School, Elche</span></div></figcaption></figure>
   </div>
 
   <div class="trust"><span class="eyebrow">International and bilingual schools that trust us</span><div class="logos"><img src="../assets/logos/bsb.webp" alt=""><img src="../assets/logos/morna.webp" alt=""><img src="../assets/logos/st-george.webp" alt=""><img src="../assets/logos/la-devesa.webp" alt=""><img src="../assets/logos/kings.webp" alt=""><img src="../assets/logos/sotogrande.webp" alt=""><img src="../assets/logos/laude.webp" alt=""><img src="../assets/logos/richmond.webp" alt=""></div></div>

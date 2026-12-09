@@ -67,8 +67,8 @@ img{display:block}
 .checks li::before{content:"✓";display:grid;place-items:center;flex:none;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--green);color:#fff;font-size:8pt;font-weight:800}
 .checks li.you{color:var(--teal-ink)}
 .checks li.you::before{content:"★";background:var(--teal)}
-.side{display:grid;gap:3.5mm}
-.side img{width:100%;height:36mm;object-fit:cover;border-radius:4mm}
+.side{display:flex;flex-direction:column;gap:3.5mm;align-self:stretch}
+.side img{width:100%;height:36mm;flex:1 1 auto;object-fit:cover;border-radius:4mm}
 .ages{background:var(--mist);border-radius:4mm;padding:3.8mm 4mm}
 .ages h3{font-size:10.5pt;margin-bottom:1.4mm}
 .ages p{font-size:8.3pt;line-height:1.42;color:var(--ink-2);margin-bottom:2.4mm}
@@ -79,9 +79,9 @@ img{display:block}
 .rebook b{font-family:var(--f-display);font-weight:600;font-size:10.5pt;display:block}
 .rebook p{font-size:8.4pt;line-height:1.4;color:#e4e7f0}
 
-.quotes{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
-.quote{border-radius:4mm;padding:4.2mm 4.5mm;background:var(--c-soft);position:relative}
-.quote blockquote{margin:0 0 3mm;font-size:9pt;line-height:1.48}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm;margin-top:3mm}
+.quote{border-radius:4mm;padding:4mm 4mm;background:var(--c-soft);position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.quote blockquote{margin:0 0 3mm;font-size:8.6pt;line-height:1.45}
 .quote blockquote::before{content:"\201C";font-family:var(--f-display);font-size:26pt;line-height:0;vertical-align:-3.6mm;color:var(--c);margin-right:1mm}
 .quote .who{display:flex;gap:2.6mm;align-items:center}
 .quote .who img{width:10mm;height:10mm;object-fit:contain;background:#fff;border-radius:2mm;padding:.8mm}
@@ -125,16 +125,16 @@ img{display:block}
     <div>
       <span class="eyebrow">Ferias del libro en inglés · España y Portugal</span>
       <h1>La feria del libro que tus alumnos esperan con ilusión.</h1>
-      <p class="lead">Llevamos a tu colegio miles de libros en inglés para todas las edades. Tus alumnos descubren libros que les encantan, tu colegio despierta la pasión por la lectura y además el colegio se lleva el 15% de las ventas. <b>Sin ningún coste y sin trabajo para el colegio.</b></p>
+      <p class="lead">Llevamos a tu colegio miles de libros en inglés para todas las edades. Tus alumnos descubren libros que les encantan, tu colegio despierta la pasión por la lectura y además el colegio recibe en libros el 15% de las ventas. <b>Sin ningún coste y sin trabajo para el colegio.</b></p>
     </div>
     <div class="ph">
       <img src="img/fair-tour-v2.jpg" alt="">
-      <span class="sticker">¡15% de las ventas para tu colegio!</span>
+      <span class="sticker">¡15% de las ventas, en libros!</span>
     </div>
   </div>
 
   <div class="keys">
-    <div class="key" style="--c:#FFC21A;--c-soft:#FFF6DC;--c-ink:#A86B00"><div class="n">15%</div><h3>de las ventas para tu colegio</h3><p>El colegio se beneficia del 15% de todo lo que se vende en la feria.</p></div>
+    <div class="key" style="--c:#FFC21A;--c-soft:#FFF6DC;--c-ink:#A86B00"><div class="n">15%</div><h3>de las ventas, en libros para tu colegio</h3><p>Tu colegio recibe, en libros, el equivalente al 15 % del total de las ventas de la feria.</p></div>
     <div class="key" style="--c:#5DBB46;--c-soft:#EAF7E6;--c-ink:#2F7A20"><div class="n">0 €</div><h3>sin ningún coste</h3><p>Organizar la feria no le cuesta nada al colegio. Sin cuotas y sin compromiso.</p></div>
     <div class="key" style="--c:#19B5BF;--c-soft:#DDF5F6;--c-ink:#0A757D"><div class="n">✓</div><h3>nos encargamos de todo</h3><p>Transporte, montaje, venta y recogida. Vosotros solo ponéis el espacio.</p></div>
   </div>
@@ -144,7 +144,7 @@ img{display:block}
     <div class="step" style="--c:var(--teal)"><i>1</i><h3>Elige la fecha</h3><p>Buscamos contigo la fecha que mejor le venga a tu colegio.</p></div>
     <div class="step" style="--c:var(--orange)"><i>2</i><h3>Llevamos la feria</h3><p>Llegamos con miles de libros en inglés seleccionados con cariño y nos encargamos de todo el montaje.</p></div>
     <div class="step" style="--c:var(--pink)"><i>3</i><h3>Descubrir y disfrutar</h3><p>Los alumnos exploran y eligen los libros que más les gustan. Familias y profesorado también pueden visitarla.</p></div>
-    <div class="step" style="--c:var(--green)"><i>4</i><h3>15% para el colegio</h3><p>Al terminar, el colegio recibe el 15% de las ventas de la feria.</p></div>
+    <div class="step" style="--c:var(--green)"><i>4</i><h3>15% en libros</h3><p>Al terminar, el colegio recibe en libros el equivalente al 15% de las ventas de la feria.</p></div>
   </div>
 
   <div class="strip">
@@ -188,6 +188,7 @@ img{display:block}
   <div class="quotes">
     <figure class="quote" style="margin:0;--c:var(--pink);--c-soft:#FFEAF0"><blockquote>English Libros lleva 3 años visitando nuestro colegio y siempre hay mucha emoción antes, durante y después de su llegada. Se han convertido en una parte importante de nuestro calendario escolar.</blockquote><figcaption class="who"><img src="../assets/logos/bsb.webp" alt=""><div><b>Gilly Clifford</b><span>Coordinación de inglés · The British School of Barcelona (Sitges)</span></div></figcaption></figure>
     <figure class="quote" style="margin:0;--c:var(--green);--c-soft:#EAF7E6"><blockquote>Dos veces al año recibimos con mucha ilusión a John y a su familia en Morna. Su selección engancha a todos los lectores, desde los más pequeños hasta los adolescentes. ¡Ya estamos deseando que vuelva!</blockquote><figcaption class="who"><img src="../assets/logos/morna.webp" alt=""><div><b>Fiona Robertson</b><span>Dirección de Primaria · Morna International College, Ibiza</span></div></figcaption></figure>
+    <figure class="quote" style="margin:0;--c:var(--teal);--c-soft:#E2F5F6"><blockquote>Los alumnos se fueron con sus libros en la mano y con más ganas que nunca de leer en inglés. Queremos dar las gracias a John y a Conor porque todo salió perfecto.</blockquote><figcaption class="who"><img src="../assets/logos/la-devesa.webp" alt=""><div><b>Paul O'Neil</b><span>Docente · La Devesa School, Elche</span></div></figcaption></figure>
   </div>
 
   <div class="trust"><span class="eyebrow">Colegios internacionales y bilingües que confían en nosotros</span><div class="logos"><img src="../assets/logos/bsb.webp" alt=""><img src="../assets/logos/morna.webp" alt=""><img src="../assets/logos/st-george.webp" alt=""><img src="../assets/logos/la-devesa.webp" alt=""><img src="../assets/logos/kings.webp" alt=""><img src="../assets/logos/sotogrande.webp" alt=""><img src="../assets/logos/laude.webp" alt=""><img src="../assets/logos/richmond.webp" alt=""></div></div>

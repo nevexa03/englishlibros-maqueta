@@ -52,6 +52,8 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   nos encargamos de todo. Sin caras de niños en primer plano (se manda a colegios nuevos). Email: `englishlibros@hotmail.com`
   hasta que funcione bookfairs@. Sin web por ahora:
   Pablo añadirá web y correo nuevo cuando la web nueva esté publicada (`WEB` sigue en build_dossier.py). Las fotos van como JPEG (`dossier/img/`) para que el PDF pese ~2 MB.
+  El 15 % es **en libros** (Conor, 9 dic 2026): "15% of fair sales back in books" / "15 % de las ventas, en libros para tu colegio";
+  todas las menciones del 15 % lo dicen así. Página 2 con 3 opiniones: BSB, Morna y La Devesa (Paul O'Neil).
   Sin `box-shadow` con desenfoque, `opacity` ni `rgba` en el dossier: en el visor de PDF del iPhone salen como rectángulos grises
   (se quitaron el 9 dic 2026 porque Conor los veía en su móvil).
 - **"Students", no "pupils"** (lo pidió Conor el 9 dic 2026), en la web y en los dossiers. Los nombres de archivo `pupil-*.webp`

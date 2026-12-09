@@ -67,8 +67,8 @@ img{display:block}
 .checks li::before{content:"✓";display:grid;place-items:center;flex:none;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--green);color:#fff;font-size:8pt;font-weight:800}
 .checks li.you{color:var(--teal-ink)}
 .checks li.you::before{content:"★";background:var(--teal)}
-.side{display:grid;gap:3.5mm}
-.side img{width:100%;height:36mm;object-fit:cover;border-radius:4mm}
+.side{display:flex;flex-direction:column;gap:3.5mm;align-self:stretch}
+.side img{width:100%;height:36mm;flex:1 1 auto;object-fit:cover;border-radius:4mm}
 .ages{background:var(--mist);border-radius:4mm;padding:3.8mm 4mm}
 .ages h3{font-size:10.5pt;margin-bottom:1.4mm}
 .ages p{font-size:8.3pt;line-height:1.42;color:var(--ink-2);margin-bottom:2.4mm}
@@ -79,9 +79,9 @@ img{display:block}
 .rebook b{font-family:var(--f-display);font-weight:600;font-size:10.5pt;display:block}
 .rebook p{font-size:8.4pt;line-height:1.4;color:#e4e7f0}
 
-.quotes{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
-.quote{border-radius:4mm;padding:4.2mm 4.5mm;background:var(--c-soft);position:relative}
-.quote blockquote{margin:0 0 3mm;font-size:9pt;line-height:1.48}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm;margin-top:3mm}
+.quote{border-radius:4mm;padding:4mm 4mm;background:var(--c-soft);position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.quote blockquote{margin:0 0 3mm;font-size:8.6pt;line-height:1.45}
 .quote blockquote::before{content:"\201C";font-family:var(--f-display);font-size:26pt;line-height:0;vertical-align:-3.6mm;color:var(--c);margin-right:1mm}
 .quote .who{display:flex;gap:2.6mm;align-items:center}
 .quote .who img{width:10mm;height:10mm;object-fit:contain;background:#fff;border-radius:2mm;padding:.8mm}
@@ -188,6 +188,7 @@ img{display:block}
   <div class="quotes">
     <figure class="quote" style="margin:0;--c:var(--pink);--c-soft:#FFEAF0"><blockquote>$q1</blockquote><figcaption class="who"><img src="../assets/logos/bsb.webp" alt=""><div><b>$q1n</b><span>$q1r</span></div></figcaption></figure>
     <figure class="quote" style="margin:0;--c:var(--green);--c-soft:#EAF7E6"><blockquote>$q2</blockquote><figcaption class="who"><img src="../assets/logos/morna.webp" alt=""><div><b>$q2n</b><span>$q2r</span></div></figcaption></figure>
+    <figure class="quote" style="margin:0;--c:var(--teal);--c-soft:#E2F5F6"><blockquote>$q3</blockquote><figcaption class="who"><img src="../assets/logos/la-devesa.webp" alt=""><div><b>$q3n</b><span>$q3r</span></div></figcaption></figure>
   </div>
 
   <div class="trust"><span class="eyebrow">$trust</span><div class="logos">$LOGOS</div></div>
