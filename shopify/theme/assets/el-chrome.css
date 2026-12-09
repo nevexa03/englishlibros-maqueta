@@ -28,7 +28,7 @@
 }
 .el-chrome *{box-sizing:border-box}
 .el-chrome{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.el-chrome img{max-width:100%;display:block}
+.el-chrome img{max-width:100%;height:auto;display:block}
 .el-chrome [hidden]{display:none!important}
 .el-chrome a{color:inherit}
 .el-chrome h1,.el-chrome h2,.el-chrome h3,.el-chrome h4{font-family:var(--f-display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
@@ -1079,6 +1079,7 @@
 .el-chrome .dots button[aria-current="true"]::before{width:30px;background:var(--ink)}
 @media (min-width:641px){.el-chrome .bento .b4{display:flex;flex-direction:column;justify-content:center}}
 .el-chrome .rebook-num{background:var(--teal-ink)}
+.el-chrome .el-grid-title{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
 .el-chrome .el-pages{display:flex;justify-content:center;gap:14px;margin-top:40px}
 .el-chrome .book-grid--all{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1000px){.el-chrome .book-grid--all{grid-template-columns:repeat(3,minmax(0,1fr))}}

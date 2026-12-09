@@ -330,6 +330,8 @@
       endif
     -%}
     <script>window.EL_F={{ el_f | json }};window.EL_R={{ el_r | json }};</script>
+    {%- unless settings.favicon %}<link rel="icon" type="image/png" href="{{ el_f }}favicon.png"><link rel="apple-touch-icon" href="{{ el_f }}apple-touch-icon.png">{% endunless %}
+    {% render 'el-schema' %}
     <style>:root{--font-body-family:"Nunito",system-ui,sans-serif;--font-heading-family:"Fredoka",system-ui,sans-serif;--font-heading-weight:500}</style>
   </head>
 

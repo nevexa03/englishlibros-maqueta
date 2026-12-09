@@ -1,0 +1,35 @@
+{%- comment -%} Structured data for Google: who English Libros is (logo, contact, social profiles). {%- endcomment -%}
+{%- liquid
+  assign el_f = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+{%- if template.name == 'index' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ shop.url }}/#organization",
+      "name": "English Libros",
+      "url": "{{ shop.url }}",
+      "logo": {"@type": "ImageObject", "url": "https:{{ el_f }}logo-v3.webp", "width": 640, "height": 253},
+      "image": "https:{{ el_f }}og-share.jpg",
+      "description": {{ 'el.org_description' | t | json }},
+      "email": "englishlibros@hotmail.com",
+      "telephone": "+34 663 069 998",
+      "areaServed": [{"@type": "Country", "name": "Spain"}, {"@type": "Country", "name": "Portugal"}],
+      "sameAs": ["https://www.instagram.com/english_libros/", "https://www.facebook.com/englishlibros/", "https://www.linkedin.com/company/english-libros/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ shop.url }}/#website",
+      "name": "English Libros",
+      "url": "{{ shop.url }}",
+      "inLanguage": ["en", "es"],
+      "publisher": {"@id": "{{ shop.url }}/#organization"},
+      "potentialAction": {"@type": "SearchAction", "target": "{{ shop.url }}/search?q={search_term_string}", "query-input": "required name=search_term_string"}
+    }
+  ]
+}
+</script>
+{%- endif -%}

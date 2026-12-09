@@ -53,7 +53,7 @@
 
 <header class="site-header" id="siteHeader">
   <div class="wrap">
-    <a class="logo" href="{{ R }}/" aria-label="{{ 'el.english_libros_home' | t }}"><img src="{{ F }}logo-v3.webp" alt="English Libros" width="260" height="107"></a>
+    <a class="logo" href="{{ R }}/" aria-label="{{ 'el.english_libros_home' | t }}"><img src="{{ F }}logo-v3.webp" srcset="{{ F }}logo-v3.webp?width=200 200w, {{ F }}logo-v3.webp?width=400 400w, {{ F }}logo-v3.webp 640w" sizes="150px" alt="English Libros" width="260" height="103"></a>
     <nav class="nav" aria-label="{{ 'el.main' | t }}">
       <a href="{{ R }}/pages/book-fair-experience"{% if EL_NAV == 'bfe' %} aria-current="page"{% endif %}>{{ 'el.book_fair_experience_2' | t }}<span class="dot"></span></a>
       <a href="{{ R }}/pages/where-can-you-find-us"{% if EL_NAV == 'partners' %} aria-current="page"{% endif %}>{{ 'el.our_partners_2' | t }}<span class="dot"></span></a>
@@ -75,7 +75,7 @@
 
 <div class="mobile-nav" id="mobileNav" aria-hidden="true">
   <div class="mn-top">
-    <img src="{{ F }}logo-v3.webp" alt="English Libros" width="110" height="45">
+    <img src="{{ F }}logo-v3.webp" srcset="{{ F }}logo-v3.webp?width=200 200w, {{ F }}logo-v3.webp?width=400 400w, {{ F }}logo-v3.webp 640w" sizes="125px" alt="English Libros" width="110" height="43" loading="lazy">
     <nav class="lang-sw lang-sw--menu" aria-label="{{ 'el.language' | t }}"><a href="{{ EL_PATH }}" hreflang="en"{% if request.locale.iso_code == 'en' %} aria-current="true"{% endif %}>EN</a><a href="{{ EL_ES }}" hreflang="es"{% if request.locale.iso_code == 'es' %} aria-current="true"{% endif %}>ES</a></nav>
     <button class="icon-btn" id="menuClose" type="button" aria-label="{{ 'el.close_menu' | t }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>

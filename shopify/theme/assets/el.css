@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 [hidden]{display:none!important}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
@@ -1251,6 +1251,7 @@ html[lang="es"] .hero h1{font-size:clamp(40px,5.3vw,70px)}
 .rebook-num{background:var(--teal-ink)}
 
 /* ===== Shopify version ===== */
+.el-grid-title{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
 .el-pages{display:flex;justify-content:center;gap:14px;margin-top:40px}
 .book-grid--all{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1000px){.book-grid--all{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, 'src'))
 from i18n_es import TR, JS  # noqa: E402
 
 OUT = os.path.join(ROOT, 'shopify', 'theme')
+DAWN = os.path.join(ROOT, 'shopify', 'dawn-base')  # untouched Dawn 16.2.0 files (same checksums as the store's copy)
 S = lambda *p: os.path.join(ROOT, 'src', *p)
 read = lambda p: open(p, encoding='utf-8').read()
 ALIAS = {'form': 'form-full', 'form-light': 'form-full'}
@@ -120,6 +121,30 @@ def tr_text(seg):
         return seg[:len(seg) - len(seg.lstrip())] + t(k) + seg[len(seg.rstrip()):]
     return seg
 
+DIMS = {}
+def dims(path):
+    from PIL import Image
+    if path not in DIMS: DIMS[path] = Image.open(path).size
+    return DIMS[path]
+LOGO_SIZES = {'260': '150px', '180': '190px', '110': '125px'}  # header, footer, mobile menu (CSS widths)
+def sized(page):
+    """width/height on every photo and logo (no layout shift, no 'unsized images'), smaller files for small logos."""
+    def rep(m):
+        tag, d, name = m.group(0), m.group(1), m.group(2)
+        path = os.path.join(ROOT, 'assets', d, name + '.webp')
+        if not os.path.exists(path): return tag
+        w, h = dims(path)
+        if ' width="' not in tag:
+            tag = tag.replace('<img ', f'<img width="{w}" height="{h}" ', 1)
+        if d == 'logos' and w > 200:  # school logos are shown at 44-92 px
+            tag = tag.replace(f'assets/logos/{name}.webp"', f'assets/logos/{name}.webp?width=200"', 1)
+        if name == 'logo-v3':
+            cw = re.search(r' width="(\d+)"', tag).group(1)
+            u = 'assets/img/logo-v3.webp'
+            tag = tag.replace(f'src="{u}"', f'src="{u}" srcset="{u}?width=200 200w, {u}?width=400 400w, {u} 640w" sizes="{LOGO_SIZES[cw]}"', 1)
+        return tag
+    return re.sub(r'<img [^>]*src="assets/(img|logos)/([a-z0-9\-]+)\.webp"[^>]*>', rep, page)
+
 FOCUS = {}
 exec(re.search(r'^FOCUS = .*$', read(os.path.join(ROOT, 'build.py')), re.M).group(0))
 FILES_USED = set()
@@ -135,7 +160,7 @@ def responsive(page):
         ds = re.search(r' data-sizes="([^"]+)"', tag)
         if ds:
             sizes = ds.group(1); tag = tag.replace(ds.group(0), '', 1)
-        if 'srcset=' in tag or not os.path.exists(os.path.join(ROOT, 'assets', 'img', name + '-600.webp')):
+        if 'srcset="' in tag or not os.path.exists(os.path.join(ROOT, 'assets', 'img', name + '-600.webp')):
             return tag
         w = Image.open(os.path.join(ROOT, 'assets', 'img', name + '.webp')).width
         u = '{{ F }}' + name + '.webp'
@@ -149,7 +174,7 @@ def responsive(page):
         if v:  # the CDN makes the smaller versions
             FILES_USED.add(v.group(1) + v.group(3)); return '{{ F }}' + v.group(1) + v.group(3) + '?width=' + v.group(2)
         FILES_USED.add(name); return '{{ F }}' + name
-    return re.sub(r'(\.\./)?assets/(?:img|logos|video)/([A-Za-z0-9_.\-]+)', f, page)
+    return re.sub(r'(\.\./)?assets/(?:img|logos|video)/([A-Za-z0-9_.\-]+?)(?=\?|"|\s|\)|\'|$)', f, page)
 
 # Until bookfairs@englishlibros.com works, the Shopify site shows the shop's current address (Pablo changes it here).
 EMAIL = 'englishlibros@hotmail.com'
@@ -205,6 +230,7 @@ def liquify(html, meta):
     html = re.sub(r'<!--.*?-->', '', html, flags=re.S)
     html = translate(html)
     html = links(html)
+    html = sized(html)
     html = responsive(html)
     html = forms(html)
     return html
@@ -293,7 +319,7 @@ def write(rel, text):
 HERO_COVERS = re.compile(r'<img src="assets/books/([a-z0-9\-]+)-1\.webp" alt="">')
 def overrides(fn, html):
     # hero: the three book covers are real products from the shop
-    html = HERO_COVERS.sub(lambda m: "{%- assign p = all_products['" + m.group(1) + "'] -%}{%- if p.featured_image -%}<img src=\"{{ p.featured_image | image_url: width: 420 }}\" alt=\"\">{%- endif -%}", html)
+    html = HERO_COVERS.sub(lambda m: "{%- assign p = all_products['" + m.group(1) + "'] -%}{%- if p.featured_image -%}<img src=\"{{ p.featured_image | image_url: width: 420 }}\" alt=\"{{ p.title | escape }} " + t('book cover') + "\">{%- endif -%}", html)
     if fn == 'shop.html':
         html = re.sub(r'<section class="section shop-preview">.*?</section>', '{{> el-shop-grid}}', html, flags=re.S)
         html = html.replace('<h1>Your shop, just as it is.</h1>', '<h1>English books for every age.</h1>')
@@ -304,6 +330,7 @@ def overrides(fn, html):
 
 SHOP_GRID = """<div class="wrap">
     {%- paginate collections.all.products by 48 -%}
+    <h2 class="el-grid-title">""" + t('All books') + """</h2>
     <div class="age-row" style="margin:0 0 28px">
       <b>""" + t('Shop by age:') + """</b>
       {%- for c in section.settings.age_collections -%}<a class="chip" href="{{ c.url }}">{{ c.title | remove: ' years' | replace: ' - ', '–' }}</a>{%- endfor -%}
@@ -344,8 +371,8 @@ BOOK_CARD = """{%- comment -%} One book card, same design as the best sellers of
     {%- if lo -%}<span class="age">{% if hi == '13+' %}""" + "{{ '%s' | t: lo: lo }}" % key('Ages {{ lo }}+') + """{% else %}""" + "{{ '%s' | t: lo: lo, hi: hi }}" % key('Ages {{ lo }}–{{ hi }}') + """{% endif %}</span>{%- endif -%}
     {%- unless p.available %}<span class="badge">""" + t('Sold out') + """</span>{% endunless -%}
     <div class="inner">
-      {%- if img2 -%}<img class="page" src="{{ img2 | image_url: width: 500 }}" alt="" loading="lazy">{%- endif -%}
-      {%- if p.featured_image -%}<img class="front" src="{{ p.featured_image | image_url: width: 500 }}" alt="{{ p.title | escape }} """ + t('book cover') + """" loading="lazy">{%- endif -%}
+      {%- if img2 -%}<img class="page" src="{{ img2 | image_url: width: 300 }}" srcset="{{ img2 | image_url: width: 200 }} 200w, {{ img2 | image_url: width: 300 }} 300w, {{ img2 | image_url: width: 500 }} 500w" sizes="(max-width: 700px) 40vw, (max-width: 1000px) 26vw, 220px" alt="" loading="lazy">{%- endif -%}
+      {%- if p.featured_image -%}<img class="front" src="{{ p.featured_image | image_url: width: 300 }}" srcset="{{ p.featured_image | image_url: width: 200 }} 200w, {{ p.featured_image | image_url: width: 300 }} 300w, {{ p.featured_image | image_url: width: 500 }} 500w" sizes="(max-width: 700px) 40vw, (max-width: 1000px) 26vw, 220px" alt="{{ p.featured_image.alt | default: p.title | escape }} """ + t('book cover') + """" loading="lazy">{%- endif -%}
       <span class="spine"></span>
     </div>
   </div>
@@ -362,6 +389,61 @@ PRODUCTS_JSON = """{%- comment -%} Shop products for the best sellers and the bo
 {%- endfor -%}
 };</script>
 """
+
+SCHEMA = """{%- comment -%} Structured data for Google: who English Libros is (logo, contact, social profiles). {%- endcomment -%}
+{%- liquid
+  assign el_f = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+-%}
+{%- if template.name == 'index' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ shop.url }}/#organization",
+      "name": "English Libros",
+      "url": "{{ shop.url }}",
+      "logo": {"@type": "ImageObject", "url": "https:{{ el_f }}logo-v3.webp", "width": 640, "height": 253},
+      "image": "https:{{ el_f }}og-share.jpg",
+      "description": {{ 'el.org_description' | t | json }},
+      "email": "EMAIL_HERE",
+      "telephone": "+34 663 069 998",
+      "areaServed": [{"@type": "Country", "name": "Spain"}, {"@type": "Country", "name": "Portugal"}],
+      "sameAs": ["https://www.instagram.com/english_libros/", "https://www.facebook.com/englishlibros/", "https://www.linkedin.com/company/english-libros/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ shop.url }}/#website",
+      "name": "English Libros",
+      "url": "{{ shop.url }}",
+      "inLanguage": ["en", "es"],
+      "publisher": {"@id": "{{ shop.url }}/#organization"},
+      "potentialAction": {"@type": "SearchAction", "target": "{{ shop.url }}/search?q={search_term_string}", "query-input": "required name=search_term_string"}
+    }
+  ]
+}
+</script>
+{%- endif -%}
+""".replace('EMAIL_HERE', EMAIL)
+
+# Dawn's own product images: when a photo has no alt text in the admin, use the book title
+DAWN_ALT = {
+    'snippets/card-product.liquid': [('card_product.featured_media.alt | escape', 'card_product.featured_media.alt | default: card_product.title | escape'),
+                                     ('card_product.media[1].alt | escape', 'card_product.media[1].alt | default: card_product.title | escape')],
+    'snippets/product-media.liquid': [('media.alt | escape', 'media.alt | default: product.title | escape'),
+                                      ('media.preview_image.alt | escape', 'media.preview_image.alt | default: product.title | escape')],
+    'snippets/product-thumbnail.liquid': [("""{%- liquid
+  unless lazy_load == false""", """{%- liquid
+  assign el_alt = media.alt | default: product.title
+  unless lazy_load == false"""), ("""        | image_tag:
+""", """        | image_tag:
+          alt: el_alt,
+""")],
+    'snippets/cart-drawer.liquid': [('item.image.alt | escape', 'item.image.alt | default: item.product.title | escape')],
+    'sections/main-cart-items.liquid': [('item.image.alt | escape', 'item.image.alt | default: item.product.title | escape')],
+    'sections/predictive-search.liquid': [('product.featured_media.alt | escape', 'product.featured_media.alt | default: product.title | escape')],
+}
 
 # ---------------------------------------------------------------- build pages
 import shutil
@@ -449,6 +531,13 @@ write('sections/footer-group.json', json.dumps({'type': 'footer', 'name': 'Foote
 
 # ---------------------------------------------------------------- snippets
 write('snippets/el-book.liquid', BOOK_CARD)
+write('snippets/el-schema.liquid', SCHEMA)
+for rel, pairs in DAWN_ALT.items():
+    src_ = read(os.path.join(DAWN, os.path.basename(rel)))
+    for a, z in pairs:
+        assert src_.count(a) >= 1, (rel, a)
+        src_ = src_.replace(a, z)
+    write(rel, src_)
 write('snippets/el-products-json.liquid', PRODUCTS_JSON)
 fonts = read(os.path.join(ROOT, 'assets', 'css', 'fonts.css'))
 fonts = re.sub(r"url\(\.\./fonts/([\w\-]+\.woff2)\)", lambda m: "url({{ 'el-%s' | asset_url }})" % m.group(1), fonts)
@@ -458,8 +547,10 @@ write('snippets/el-fonts.liquid', '<style>\n' + fonts + '</style>\n')
 css = read(os.path.join(ROOT, 'assets', 'css', 'site.css'))
 # each theme section is wrapped in <div class="shopify-section">, so sibling selectors across sections need :has()
 css = css.replace('.page-hero + .testi', '.shopify-section:has(> .page-hero) + .shopify-section > .testi')
+css = css.replace('img{max-width:100%;display:block}', 'img{max-width:100%;height:auto;display:block}', 1)
 css += """
 /* ===== Shopify version ===== */
+.el-grid-title{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
 .el-pages{display:flex;justify-content:center;gap:14px;margin-top:40px}
 .book-grid--all{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1000px){.book-grid--all{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -649,12 +740,18 @@ LAYOUT = HEAD_LIQUID + NAV_LIQUID + """{%- liquid
 <meta property="og:description" content="{{ EL_DESC | escape }}">
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:image" content="https:{{ F }}og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ 'el.og_image_alt' | t }}">
+<meta property="og:locale" content="{% if request.locale.iso_code == 'es' %}es_ES{% else %}en_GB{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1B2550">
 <link rel="preload" href="{{ 'el-fredoka-500-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ 'el-nunito-400-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+{%- if template.name == 'index' %}<link rel="preload" as="image" href="{{ F }}hero-poster.webp" fetchpriority="high">{% endif %}
 {% render 'el-fonts' %}
 {{ 'el.css' | asset_url | stylesheet_tag }}
+{% render 'el-schema' %}
 <script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};</script>
 {%- if template.name == 'index' or page.handle == 'shop' %}{% render 'el-products-json' %}{% endif %}
 {{ content_for_header }}
@@ -678,6 +775,11 @@ write('layout/el.liquid', LAYOUT)
 
 # ---------------------------------------------------------------- locales (merged into Dawn's files on upload)
 key('WA_TEXT')
+EN['el.og_image_alt'] = 'English Libros: English book fairs for international and bilingual schools in Spain and Portugal'
+ES['el.og_image_alt'] = 'English Libros: ferias del libro en inglés para colegios internacionales y bilingües de España y Portugal'
+EN['el.org_description'] = 'English book fairs for international and bilingual schools in Spain and Portugal, and an online shop of English children\'s books.'
+ES['el.org_description'] = 'Ferias del libro en inglés para colegios internacionales y bilingües de España y Portugal, y una tienda online de libros infantiles en inglés.'
+
 EN['el.wa_text'] = "Hi%20Conor%2C%20I%27d%20like%20to%20organise%20a%20book%20fair%20at%20my%20school."
 ES['el.wa_text'] = EXTRA_TR['WA_TEXT']
 def nest(d):
@@ -686,7 +788,6 @@ def nest(d):
         a, b = k.split('.', 1)
         out.setdefault(a, {})[b] = v
     return out
-DAWN = os.path.join(ROOT, 'shopify', 'dawn-base')  # untouched Dawn 16.2.0 files (same checksums as the store's copy)
 def merge(a, b):
     for k, v in b.items():
         a[k] = merge(a.get(k, {}), v) if isinstance(v, dict) else v
@@ -732,6 +833,8 @@ EL_HEAD = """    {%- comment -%} English Libros: new header/footer and brand fon
       endif
     -%}
     <script>window.EL_F={{ el_f | json }};window.EL_R={{ el_r | json }};</script>
+    {%- unless settings.favicon %}<link rel="icon" type="image/png" href="{{ el_f }}favicon.png"><link rel="apple-touch-icon" href="{{ el_f }}apple-touch-icon.png">{% endunless %}
+    {% render 'el-schema' %}
     <style>:root{--font-body-family:"Nunito",system-ui,sans-serif;--font-heading-family:"Fredoka",system-ui,sans-serif;--font-heading-weight:500}</style>
 """
 EL_BODY = """    {%- if request.locale.iso_code == 'es' -%}<script src="{{ 'el.es.js' | asset_url }}" defer></script>{%- else -%}<script src="{{ 'el.js' | asset_url }}" defer></script>{%- endif %}

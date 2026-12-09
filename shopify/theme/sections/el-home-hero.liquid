@@ -18,11 +18,11 @@
       </div>
       <div class="hero-trust">
         <span class="logos">
-          <span><img src="{{ F }}kings.webp" alt="King's College"></span>
-          <span><img src="{{ F }}st-george.webp" alt="St. George"></span>
-          <span><img src="{{ F }}bsb.webp" alt="The British School of Barcelona"></span>
-          <span><img src="{{ F }}caxton.webp" alt="Caxton College"></span>
-          <span><img src="{{ F }}newton.webp" alt="Newton College"></span>
+          <span><img width="240" height="240" src="{{ F }}kings.webp?width=200" alt="{{ 'el.king_s_college_logo' | t }}"></span>
+          <span><img width="240" height="240" src="{{ F }}st-george.webp?width=200" alt="{{ 'el.st_george_logo' | t }}"></span>
+          <span><img width="240" height="240" src="{{ F }}bsb.webp?width=200" alt="{{ 'el.the_british_school_of_barcelona_logo' | t }}"></span>
+          <span><img width="240" height="240" src="{{ F }}caxton.webp?width=200" alt="{{ 'el.caxton_college_logo' | t }}"></span>
+          <span><img width="240" height="240" src="{{ F }}newton.webp?width=200" alt="{{ 'el.newton_college_logo' | t }}"></span>
         </span>
         <span>{{ 'el.trusted_by' | t }} <b>{{ 'el.80_international_bilingual_schools' | t }}</b></span>
       </div>
@@ -38,9 +38,9 @@
         </video>
       </div>
       <div class="covers" id="heroCovers" aria-hidden="true">
-        {%- assign p = all_products['worries-big-and-small-when-you-are-6'] -%}{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 420 }}" alt="">{%- endif -%}
-        {%- assign p = all_products['the-gloriumptious-worlds-of-roald-dahl'] -%}{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 420 }}" alt="">{%- endif -%}
-        {%- assign p = all_products['the-big-big-dinosaur-dig'] -%}{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 420 }}" alt="">{%- endif -%}
+        {%- assign p = all_products['worries-big-and-small-when-you-are-6'] -%}{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 420 }}" alt="{{ p.title | escape }} {{ 'el.book_cover' | t }}">{%- endif -%}
+        {%- assign p = all_products['the-gloriumptious-worlds-of-roald-dahl'] -%}{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 420 }}" alt="{{ p.title | escape }} {{ 'el.book_cover' | t }}">{%- endif -%}
+        {%- assign p = all_products['the-big-big-dinosaur-dig'] -%}{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 420 }}" alt="{{ p.title | escape }} {{ 'el.book_cover' | t }}">{%- endif -%}
       </div>
       <div class="hero-note">{{ 'el.your_school' | t }}<br>{{ 'el.earns_books' | t }}</div>
     </div>

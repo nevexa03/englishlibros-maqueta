@@ -154,7 +154,7 @@ if (hv && !reduce && matchMedia('(pointer:fine)').matches) {
 const mq = $('#marquee');
 if (mq) {
   const seen = new Set(), uniq = SCHOOLS.filter(s => !BADGE_ONLY.has(s.logo) && !seen.has(s.logo) && seen.add(s.logo));
-  const html = uniq.map(s => `<figure><img src="${logoSrc(s.logo)}" alt="${s.name}" loading="lazy"></figure>`).join('');
+  const html = uniq.map(s => `<figure><img src="${logoSrc(s.logo)}" alt="${s.name} logo" loading="lazy"></figure>`).join('');
   mq.innerHTML = html + html.replace(/<figure>/g, '<figure aria-hidden="true">');
   // the track moves sideways, so lazy logos would pop in empty: fetch them once the page has loaded
   const eagerLogos = () => setTimeout(() => $$('img', mq).forEach(i => { i.loading = 'eager'; }), 1200);
@@ -332,7 +332,7 @@ if (bk) {
 /* ---------- Logo wall ---------- */
 const lw = $('#logoWall');
 if (lw) {
-  { const seen = new Set(); lw.innerHTML = SCHOOLS.filter(s => !seen.has(s.logo) && seen.add(s.logo)).map(s => `<div class="logo-tile rv"><img src="${logoSrc(s.logo)}" alt="${s.name}" loading="lazy"></div>`).join(''); }
+  { const seen = new Set(); lw.innerHTML = SCHOOLS.filter(s => !seen.has(s.logo) && seen.add(s.logo)).map(s => `<div class="logo-tile rv"><img src="${logoSrc(s.logo)}" alt="${s.name} logo" loading="lazy"></div>`).join(''); }
 }
 
 /* ---------- Partners map: anonymous school dots, clusters + zoom ---------- */

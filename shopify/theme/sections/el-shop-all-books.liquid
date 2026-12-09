@@ -7,6 +7,7 @@
 -%}
 <section class="section" id="all-books"><div class="wrap">
     {%- paginate collections.all.products by 48 -%}
+    <h2 class="el-grid-title">{{ 'el.all_books' | t }}</h2>
     <div class="age-row" style="margin:0 0 28px">
       <b>{{ 'el.shop_by_age' | t }}</b>
       {%- for c in section.settings.age_collections -%}<a class="chip" href="{{ c.url }}">{{ c.title | remove: ' years' | replace: ' - ', '–' }}</a>{%- endfor -%}
