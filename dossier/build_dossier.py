@@ -7,7 +7,7 @@ import qrcode, qrcode.image.svg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PHONE = '+34 663 069 998'
-EMAIL = 'bookfairs@englishlibros.com'
+EMAIL = 'englishlibros@hotmail.com'   # current address; switch to bookfairs@englishlibros.com once it works
 WEB = 'englishlibros.com'
 WA = 'https://wa.me/34663069998'
 
@@ -18,7 +18,7 @@ def qr_svg(url):
     return s[s.index('<svg'):]
 
 LOGOS = ['bsb', 'morna', 'st-george', 'la-devesa', 'kings', 'sotogrande', 'laude', 'richmond']
-PHOTOS = ['fair-tour-v2', 'pupil-two-books', 'reel-girl-sound-book', 'pupils-picture-book-two', 'stand-tablecloth', 'john', 'conor']
+PHOTOS = ['fair-tour-v2', 'pupil-two-books', 'ig-boy-browsing', 'pupils-picture-book-two', 'stand-tablecloth', 'john', 'conor']
 
 T = {
 'es': dict(
@@ -37,7 +37,7 @@ T = {
     st2h='Llevamos la feria', st2='Llegamos con miles de libros en inglés seleccionados con cariño y nos encargamos de todo el montaje.',
     st3h='Descubrir y disfrutar', st3='Los alumnos exploran y eligen los libros que más les gustan. Familias y profesorado también pueden visitarla.',
     st4h='15% para el colegio', st4='Al terminar, el colegio recibe el 15% de las ventas de la feria.',
-    c1='Miles de libros', c2='Te ayudamos a elegir', c3='Cada alumno elige el suyo',
+    c1='Miles de libros', c2='Explorar y elegir', c3='Cada alumno elige el suyo',
     p2_eb='Para el colegio', p2_h='Nos encargamos de todo.',
     p2_lead='Cero trabajo extra para el profesorado. Nuestro equipo gestiona toda la feria: transportamos los libros, montamos los expositores, ayudamos a cada alumno a encontrar su próximo libro favorito y lo recogemos todo al terminar.',
     li1='Transporte y entrega de todos los libros', li2='Montaje y organización completos', li3='Gestión de todas las compras y pagos',
@@ -71,7 +71,7 @@ T = {
     st2h='We bring the fair', st2='We arrive with thousands of carefully selected English-language books and take care of the entire setup.',
     st3h='Discover and enjoy', st3='Pupils explore and choose books they love. Parents and staff are also welcome to visit.',
     st4h='15% for your school', st4='After the fair, your school receives 15% of all sales.',
-    c1='Thousands of books', c2='We help them choose', c3='Every pupil chooses their own',
+    c1='Thousands of books', c2='Explore and choose', c3='Every pupil chooses their own',
     p2_eb='For your school', p2_h='We take care of everything.',
     p2_lead='Zero extra workload for teachers. Our experienced team manages every part of the fair, from transporting the books and setting up the displays to helping pupils find their next favourite book and packing everything away.',
     li1='Transport and delivery of all books', li2='Complete setup and organisation', li3='All purchases and payments',
