@@ -41,6 +41,8 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   About Us usa ahora fotos de ferias con niños y esas fotos se han borrado del repo. Se mantienen arriba de About Us
   los retratos de John y Conor con camiseta blanca (`john.webp`, `conor.webp`), como en su web actual.
   Los nombres de John y Conor en los textos se quedan tal cual.
+- **Foto prohibida**: `fair-girls` (tres niñas sonriendo con polo blanco, "Big smiles") se ve muy mal. Pablo pidió no usarla
+  nunca, en ninguna página; está borrada del repo. Ojo también con `fair-browsing`, que tiene el mismo aspecto sobreprocesado.
 - Auditoría completa hecha (18 páginas, móvil y ordenador): Lighthouse ordenador 97–100, móvil 78–90,
   accesibilidad 96–100, CLS 0, todas las interacciones OK. Fallos encontrados ya corregidos.
 
