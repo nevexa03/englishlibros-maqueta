@@ -13,8 +13,9 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
    se muestran como "(shown on the live website)" / "(se muestra en la web definitiva)". El repo es público.
 2. **Shopify**: trabaja solo en la tienda de Conor (English Libros). Si la cuenta de Claude tiene conectada otra tienda
    distinta, **no la toques**. Tampoco uses Klaviyo salvo que Pablo lo pida para la tienda de Conor.
-3. **Nunca publiques un tema** en la tienda de Conor sin su aprobación: duplica el tema activo, trabaja en una
-   **copia sin publicar**, manda el enlace de vista previa y publica solo cuando Conor diga que sí.
+3. **Nunca publiques un tema** en la tienda de Conor sin su aprobación: trabaja en un **tema sin publicar**
+   (Dawn nuevo, ver "Tema base"), manda el enlace de vista previa y publica solo cuando Conor diga que sí.
+   No toques el tema publicado actual (Kalles): es el plan B.
 4. No pidas contraseñas por chat. Acceso a Shopify por **staff/colaborador** con el email de Pablo; si hace falta una
    clave (p. ej. Theme Access), que vaya por el formulario seguro de credenciales, nunca en el chat ni en el repo.
 5. Los vídeos de niños tienen permiso de las familias (confirmado por Conor).
@@ -97,15 +98,23 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   formulario instantáneo (Mayor intención; preguntas: colegio, ciudad, tipo privado/concertado/público, cargo, trimestre).
   Requiere acceso a su Meta Business y política de privacidad publicada. No entra en A ni B: se presupuesta aparte.
   **Nada de emails masivos a colegios sin consentimiento** (LSSI); a sus 80 colegios sí, porque ya trabaja con ellos.
-- **Flujo en Shopify**: acceso como colaborador desde la cuenta de Shopify Partners de Pablo; duplicar el tema →
-  `shopify theme pull` → `shopify theme dev` para la vista previa → enseñarlo a Conor → publicar solo con su OK (regla 3).
+- **Flujo en Shopify**: acceso como colaborador desde la cuenta de Shopify Partners de Pablo; añadir Dawn sin publicar →
+  `shopify theme pull` → montar la maqueta → `shopify theme push` / `shopify theme dev` para la vista previa → enseñarlo a Conor
+  → publicar solo con su OK (regla 3).
+- **Tema base: Dawn nuevo, no duplicar el actual** (decidido por Pablo el 9 dic 2026). El tema publicado de Conor es **Kalles 4.2**
+  (tema de pago de ThemeForest, copia activa "Borrador Nueva Web 29/04/25"): pesado, con mucho CSS/JS global que chocaría con la
+  maqueta. Dawn (tema oficial gratuito de Shopify) es ligero, actualizado y compatible con Translate & Adapt y el formulario nativo.
+  Kalles se queda publicado y sin tocar hasta que Conor apruebe Dawn; si algo falla, se vuelve a Kalles con un clic.
+  Al cambiar a Dawn, colecciones, fichas de producto y carrito pasan al aspecto de Dawn (con header/footer y colores nuevos):
+  revisarlas antes de la vista previa, y comprobar si la tienda usa algo propio de Kalles (lista de deseos, vista rápida,
+  guía de tallas, metacampos del tema) para avisar a Conor. Productos, colecciones, pedidos, clientes y menús no dependen del tema.
 
 ## Pendiente
 1. **Dominio y correo**: ver en el Shopify de Conor si `englishlibros.com` está gestionado por Shopify o por otro
    proveedor (DNS/registrador), para montar el correo profesional `bookfairs@englishlibros.com`.
 2. **Pasar la maqueta al tema de Shopify de Conor** (regla 3). **Fecha prometida a Conor (9 dic 2026): vista previa entre el sábado 12 y el
    lunes 14 de diciembre, como muy tarde el jueves 17**; quiere mandar la web a Óscar (director de un colegio) en cuanto esté publicada.
-   Formularios con el formulario nativo de Shopify (sin apps) y `englishlibros@hotmail.com` en la web hasta que funcione bookfairs@: duplicar tema activo → copia sin publicar →
+   Formularios con el formulario nativo de Shopify (sin apps) y `englishlibros@hotmail.com` en la web hasta que funcione bookfairs@: añadir Dawn sin publicar (Kalles sigue publicado) →
    secciones/plantillas a partir de esta maqueta (páginas de feria, partners, testimonios, about, contacto;
    la tienda se queda como está con el header/footer nuevos y el selector EN|ES) → vista previa a Conor → publicar
    solo con su OK. Quitar el `noindex` y el aviso "Maqueta" en la versión final.
