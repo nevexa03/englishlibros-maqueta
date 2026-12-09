@@ -37,8 +37,10 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 - Hecho: todo el copy nuevo de Conor, mapa anónimo de colegios, recorrido de 7 puntos (foto `fair-tour-v2`),
   6 vídeos testimonio (`assets/video/vt-*.mp4`), galería "See all photos" con 36 fotos reales del Drive,
   email `bookfairs@englishlibros.com`, colegio de Allyra = British School of Alzira.
-- Conor pidió (9 dic 2026) quitar las fotos de John, Conor y Cristian: About Us usa ahora fotos de ferias con niños
-  y esos archivos se han borrado del repo. No volver a poner fotos del equipo salvo que Conor lo pida.
+- Conor pidió (9 dic 2026) quitar las fotos del equipo (John, Conor y Cristian en ferias): el bloque "The team" de
+  About Us usa ahora fotos de ferias con niños y esas fotos se han borrado del repo. Se mantienen arriba de About Us
+  los retratos de John y Conor con camiseta blanca (`john.webp`, `conor.webp`), como en su web actual.
+  Los nombres de John y Conor en los textos se quedan tal cual.
 - Auditoría completa hecha (18 páginas, móvil y ordenador): Lighthouse ordenador 97–100, móvil 78–90,
   accesibilidad 96–100, CLS 0, todas las interacciones OK. Fallos encontrados ya corregidos.
 
