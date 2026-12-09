@@ -16,7 +16,7 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 3. **Nunca publiques un tema** en la tienda de Conor sin su aprobación: trabaja en un **tema sin publicar**
    (Dawn nuevo, ver "Tema base"), manda el enlace de vista previa y publica solo cuando Conor diga que sí.
    No toques el tema publicado actual (Kalles): es el plan B.
-4. No pidas contraseñas por chat. Acceso a Shopify por **staff/colaborador** con el email de Pablo; si hace falta una
+4. No pidas contraseñas por chat. Pablo tiene el acceso completo que le dio Conor; usuario y contraseña nunca en el chat ni en el repo. Si hace falta una
    clave (p. ej. Theme Access), que vaya por el formulario seguro de credenciales, nunca en el chat ni en el repo.
 5. Los vídeos de niños tienen permiso de las familias (confirmado por Conor).
 6. Commits: autor `Pablo <nevexa03@users.noreply.github.com>`, rama `main`, `git push origin main`.
@@ -98,7 +98,10 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   formulario instantáneo (Mayor intención; preguntas: colegio, ciudad, tipo privado/concertado/público, cargo, trimestre).
   Requiere acceso a su Meta Business y política de privacidad publicada. No entra en A ni B: se presupuesta aparte.
   **Nada de emails masivos a colegios sin consentimiento** (LSSI); a sus 80 colegios sí, porque ya trabaja con ellos.
-- **Flujo en Shopify**: acceso como colaborador desde la cuenta de Shopify Partners de Pablo; añadir Dawn sin publicar →
+- **Tienda**: `english-books-shop.myshopify.com`, plan Basic, EUR, dominio principal `englishlibros.com`. Pablo **no es colaborador**:
+  entra con el acceso completo que le dio Conor (usuario y contraseña nunca en el chat ni en el repo). El conector de Shopify de Claude
+  ya está conectado a esta tienda (comprobado el 9 dic 2026). Temas que no se tocan: el "Dawn" viejo de 2023, "Savour…", "Colorblock".
+- **Flujo en Shopify**: añadir Dawn nuevo desde la Theme Store (sin publicar) →
   `shopify theme pull` → montar la maqueta → `shopify theme push` / `shopify theme dev` para la vista previa → enseñarlo a Conor
   → publicar solo con su OK (regla 3).
 - **Tema base: Dawn nuevo, no duplicar el actual** (decidido por Pablo el 9 dic 2026). El tema publicado de Conor es **Kalles 4.2**
