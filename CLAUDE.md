@@ -130,6 +130,18 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   `theme_bash`/`theme_screenshot` del conector ven una copia vieja del tema: no usarlos para editar ni para revisar. Revisar con Playwright
   en `https://englishlibros.com/?preview_theme_id=190080549165` (el entorno `englishlibros-maqueta` permite esos dominios).
   Borrar archivos del tema por API está bloqueado: `assets/el-locale-en.json` y `-es.json` quedaron vacíos (`{}`), se pueden borrar a mano.
+- **SEO de imágenes** (9 dic 2026): alt descriptivos con "English book fair"/"libros en inglés" (EN y ES en `TR`, bloque v16),
+  logos "X logo"/"Logo de X"; el generador pone width/height a todas las imágenes (`img{height:auto}` en el.css), logos de colegios a
+  `?width=200`, logo con srcset, portadas con srcset, alt de reserva = título del libro en las fotos de producto de Dawn (6 archivos de
+  Dawn copiados en `shopify/dawn-base/` y parcheados en `DAWN_ALT`), og:image con alt/tamaño, JSON-LD Organization + WebSite (`el-schema`),
+  favicon en las páginas de tienda y h2 "All books" en la tienda. Los alt de las fotos de producto en la propia tienda siguen vacíos
+  (escribirlos es tocar datos de la tienda: solo con OK de Pablo). Lighthouse tras el cambio: inicio móvil 86, ordenador 97, producto móvil 75.
+- **Correo de confirmación con diseño** (lo pidió Pablo el 9 dic 2026): `shopify/email/english-libros-emails.gs` (Google Apps Script):
+  a quien rellena un formulario le llega un email con los colores y textos de la marca, con todas sus respuestas (feria / pedido /
+  otra consulta, EN o ES); también guarda una fila en Google Sheets y, si `TEAM_EMAIL` tiene valor, manda una copia al equipo.
+  Vistas previas: `node shopify/email/preview.js <carpeta>`. Se activa poniendo la URL del despliegue (web app, termina en /exec)
+  en `MAIL_URL` de `build_theme.py` y volviendo a generar/subir `layout/el.liquid`. Falta que Pablo lo despliegue en la cuenta de Google
+  que enviará los correos. Las fotos del correo no llevan caras de niños en primer plano.
 - Falta: crear las páginas `legal-notice` y `privacy-policy` (necesita OK de Pablo, se publican en la tienda en vivo), probar un envío real
   de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
