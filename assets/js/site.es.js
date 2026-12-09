@@ -312,11 +312,13 @@ if (svg && window.MAP) {
   const pinG = $('#pins'), reset = $('#mapReset'), hint = $('#mapHint');
   const cntB = $('#mapCount b'), cntS = $('#mapCount span'), ALL = [cntB.textContent, cntS.textContent];
   const FULL = { x: 0, y: 0, w: 1000, h: 820 }, MINW = 40;
-  let vb = { ...FULL }, tw;
+  let vb = { ...FULL }, tw, groups = [], byKey = false;
   const k = () => vb.w / (svg.getBoundingClientRect().width || 600);
   const setVB = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  // At full zoom-in, dots only merge if they would overlap, so every cluster can be opened.
+  const thPx = () => vb.w <= MINW * 1.05 ? 16 : 34;
   function clusters() {
-    const th = 34 * k(), left = [...pts], out = [];
+    const th = thPx() * k(), left = [...pts], out = [];
     while (left.length) {
       const a = left.shift(), g = [a];
       for (let i = left.length - 1; i >= 0; i--) if (Math.hypot(left[i].x - a.x, left[i].y - a.y) < th) g.push(...left.splice(i, 1));
@@ -324,41 +326,63 @@ if (svg && window.MAP) {
     }
     return out;
   }
+  // Keep dots and numbers the same size on screen while the view zooms (no re-clustering mid-animation).
+  function rescale() {
+    const s = k();
+    $$('[data-r]', pinG).forEach(c => c.setAttribute('r', c.dataset.r * s));
+    $$('text', pinG).forEach(x => x.setAttribute('font-size', 14 * s));
+  }
   function render() {
-    const s = k(); pinG.innerHTML = '';
-    clusters().forEach(g => {
+    pinG.innerHTML = ''; groups = clusters();
+    groups.forEach((g, gi) => {
       const el = document.createElementNS(NS, 'g');
       if (g.length > 1) {
         const cx = g.reduce((a, p) => a + p.x, 0) / g.length, cy = g.reduce((a, p) => a + p.y, 0) / g.length;
-        const r = (13 + Math.min(g.length, 20) * .45) * s;
-        el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+        const r = 13 + Math.min(g.length, 20) * .45;
+        el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.dataset.g = gi;
         el.setAttribute('class', 'cluster'); el.setAttribute('aria-label', `${g.length} colegios colaboradores. Acercar`);
-        el.innerHTML = `<circle class="halo" cx="${cx}" cy="${cy}" r="${r + 6 * s}"/><circle class="bg" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${2.5 * s}"/><text x="${cx}" y="${cy}" font-size="${14 * s}">${g.length}</text>`;
-        const go = () => { hint?.classList.add('off'); zoomTo(g); };
-        el.addEventListener('click', e => { e.stopPropagation(); go(); });
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+        el.innerHTML = `<circle class="halo" cx="${cx}" cy="${cy}" data-r="${r + 6}"/><circle class="bg" cx="${cx}" cy="${cy}" data-r="${r}"/><text x="${cx}" y="${cy}">${g.length}</text>`;
       } else {
         const p = g[0];
         el.setAttribute('class', 'pin'); el.setAttribute('aria-hidden', 'true');
         el.style.setProperty('--pc', REG[p.reg][1]);
-        el.innerHTML = `<circle class="pulse" cx="${p.x}" cy="${p.y}" r="${9 * s}" style="animation-delay:${(p.i % 6) * .4}s"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${7 * s}" stroke-width="${2.5 * s}"/>`;
+        el.innerHTML = `<circle class="pulse" cx="${p.x}" cy="${p.y}" data-r="9" style="animation-delay:${(p.i % 6) * .4}s"/><circle class="dot" cx="${p.x}" cy="${p.y}" data-r="7"/>`;
       }
       pinG.appendChild(el);
     });
+    rescale();
     reset.hidden = vb.w > 999;
     svg.classList.toggle('zoomed', vb.w < 700);
   }
+  // One listener for all clusters. Tapping must not focus the SVG element:
+  // some mobile browsers scroll the page to the top when a focused SVG node is redrawn.
+  const hit = e => e.target.closest && e.target.closest('.cluster');
+  ['pointerdown', 'mousedown'].forEach(ev => pinG.addEventListener(ev, e => { if (hit(e)) e.preventDefault(); }));
+  const open = (el, keys) => { hint?.classList.add('off'); byKey = keys; zoomTo(groups[+el.dataset.g]); };
+  pinG.addEventListener('click', e => { const el = hit(e); if (el) { e.preventDefault(); e.stopPropagation(); open(el, false); } });
+  pinG.addEventListener('keydown', e => { const el = hit(e); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(el, true); } });
   function zoomTo(list) {
+    if (!list) return;
     const xs = list.map(p => p.x), ys = list.map(p => p.y);
     const bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
-    const w = clamp(Math.max(bw * 1.6, bh * 1.6 / .82, 70), MINW, 1000), h = w * .82;
+    let w = clamp(Math.max(bw * 1.6, bh * 1.6 / .82, 70), MINW, 1000);
+    // If fitting the group would not zoom in any further, zoom in anyway so the group opens up.
+    if (w > vb.w * .85) w = Math.max(MINW, vb.w * .5);
+    const h = w * .82;
     const x = clamp((Math.max(...xs) + Math.min(...xs)) / 2 - w / 2, 0, 1000 - w), y = clamp((Math.max(...ys) + Math.min(...ys)) / 2 - h / 2, 0, 820 - h);
     animate({ x, y, w, h });
   }
   function animate(to) {
     cancelAnimationFrame(tw);
     const from = { ...vb }, t0 = performance.now(), d = reduce ? 1 : 650;
-    const step = t => { const q = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - q, 3); for (const key in vb) vb[key] = from[key] + (to[key] - from[key]) * e; setVB(); render(); if (q < 1) tw = requestAnimationFrame(step); };
+    const step = t => {
+      const q = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - q, 3);
+      for (const key in vb) vb[key] = from[key] + (to[key] - from[key]) * e;
+      setVB();
+      if (q < 1) { rescale(); tw = requestAnimationFrame(step); return; }
+      render();
+      if (byKey) { byKey = false; ($('.cluster', pinG) || (reset.hidden ? svg : reset)).focus({ preventScroll: true }); }
+    };
     tw = requestAnimationFrame(step);
   }
   const setCount = r => {
@@ -376,7 +400,7 @@ if (svg && window.MAP) {
   }));
   reset.addEventListener('click', e => { e.stopPropagation(); pick(''); animate({ ...FULL }); });
   setVB(); render();
-  addEventListener('resize', render);
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
 }
 
 /* ---------- Full booking form ---------- */
