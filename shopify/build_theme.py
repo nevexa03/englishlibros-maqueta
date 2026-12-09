@@ -319,6 +319,8 @@ def write(rel, text):
 HERO_COVERS = re.compile(r'<img src="assets/books/([a-z0-9\-]+)-1\.webp" alt="">')
 def overrides(fn, html):
     # hero: the three book covers are real products from the shop
+    # notes that only make sense in the mockup
+    html = re.sub(r'\s*<p style="font-size:13px;color:var\(--ink-2\)">\(Maqueta:.*?</p>', '', html)
     html = HERO_COVERS.sub(lambda m: "{%- assign p = all_products['" + m.group(1) + "'] -%}{%- if p.featured_image -%}<img src=\"{{ p.featured_image | image_url: width: 420 }}\" alt=\"{{ p.title | escape }} " + t('book cover') + "\">{%- endif -%}", html)
     if fn == 'shop.html':
         html = re.sub(r'<section class="section shop-preview">.*?</section>', '{{> el-shop-grid}}', html, flags=re.S)
