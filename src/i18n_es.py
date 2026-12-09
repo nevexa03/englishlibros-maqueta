@@ -798,3 +798,10 @@ TR.update({
     'So many books!': '¡Cuántos libros!',
     'Reading time': 'Hora de leer',
 })
+
+# v14: About Us "team" block is now fair moments
+TR.update({
+    'At the fair': 'En la feria',
+    'Moments from our fairs.': 'Momentos de nuestras ferias.',
+    'Young readers discovering their next favourite book, at schools across Spain and Portugal.': 'Jóvenes lectores descubriendo su próximo libro favorito, en colegios de toda España y Portugal.',
+})
