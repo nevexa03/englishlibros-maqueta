@@ -679,8 +679,36 @@ def nest(d):
         a, b = k.split('.', 1)
         out.setdefault(a, {})[b] = v
     return out
-write('locales/el.en.json', json.dumps(nest(EN), ensure_ascii=False, indent=1))
-write('locales/el.es.json', json.dumps(nest(ES), ensure_ascii=False, indent=1))
+DAWN = os.path.join(ROOT, 'shopify', 'dawn-base')  # untouched Dawn 16.2.0 files (same checksums as the store's copy)
+def merge(a, b):
+    for k, v in b.items():
+        a[k] = merge(a.get(k, {}), v) if isinstance(v, dict) else v
+    return a
+for loc, data in (('en.default', EN), ('es', ES)):
+    raw = read(os.path.join(DAWN, loc + '.json'))
+    head = raw[:raw.index('*/') + 2] + '\n' if raw.startswith('/*') else ''
+    base = json.loads(raw[len(head):] if head else raw)
+    write(f'locales/{loc}.json', head + json.dumps(merge(base, nest(data)), ensure_ascii=False, indent=2))
+
+theme = read(os.path.join(DAWN, 'theme.liquid'))
+EL_HEAD = """    {%- comment -%} English Libros: new header/footer and brand fonts on the shop pages {%- endcomment -%}
+    {% render 'el-fonts' %}
+    {{ 'el-chrome.css' | asset_url | stylesheet_tag }}
+    {%- liquid
+      assign el_f = 'logo-v3.webp' | file_url | split: 'logo-v3.webp' | first
+      assign el_r = routes.root_url
+      if el_r == '/'
+        assign el_r = ''
+      endif
+    -%}
+    <script>window.EL_F={{ el_f | json }};window.EL_R={{ el_r | json }};</script>
+    <style>:root{--font-body-family:"Nunito",system-ui,sans-serif;--font-heading-family:"Fredoka",system-ui,sans-serif;--font-heading-weight:500}</style>
+"""
+EL_BODY = """    {%- if request.locale.iso_code == 'es' -%}<script src="{{ 'el.es.js' | asset_url }}" defer></script>{%- else -%}<script src="{{ 'el.js' | asset_url }}" defer></script>{%- endif %}
+"""
+assert theme.count('  </head>') == 1 and theme.count('  </body>') == 1
+theme = theme.replace('  </head>', EL_HEAD + '  </head>').replace('  </body>', EL_BODY + '  </body>')
+write('layout/theme.liquid', theme)
 
 # ---------------------------------------------------------------- legal page bodies (created as Shopify pages)
 legal = {}
