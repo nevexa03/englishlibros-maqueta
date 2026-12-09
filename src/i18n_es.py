@@ -792,7 +792,6 @@ TR.update({
     'Pupils browsing books at an English Libros fair': 'Alumnos mirando libros en una feria de English Libros',
     'Two girls exploring a sound book at an English Libros fair': 'Dos niñas descubriendo un libro con sonidos en una feria de English Libros',
     'Children looking through picture books on the fair table': 'Niños hojeando álbumes ilustrados en la mesa de la feria',
-    'Pupils reading their new books by the window': 'Alumnos leyendo sus libros nuevos junto a la ventana',
     'Happy readers': 'Lectores felices',
     'Fair day!': '¡Día de feria!',
     'Big smiles': 'Grandes sonrisas',
