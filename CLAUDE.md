@@ -61,7 +61,19 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 - **Fases**: ahora la **fase A = la web** (inicio, Book Fair Experience, Our Partners, Testimonials, About Us, Contact, FAQ).
   La **fase B = la tienda**, prevista desde mediados de enero 2027: best sellers en la página de inicio + botón a todos los libros/colecciones,
   y el header/footer nuevos. **Las fichas de producto de cada libro se quedan con la plantilla**: personalizarlas es trabajo aparte
-  (solo si Conor lo paga). Ideas para B o planes mensuales, todas opcionales: subida masiva de libros por CSV, carrito
+  (solo si Conor lo paga).
+- **Lo prometido a Conor en la fase A** (propuesta del 22 nov y resumen de pago del 9 dic; los precios no van aquí):
+  diseño nuevo con color, animaciones y vídeo en portada; inicio rediseñado; móvil, tablet y ordenador; formulario para reservar
+  ferias; Book Fair Experience con fotos, galería y vídeo; Our Partners con logos y mapa; About Us y Contacto; SEO básico;
+  maqueta cambiada hasta que le guste; 1 mes de ajustes desde la entrega. **Extras de regalo**: traducción completa al español con
+  selector EN | ES, recorrido de 7 puntos, buscador de libros por edad y gustos (`#finder`), calendario de ferias por meses
+  (`.cal-grid`), WhatsApp y email en toda la web, formulario de contacto con pestañas (reservar feria / pedido online / otra
+  consulta), aviso legal y privacidad EN+ES, **configurar el dominio y el correo `bookfairs@englishlibros.com`** (la cuota del
+  proveedor de correo no está incluida). También: dossier ES+EN y logo vectorizado. Todo eso ya está en la maqueta salvo el correo.
+  **Fase B** (si la contrata): tienda por edades y libros en inicio, 60 libros subidos con ficha, carrito con barra de envío
+  gratis, un código de descuento por colegio (hasta 80), plantilla de flyer con QR, Klaviyo y 3 meses de ajustes.
+  La web nueva se cobra **cuando esté publicada en su Shopify con su visto bueno**.
+- Ideas para B o planes mensuales, todas opcionales: subida masiva de libros por CSV, carrito
   lateral con barra de envío gratis y upsell de accesorios de lectura (luz LED, marcapáginas) con Rapid Cart, emails de carrito
   abandonado con Klaviyo (solo si Pablo lo pide, regla 2), oferta de 2 libros distintos.
 - **Trato con Conor**: se le escribe en español (es de familia inglesa, habla español). Pablo firma como "Pablo Ausín".
