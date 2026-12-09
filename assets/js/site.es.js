@@ -273,7 +273,7 @@ if (qs) {
 }
 const tg = $('#tGrid');
 if (tg) {
-  const extra = { short: '', full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'British School of Alzira', l: null, c: '#FFC21A' };
+  const extra = { short: '', full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'British School of Alzira', l: 'bs-alzira', c: '#FFC21A' };
   tg.innerHTML = [...QUOTES, extra].map((t, i) => `<figure class="t-card rv${i === 1 ? ' hl' : ''}" style="--c:${t.c}"><blockquote>${t.full}</blockquote><figcaption class="who">${t.l ? `<img src="${logoSrc(t.l)}" alt="${t.s} logo" loading="lazy">` : ''}<span><b>${t.n}</b><span>${t.r} · ${t.s}</span></span></figcaption></figure>`).join('');
 }
 
@@ -565,7 +565,7 @@ if (cal) {
 /* ---------- D. Corkboard (Testimonials) ---------- */
 const cork = $('#cork');
 if (cork) {
-  const notes = [...QUOTES, { short: "¡Muchísimas gracias por los libros! ¡Habéis hecho muy feliz a esta profe de Year 4!", full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'British School of Alzira', l: null, c: '#FFC21A' }];
+  const notes = [...QUOTES, { short: "¡Muchísimas gracias por los libros! ¡Habéis hecho muy feliz a esta profe de Year 4!", full: "¡Muchísimas gracias por los libros! Tengo un alumno al que le cuesta mucho motivarse para leer y no es fácil encontrar libros que le gusten. ¡Está muy ilusionado por leer los dos! ¡Habéis hecho muy feliz a esta profe de Year 4!", n: 'Allyra Van Zwienen', r: 'Docente de Year 4', s: 'British School of Alzira', l: 'bs-alzira', c: '#FFC21A' }];
   const paper = ['#FFF3CC', '#DDF5F6', '#FFE3EC', '#E6F6DF', '#ECE6FA', '#FFE9D6'];
   cork.innerHTML = notes.map((t, i) => `<button type="button" class="note" data-i="${i}" style="--bg:${paper[i % paper.length]};--rot:${[-4, 3, -2, 5, -5, 2][i % 6]}deg;--pin:${t.c}">
       <i class="pin-head" aria-hidden="true"></i>

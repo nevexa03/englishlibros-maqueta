@@ -60,8 +60,7 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   Sin `box-shadow` con desenfoque, `opacity` ni `rgba` en el dossier: en el visor de PDF del iPhone salen como rectángulos grises
   (se quitaron el 9 dic 2026 porque Conor los veía en su móvil).
 - **Mapa**: 84 puntos; Conor añadió (9 dic) 1 colegio en Bilbao (región `pv`, País Vasco) y 3 en Zaragoza (`ara`, Aragón).
-  Sin la etiqueta "Atlantic Ocean" (se veía encima de Galicia). Falta el logo de British School of Alzira para la nota de Allyra
-  (en `site.js`, `l: null`): Pablo tiene que pasarlo, la red de la sesión no llega a la web del colegio.
+  Sin la etiqueta "Atlantic Ocean" (se veía encima de Galicia). El logo de British School of Alzira (`assets/logos/bs-alzira.webp`) ya está en la nota de Allyra (lo pasó Pablo el 9 dic).
 - **"Students", no "pupils"** (lo pidió Conor el 9 dic 2026), en la web y en los dossiers. Los nombres de archivo `pupil-*.webp`
   y los id de formulario (`q-pupils`, `f-pupils`) se quedan como están porque no se ven.
 
