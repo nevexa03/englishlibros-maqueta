@@ -53,6 +53,30 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   hasta que funcione bookfairs@. Sin web por ahora:
   Pablo añadirá web y correo nuevo cuando la web nueva esté publicada (`WEB` sigue en build_dossier.py). Las fotos van como JPEG (`dossier/img/`) para que el PDF pese ~2 MB.
 
+## Acuerdos con Conor (traídos de los chats de la cuenta anterior de Claude, nov–dic 2026)
+- **Fases**: ahora la **fase A = la web** (inicio, Book Fair Experience, Our Partners, Testimonials, About Us, Contact, FAQ).
+  La **fase B = la tienda**, prevista desde mediados de enero 2027: best sellers en la página de inicio + botón a todos los libros/colecciones,
+  y el header/footer nuevos. **Las fichas de producto de cada libro se quedan con la plantilla**: personalizarlas es trabajo aparte
+  (solo si Conor lo paga). Ideas para B o planes mensuales, todas opcionales: subida masiva de libros por CSV, carrito
+  lateral con barra de envío gratis y upsell de accesorios de lectura (luz LED, marcapáginas) con Rapid Cart, emails de carrito
+  abandonado con Klaviyo (solo si Pablo lo pide, regla 2), oferta de 2 libros distintos.
+- **Trato con Conor**: se le escribe en español (es de familia inglesa, habla español). Pablo firma como "Pablo Ausín".
+  Mensajes naturales, cortos, sin meterle prisa.
+- **Preferencias de Conor**: no poner en la web el % que recibe el colegio (el 15 % solo va en el dossier); sin nombres de colegios
+  (mapa de 80 puntos anónimos, en inicio solo logos); fotos de su Instagram/las ~100 que mandó, y él enviará sus favoritas.
+- **Datos de las ferias que dio Conor** (2 dic): 1 día; montaje 1 h 15 min; de 7:30 hasta que se va el último padre;
+  16 mesas suyas + 5 del colegio; más de 1.500 libros; los niños pagan en efectivo con sobres personalizados, los padres con
+  tarjeta o Bizum; envían póster y, si hace falta, un comunicado; sin coste ni mínimo de alumnos; el colegio elige los libros
+  al final del día con su crédito.
+- **Dudas del texto de Conor del 7 dic aún sin confirmar**: "Walk the class to the fair" sigue en la lista de "lo que hacemos"
+  (no queda claro si lo hace el equipo o el profesor). Los "descuentos para alumnos y profesores" de su FAQ no se pusieron en la web.
+- **Campaña para captar colegios** (la quiere Conor, sobre todo privados y concertados): Meta "Clientes potenciales" con
+  formulario instantáneo (Mayor intención; preguntas: colegio, ciudad, tipo privado/concertado/público, cargo, trimestre).
+  Requiere acceso a su Meta Business y política de privacidad publicada. No entra en A ni B: se presupuesta aparte.
+  **Nada de emails masivos a colegios sin consentimiento** (LSSI); a sus 80 colegios sí, porque ya trabaja con ellos.
+- **Flujo en Shopify**: acceso como colaborador desde la cuenta de Shopify Partners de Pablo; duplicar el tema →
+  `shopify theme pull` → `shopify theme dev` para la vista previa → enseñarlo a Conor → publicar solo con su OK (regla 3).
+
 ## Pendiente
 1. **Dominio y correo**: ver en el Shopify de Conor si `englishlibros.com` está gestionado por Shopify o por otro
    proveedor (DNS/registrador), para montar el correo profesional `bookfairs@englishlibros.com`.
