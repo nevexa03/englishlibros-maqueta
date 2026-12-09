@@ -18,7 +18,7 @@ def qr_svg(url):
     return s[s.index('<svg'):]
 
 LOGOS = ['bsb', 'morna', 'st-george', 'la-devesa', 'kings', 'sotogrande', 'laude', 'richmond']
-PHOTOS = ['fair-tour-v2', 'pupil-two-books', 'ig-boy-browsing', 'pupils-picture-book-two', 'stand-tablecloth', 'john', 'conor']
+PHOTOS = ['fair-tour-v2', 'pupil-two-books', 'ig-boy-browsing', 'readers-floor-circle', 'stand-tablecloth']  # john.jpg / conor.jpg stay as fixed files in dossier/img
 
 T = {
 'es': dict(
@@ -53,7 +53,7 @@ T = {
     q3='Los alumnos se fueron con sus libros en la mano y con más ganas que nunca de leer en inglés. Queremos dar las gracias a John y a Conor porque todo salió perfecto.',
     q3n="Paul O'Neil", q3r='Docente · La Devesa School, Elche',
     trust='Colegios internacionales y bilingües que confían en nosotros',
-    who_h='Una empresa familiar', who='English Libros nació hace más de 16 años como un pequeño proyecto familiar con una ilusión sencilla: acercar los libros en inglés a los niños y compartir nuestra pasión por la lectura. John y Conor están en cada feria.',
+    who_h='Una empresa familiar', who='English Libros nació hace más de 16 años como un pequeño proyecto familiar con una ilusión sencilla: acercar los libros en inglés a los niños y compartir nuestra pasión por la lectura.',
     cta_h='¿Organizamos una feria en tu colegio?', cta='Escríbenos y te proponemos fechas. Respuesta en 24–48 horas, sin compromiso.',
     qr='Escanea para escribir a Conor por WhatsApp',
 ),
@@ -89,7 +89,7 @@ T = {
     q3='Students left with books in hand and a renewed enthusiasm for reading in English. We wish to thank John and Conor for making everything run so smoothly.',
     q3n="Paul O'Neil", q3r='Teacher · La Devesa School, Elche',
     trust='International and bilingual schools that trust us',
-    who_h='A family business', who='English Libros began over 16 years ago as a small family initiative with a simple ambition: to make English-language books accessible to children and share our passion for reading. John and Conor are at every fair.',
+    who_h='A family business', who='English Libros began over 16 years ago as a small family initiative with a simple ambition: to make English-language books accessible to children and share our passion for reading.',
     cta_h='Shall we bring the fair to your school?', cta="Get in touch and we'll suggest dates. A response within 24–48 hours, no commitment.",
     qr='Scan to WhatsApp Conor',
 ),

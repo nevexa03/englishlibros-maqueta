@@ -382,7 +382,7 @@ TR = {
 JS = [
  ("'Valencia region'", "'Comunidad Valenciana'"), ("'Catalonia'", "'Cataluña'"), ("'Andalusia'", "'Andalucía'"), ("'Balearic Islands'", "'Islas Baleares'"),
  ("'All of Spain & Portugal'", "'Toda España y Portugal'"),
- ("'the Valencia region'", "'la Comunidad Valenciana'"), ("'the Balearic Islands'", "'las Islas Baleares'"),
+ ("'the Valencia region'", "'la Comunidad Valenciana'"), ("'Aragon', '#2F80ED', 'Aragon'", "'Aragón', '#2F80ED', 'Aragón'"), ("'Basque Country', '#D64545', 'the Basque Country'", "'País Vasco', '#D64545', 'el País Vasco'"), ("'the Balearic Islands'", "'las Islas Baleares'"),
  ("`schools in ${REG[r][2]}`", "`colegios en ${REG[r][2]}`"),
  ("partner schools. Zoom in", "colegios colaboradores. Acercar"),
  ("'<span class=\"badge\">BEST SELLER</span>'", "'<span class=\"badge\">MÁS VENDIDO</span>'"),
@@ -804,4 +804,10 @@ TR.update({
     'At the fair': 'En la feria',
     'Moments from our fairs.': 'Momentos de nuestras ferias.',
     'Young readers discovering their next favourite book, at schools across Spain and Portugal.': 'Jóvenes lectores descubriendo su próximo libro favorito, en colegios de toda España y Portugal.',
+})
+
+# v15 (9 dic 2026): About Us hero without John and Conor's photos
+TR.update({
+    'A student reading a new book next to an English Libros bag': 'Una alumna leyendo su libro nuevo junto a una bolsa de English Libros',
+    'Students reading their new books together on the floor at an English Libros fair': 'Alumnos leyendo juntos sus libros nuevos en el suelo, en una feria de English Libros',
 })

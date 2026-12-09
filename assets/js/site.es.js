@@ -10,7 +10,7 @@ const __img = window.__img || (p => p);
 /* ---------- Data ---------- */
 const REG = {
   madrid: ['Madrid', '#7B5BD6', 'Madrid'], cat: ['Cataluña', '#FF5C8D', 'Cataluña'], val: ['Comunidad Valenciana', '#19B5BF', 'la Comunidad Valenciana'],
-  mur: ['Murcia', '#FF8A2B', 'Murcia'], and: ['Andalucía', '#E0A800', 'Andalucía'], bal: ['Islas Baleares', '#5DBB46', 'las Islas Baleares'], pt: ['Portugal', '#1B2550', 'Portugal']
+  mur: ['Murcia', '#FF8A2B', 'Murcia'], and: ['Andalucía', '#E0A800', 'Andalucía'], bal: ['Islas Baleares', '#5DBB46', 'las Islas Baleares'], ara: ['Aragón', '#2F80ED', 'Aragón'], pv: ['País Vasco', '#D64545', 'el País Vasco'], pt: ['Portugal', '#1B2550', 'Portugal']
 };
 const SCHOOLS = [
   ['International English School of Castellón', 'Castellón', 'iep-castellon', 'val'],

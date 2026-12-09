@@ -38,8 +38,11 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   6 vídeos testimonio (`assets/video/vt-*.mp4`), galería "See all photos" con 36 fotos reales del Drive,
   email `bookfairs@englishlibros.com`, colegio de Allyra = British School of Alzira.
 - Conor pidió (9 dic 2026) quitar las fotos del equipo (John, Conor y Cristian en ferias): el antiguo bloque "The team" de
-  About Us es ahora "At the fair · Moments from our fairs." con fotos de ferias con niños y esas fotos se han borrado del repo. Se mantienen arriba de About Us
-  los retratos de John y Conor con camiseta blanca (`john.webp`, `conor.webp`), como en su web actual.
+  About Us es ahora "At the fair · Moments from our fairs." con fotos de ferias con niños y esas fotos se han borrado del repo. Por la tarde del 9 dic Conor pidió
+  quitar también sus retratos de la web: la cabecera de About Us lleva ahora `reader-bag-steps` ("Happy readers") y
+  `readers-floor-circle` ("Fair day!"), fotos que le gustan mucho; `john.webp`/`conor.webp` están borrados.
+  **En el dossier sí siguen** las caras de John y Conor (`dossier/img/john.jpg`, `conor.jpg`, archivos fijos), sin la frase
+  "John and Conor are at every fair" (la quitó Conor).
   Los nombres de John y Conor en los textos se quedan tal cual.
 - **Foto prohibida**: `fair-girls` (tres niñas sonriendo con polo blanco, "Big smiles") se ve muy mal. Pablo pidió no usarla
   nunca, en ninguna página; está borrada del repo. Ojo también con `fair-browsing`, que tiene el mismo aspecto sobreprocesado.
@@ -56,6 +59,9 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   todas las menciones del 15 % lo dicen así. Página 2 con 3 opiniones: BSB, Morna y La Devesa (Paul O'Neil).
   Sin `box-shadow` con desenfoque, `opacity` ni `rgba` en el dossier: en el visor de PDF del iPhone salen como rectángulos grises
   (se quitaron el 9 dic 2026 porque Conor los veía en su móvil).
+- **Mapa**: 84 puntos; Conor añadió (9 dic) 1 colegio en Bilbao (región `pv`, País Vasco) y 3 en Zaragoza (`ara`, Aragón).
+  Sin la etiqueta "Atlantic Ocean" (se veía encima de Galicia). Falta el logo de British School of Alzira para la nota de Allyra
+  (en `site.js`, `l: null`): Pablo tiene que pasarlo, la red de la sesión no llega a la web del colegio.
 - **"Students", no "pupils"** (lo pidió Conor el 9 dic 2026), en la web y en los dossiers. Los nombres de archivo `pupil-*.webp`
   y los id de formulario (`q-pupils`, `f-pupils`) se quedan como están porque no se ven.
 
