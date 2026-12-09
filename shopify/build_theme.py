@@ -56,6 +56,10 @@ EXTRA_TR = {
     "WA_TEXT": "Hola%20Conor%2C%20me%20gustar%C3%ADa%20organizar%20una%20feria%20del%20libro%20en%20mi%20colegio.",
 }
 ALL_TR = dict(TR, **EXTRA_TR)
+for _fn in os.listdir(S('pages_es')):  # legal pages written directly in Spanish: take their titles from there
+    _en, _es = (json.loads(read(S(d, _fn)).split('\n', 1)[0]) for d in ('pages', 'pages_es'))
+    for _k in ('title', 'desc'):
+        if _k in _es: ALL_TR.setdefault(_en[_k], _es[_k])
 
 # ---------------------------------------------------------------- locale keys
 KEYS, EN, ES = {}, {}, {}
@@ -706,7 +710,7 @@ cur['color_schemes'] = {
     'scheme-4': scheme('#FF5C8D', '#FFFFFF', '#FFFFFF', '#FF5C8D'),
     'scheme-5': scheme('#FFC21A', '#1B2550', '#1B2550', '#FFFFFF'),
 }
-cur.update({'currency_code_enabled': False, 'cart_type': 'page', 'page_width': 1240,
+cur.update({'currency_code_enabled': False, 'cart_type': 'page', 'page_width': 1200,
             'buttons_radius': 40, 'buttons_border_thickness': 2, 'inputs_radius': 14, 'variant_pills_radius': 40,
             'card_corner_radius': 16, 'collection_card_corner_radius': 16, 'blog_card_corner_radius': 16,
             'media_radius': 14, 'media_border_opacity': 0, 'text_boxes_radius': 16, 'popup_corner_radius': 16,
