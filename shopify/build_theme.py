@@ -178,6 +178,9 @@ def responsive(page):
 
 # Until bookfairs@englishlibros.com works, the Shopify site shows the shop's current address (Pablo changes it here).
 EMAIL = 'englishlibros@hotmail.com'
+# Web app URL of shopify/email/english-libros-emails.gs (Google Apps Script). When set, whoever sends a form also gets a
+# confirmation email in the brand design with all their answers. Empty = off (Shopify's own email to the shop still works).
+MAIL_URL = ''
 def links(page):
     page = page.replace('bookfairs@englishlibros.com', EMAIL)
     def rep(m):
@@ -616,6 +619,15 @@ function elSend(form, data) {
     if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = name; form.appendChild(h); }
     h.value = v.join(', ');
   });
+  // copy for the confirmation email (shopify/email/english-libros-emails.gs)
+  if (window.EL_MAIL && navigator.sendBeacon) try {
+    const keys = { School: 'school', 'Town or city': 'city', Students: 'students', Stages: 'stages', Name: 'name', Role: 'role', email: 'email',
+                   Phone: 'phone', 'Preferred month': 'month', Term: 'term', 'Order number': 'order', body: 'message' };
+    const d = {};
+    new FormData(form).forEach((v, k) => { const m = /^contact\[(.+)\]$/.exec(k); if (m && keys[m[1]]) d[keys[m[1]]] = String(v); });
+    const type = { formOrder: 'order', formOther: 'other' }[form.id] || 'fair';
+    navigator.sendBeacon(window.EL_MAIL, new Blob([JSON.stringify({ type, lang: (document.documentElement.lang || 'en').slice(0, 2), page: location.pathname, data: d })], { type: 'text/plain' }));
+  } catch (e) {}
   try { sessionStorage.setItem('elForm', JSON.stringify(Object.assign({ id: form.id }, data || {}))); } catch (e) {}
   HTMLFormElement.prototype.submit.call(form);
 }
@@ -754,7 +766,7 @@ LAYOUT = HEAD_LIQUID + NAV_LIQUID + """{%- liquid
 {% render 'el-fonts' %}
 {{ 'el.css' | asset_url | stylesheet_tag }}
 {% render 'el-schema' %}
-<script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};</script>
+<script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};window.EL_MAIL=MAIL_JSON;</script>
 {%- if template.name == 'index' or page.handle == 'shop' %}{% render 'el-products-json' %}{% endif %}
 {{ content_for_header }}
 </head>
@@ -773,7 +785,7 @@ LAYOUT = HEAD_LIQUID + NAV_LIQUID + """{%- liquid
 </body>
 </html>
 """
-write('layout/el.liquid', LAYOUT)
+write('layout/el.liquid', LAYOUT.replace('MAIL_JSON', json.dumps(MAIL_URL)))
 
 # ---------------------------------------------------------------- locales (merged into Dawn's files on upload)
 key('WA_TEXT')

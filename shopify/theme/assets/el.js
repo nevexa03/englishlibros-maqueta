@@ -20,6 +20,15 @@ function elSend(form, data) {
     if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = name; form.appendChild(h); }
     h.value = v.join(', ');
   });
+  // copy for the confirmation email (shopify/email/english-libros-emails.gs)
+  if (window.EL_MAIL && navigator.sendBeacon) try {
+    const keys = { School: 'school', 'Town or city': 'city', Students: 'students', Stages: 'stages', Name: 'name', Role: 'role', email: 'email',
+                   Phone: 'phone', 'Preferred month': 'month', Term: 'term', 'Order number': 'order', body: 'message' };
+    const d = {};
+    new FormData(form).forEach((v, k) => { const m = /^contact\[(.+)\]$/.exec(k); if (m && keys[m[1]]) d[keys[m[1]]] = String(v); });
+    const type = { formOrder: 'order', formOther: 'other' }[form.id] || 'fair';
+    navigator.sendBeacon(window.EL_MAIL, new Blob([JSON.stringify({ type, lang: (document.documentElement.lang || 'en').slice(0, 2), page: location.pathname, data: d })], { type: 'text/plain' }));
+  } catch (e) {}
   try { sessionStorage.setItem('elForm', JSON.stringify(Object.assign({ id: form.id }, data || {}))); } catch (e) {}
   HTMLFormElement.prototype.submit.call(form);
 }

@@ -107,7 +107,7 @@
 {% render 'el-fonts' %}
 {{ 'el.css' | asset_url | stylesheet_tag }}
 {% render 'el-schema' %}
-<script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};</script>
+<script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};window.EL_MAIL="";</script>
 {%- if template.name == 'index' or page.handle == 'shop' %}{% render 'el-products-json' %}{% endif %}
 {{ content_for_header }}
 </head>
