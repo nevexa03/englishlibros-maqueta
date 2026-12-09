@@ -785,3 +785,17 @@ TR.update({
 })
 
 TR.update({'Close notice': 'Cerrar aviso'})
+
+# v13: About Us without team photos (Conor's request)
+TR.update({
+    'A pupil reading a new book at an English Libros fair': 'Una alumna leyendo un libro nuevo en una feria de English Libros',
+    'Pupils browsing books at an English Libros fair': 'Alumnos mirando libros en una feria de English Libros',
+    'Smiling pupils choosing books at an English Libros fair': 'Alumnas sonrientes eligiendo libros en una feria de English Libros',
+    'Children looking through picture books on the fair table': 'Niños hojeando álbumes ilustrados en la mesa de la feria',
+    'Pupils reading their new books by the window': 'Alumnos leyendo sus libros nuevos junto a la ventana',
+    'Happy readers': 'Lectores felices',
+    'Fair day!': '¡Día de feria!',
+    'Big smiles': 'Grandes sonrisas',
+    'So many books!': '¡Cuántos libros!',
+    'Reading time': 'Hora de leer',
+})
