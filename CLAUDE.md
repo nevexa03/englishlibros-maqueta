@@ -114,6 +114,25 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   revisarlas antes de la vista previa, y comprobar si la tienda usa algo propio de Kalles (lista de deseos, vista rápida,
   guía de tallas, metacampos del tema) para avisar a Conor. Productos, colecciones, pedidos, clientes y menús no dependen del tema.
 
+## Tema de Shopify (hecho el 9 dic 2026, sin publicar)
+- **El tema se genera desde la maqueta**: `python3 -I shopify/build_theme.py` → `shopify/theme/` (no editar esos archivos a mano;
+  cambiar la maqueta o el generador). Cada `<section>` de una página es una sección de Shopify; los textos con traducción en
+  `src/i18n_es.py` (+ `EXTRA_TR` del generador) van a `locales/en.default.json` / `es.json` (claves `el.*`, fusionadas con las de Dawn
+  desde `shopify/dawn-base/`, copia exacta de Dawn 16.2.0). Fotos, logos y vídeos = Archivos de Shopify con el mismo nombre (`?width=` para tamaños).
+- Páginas de marca con layout propio `layout/el.liquid` (CSS/JS de la maqueta: `el.css`, `el.js`/`el.es.js`); tienda (colecciones,
+  producto, carrito, búsqueda) con Dawn + cabecera/pie nuevos (`el-chrome.css`, mismos estilos limitados a `.el-chrome`).
+  Plantillas: index, page.book-fair-experience, page.where-you-can-find-us (handle `where-can-you-find-us`), page.testimonials,
+  page.about-us, page.contact, page.shop (cuadrícula real de libros), page.legal-notice, page.privacy-policy.
+- Formularios = formulario nativo de contacto de Shopify (llegan a `englishlibros@hotmail.com`, el email de la tienda);
+  `EMAIL` del generador = email que se ve en la web (cambiar a bookfairs@ cuando funcione). Best sellers, portadas del hero y buscador de libros usan productos reales.
+- **Subir cambios**: generar → commit y push a main → `themeFilesUpsert` con body `URL` =
+  `https://raw.githubusercontent.com/nevexa03/englishlibros-maqueta/<sha>/shopify/theme/<ruta>` (máx. 50 por llamada; comprobar `job { done }`).
+  `theme_bash`/`theme_screenshot` del conector ven una copia vieja del tema: no usarlos para editar ni para revisar. Revisar con Playwright
+  en `https://englishlibros.com/?preview_theme_id=190080549165` (el entorno `englishlibros-maqueta` permite esos dominios).
+  Borrar archivos del tema por API está bloqueado: `assets/el-locale-en.json` y `-es.json` quedaron vacíos (`{}`), se pueden borrar a mano.
+- Falta: crear las páginas `legal-notice` y `privacy-policy` (necesita OK de Pablo, se publican en la tienda en vivo), probar un envío real
+  de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
+
 ## Pendiente
 1. **Dominio y correo**: ver en el Shopify de Conor si `englishlibros.com` está gestionado por Shopify o por otro
    proveedor (DNS/registrador), para montar el correo profesional `bookfairs@englishlibros.com`.
