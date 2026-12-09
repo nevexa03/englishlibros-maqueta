@@ -50,7 +50,8 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   2 páginas A4 en ES y EN. Generar: `python3 -I dossier/build_dossier.py`, servidor en el puerto 8766 y `node dossier/pdf.js`
   → `dossier/English-Libros-dossier-ES.pdf` / `-EN.pdf`. Mensajes clave: 15% de las ventas para el colegio, sin coste,
   nos encargamos de todo. Sin caras de niños en primer plano (se manda a colegios nuevos). Email: `englishlibros@hotmail.com`
-  hasta que funcione bookfairs@. Las fotos van como JPEG (`dossier/img/`) para que el PDF pese ~2 MB.
+  hasta que funcione bookfairs@. Sin web por ahora:
+  Pablo añadirá web y correo nuevo cuando la web nueva esté publicada (`WEB` sigue en build_dossier.py). Las fotos van como JPEG (`dossier/img/`) para que el PDF pese ~2 MB.
 
 ## Pendiente
 1. **Dominio y correo**: ver en el Shopify de Conor si `englishlibros.com` está gestionado por Shopify o por otro
