@@ -101,6 +101,8 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 - **Tienda**: `english-books-shop.myshopify.com`, plan Basic, EUR, dominio principal `englishlibros.com`. Pablo **no es colaborador**:
   entra con el acceso completo que le dio Conor (usuario y contraseña nunca en el chat ni en el repo). El conector de Shopify de Claude
   ya está conectado a esta tienda (comprobado el 9 dic 2026). Temas que no se tocan: el "Dawn" viejo de 2023, "Savour…", "Colorblock".
+- **Tema de trabajo** (añadido por Pablo el 9 dic 2026, Dawn 16.2.0 limpio, sin publicar):
+  **"Nueva web EnglishLibros · Dawn · Pablo dic 2026"**, `gid://shopify/OnlineStoreTheme/190080549165`. Solo una sesión a la vez edita este tema.
 - **Flujo en Shopify**: añadir Dawn nuevo desde la Theme Store (sin publicar) →
   `shopify theme pull` → montar la maqueta → `shopify theme push` / `shopify theme dev` para la vista previa → enseñarlo a Conor
   → publicar solo con su OK (regla 3).
