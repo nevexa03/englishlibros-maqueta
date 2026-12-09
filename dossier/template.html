@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>English Libros · $doc</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+:root{--ink:#1B2550;--ink-2:#4B5378;--mist:#F3F8FB;--teal:#19B5BF;--teal-soft:#DDF5F6;--teal-ink:#0A757D;--pink:#FF5C8D;--green:#5DBB46;--orange:#FF8A2B;--yellow:#FFC21A;--purple:#7B5BD6;
+  --f-display:"Fredoka","Baloo 2",system-ui,sans-serif;--f-body:"Nunito",system-ui,sans-serif;--f-hand:"Gochi Hand",cursive}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:var(--f-body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;overflow:hidden;position:relative;page-break-after:always;padding:11mm 13mm 0}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;line-height:1.05;letter-spacing:-.01em}
+p{margin:0}
+img{display:block}
+.eyebrow{font-weight:800;font-size:8.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-ink)}
+.hand{font-family:var(--f-hand)}
+.rainbow{height:2.2mm;background:linear-gradient(90deg,var(--teal),var(--green),var(--yellow),var(--orange),var(--pink),var(--purple))}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7mm}
+.top img{height:15mm}
+.top .tag{font-family:var(--f-display);font-weight:600;font-size:10pt;color:#fff;background:var(--ink);border-radius:999px;padding:2mm 4.5mm}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 84mm;gap:7mm;align-items:center}
+.hero h1{font-size:27pt;margin:2.5mm 0 4mm;text-wrap:balance}
+.hero .lead{font-size:10.6pt;line-height:1.5;color:var(--ink-2)}
+.hero .lead b{color:var(--ink)}
+.hero .ph{position:relative}
+.hero .ph img{width:84mm;height:64mm;object-fit:cover;border-radius:5mm;box-shadow:0 3mm 7mm rgba(27,37,80,.18)}
+.sticker{position:absolute;left:-7mm;bottom:-5mm;background:var(--yellow);color:var(--ink);font-family:var(--f-hand);font-size:13.5pt;padding:2mm 4.5mm;border-radius:999px;transform:rotate(-4deg);box-shadow:0 2mm 4mm rgba(27,37,80,.2)}
+
+/* key promises */
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:10mm 0 8mm}
+.key{border-radius:5mm;padding:4.5mm 4.5mm 4mm;background:var(--c-soft);border:.5mm solid var(--c)}
+.key .n{font-family:var(--f-display);font-weight:600;font-size:25pt;line-height:1;color:var(--c-ink)}
+.key h3{font-size:11.5pt;margin:1.2mm 0 1.6mm;color:var(--ink)}
+.key p{font-size:8.8pt;line-height:1.42;color:var(--ink-2)}
+
+/* how it works */
+.sec-h{display:flex;align-items:baseline;gap:4mm;margin-bottom:4mm}
+.sec-h h2{font-size:16pt}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm}
+.step{background:var(--mist);border-radius:4mm;padding:4mm 3.6mm}
+.step i{display:grid;place-items:center;width:8mm;height:8mm;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-family:var(--f-display);font-weight:600;font-size:11pt;margin-bottom:2.4mm}
+.step h3{font-size:10.5pt;margin-bottom:1.4mm}
+.step p{font-size:8.4pt;line-height:1.42;color:var(--ink-2)}
+
+/* photo strip */
+.strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.5mm;margin-top:7mm}
+.strip figure{margin:0;position:relative}
+.strip img{width:100%;height:56mm;object-fit:cover;border-radius:4mm}
+.strip figcaption{position:absolute;left:3mm;bottom:3mm;background:#fff;border-radius:999px;padding:1mm 3.4mm;font-family:var(--f-hand);font-size:10.5pt;box-shadow:0 1.5mm 3mm rgba(27,37,80,.2)}
+.foot{position:absolute;left:0;right:0;bottom:0}
+.foot .bar{display:flex;justify-content:space-between;padding:2.6mm 13mm;font-size:8.4pt;color:var(--ink-2)}
+
+/* page 2 */
+.p2top{display:grid;grid-template-columns:1fr 76mm;gap:7mm;align-items:start}
+.p2top h2{font-size:21pt;margin:2mm 0 3mm}
+.p2top .lead{font-size:9.8pt;line-height:1.55;color:var(--ink-2);margin-bottom:5mm}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:2.6mm}
+.checks li{display:flex;gap:2.6mm;align-items:center;font-size:9.6pt;font-weight:600}
+.checks li::before{content:"✓";display:grid;place-items:center;flex:none;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--green);color:#fff;font-size:8pt;font-weight:800}
+.checks li.you{color:var(--teal-ink)}
+.checks li.you::before{content:"★";background:var(--teal)}
+.side{display:grid;gap:3.5mm}
+.side img{width:100%;height:36mm;object-fit:cover;border-radius:4mm}
+.ages{background:var(--mist);border-radius:4mm;padding:3.8mm 4mm}
+.ages h3{font-size:10.5pt;margin-bottom:1.4mm}
+.ages p{font-size:8.3pt;line-height:1.42;color:var(--ink-2);margin-bottom:2.4mm}
+.chips{display:flex;flex-wrap:wrap;gap:1.6mm}
+.chips span{font-family:var(--f-display);font-weight:600;font-size:8.6pt;color:#fff;border-radius:999px;padding:.8mm 3mm}
+.rebook{display:flex;gap:3.5mm;align-items:center;background:var(--ink);color:#fff;border-radius:4mm;padding:3.6mm 4mm}
+.rebook .n{font-family:var(--f-display);font-weight:600;font-size:21pt;line-height:1;color:var(--yellow)}
+.rebook b{font-family:var(--f-display);font-weight:600;font-size:10.5pt;display:block}
+.rebook p{font-size:8.4pt;line-height:1.4;opacity:.88}
+
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.quote{border-radius:4mm;padding:4.2mm 4.5mm;background:var(--c-soft);position:relative}
+.quote blockquote{margin:0 0 3mm;font-size:9pt;line-height:1.48}
+.quote blockquote::before{content:"\201C";font-family:var(--f-display);font-size:26pt;line-height:0;vertical-align:-3.6mm;color:var(--c);margin-right:1mm}
+.quote .who{display:flex;gap:2.6mm;align-items:center}
+.quote .who img{width:10mm;height:10mm;object-fit:contain;background:#fff;border-radius:2mm;padding:.8mm}
+.quote .who b{display:block;font-size:8.8pt}
+.quote .who span{display:block;font-size:7.6pt;line-height:1.3;color:var(--ink-2)}
+
+.trust{margin-top:7mm}
+.trust .eyebrow{display:block;text-align:center;margin-bottom:3mm}
+.logos{display:grid;grid-template-columns:repeat(8,1fr);gap:3mm 5mm;align-items:center}
+.logos img{width:100%;height:11mm;object-fit:contain}
+
+.who-row{display:grid;grid-template-columns:auto 1fr;gap:4mm;align-items:center;margin-top:7mm;padding-top:5mm;border-top:.4mm dashed #cfd9e6}
+.faces{display:flex}
+.faces figure{margin:0;text-align:center}
+.faces figure+figure{margin-left:-3mm}
+.faces img{width:17mm;height:17mm;border-radius:50%;object-fit:cover;object-position:50% 25%;border:1mm solid #fff;box-shadow:0 1mm 3mm rgba(27,37,80,.2)}
+.faces figcaption{font-family:var(--f-hand);font-size:10.5pt;margin-top:.6mm}
+.who-row h3{font-size:12pt;margin-bottom:1.4mm}
+.who-row p{font-size:8.5pt;line-height:1.45;color:var(--ink-2)}
+
+.cta{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:7mm 13mm 7.5mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center}
+.cta h2{font-size:17pt;margin-bottom:1.6mm}
+.cta > div > p{font-size:9.4pt;opacity:.88;margin-bottom:3.6mm}
+.contacts{display:grid;gap:1.6mm;font-size:10pt;font-weight:600}
+.contacts span{display:flex;gap:2.6mm;align-items:center}
+.contacts i{display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;font-style:normal;font-size:8pt;flex:none}
+.qr{background:#fff;border-radius:4mm;padding:3mm;width:36mm;text-align:center}
+.qr svg{width:30mm;height:30mm;display:block}
+.qr p{color:var(--ink);font-size:7.2pt;font-weight:700;line-height:1.25;margin-top:1.6mm}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="top">
+    <img src="../assets/img/logo-v3.webp" alt="English Libros">
+    <span class="tag">$doc</span>
+  </div>
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow">$eyebrow</span>
+      <h1>$h1</h1>
+      <p class="lead">$lead</p>
+    </div>
+    <div class="ph">
+      <img src="img/fair-tour-v2.jpg" alt="">
+      <span class="sticker">$sticker</span>
+    </div>
+  </div>
+
+  <div class="keys">
+    <div class="key" style="--c:#FFC21A;--c-soft:#FFF6DC;--c-ink:#A86B00"><div class="n">$k1n</div><h3>$k1h</h3><p>$k1</p></div>
+    <div class="key" style="--c:#5DBB46;--c-soft:#EAF7E6;--c-ink:#2F7A20"><div class="n">$k2n</div><h3>$k2h</h3><p>$k2</p></div>
+    <div class="key" style="--c:#19B5BF;--c-soft:#DDF5F6;--c-ink:#0A757D"><div class="n">$k3n</div><h3>$k3h</h3><p>$k3</p></div>
+  </div>
+
+  <div class="sec-h"><span class="eyebrow">$how_eb</span><h2>$how_h</h2></div>
+  <div class="steps">
+    <div class="step" style="--c:var(--teal)"><i>1</i><h3>$st1h</h3><p>$st1</p></div>
+    <div class="step" style="--c:var(--orange)"><i>2</i><h3>$st2h</h3><p>$st2</p></div>
+    <div class="step" style="--c:var(--pink)"><i>3</i><h3>$st3h</h3><p>$st3</p></div>
+    <div class="step" style="--c:var(--green)"><i>4</i><h3>$st4h</h3><p>$st4</p></div>
+  </div>
+
+  <div class="strip">
+    <figure><img src="img/pupil-two-books.jpg" alt="" style="object-position:50% 38%"><figcaption>$c1</figcaption></figure>
+    <figure><img src="img/reel-girl-sound-book.jpg" alt="" style="object-position:50% 45%"><figcaption>$c2</figcaption></figure>
+    <figure><img src="img/pupils-picture-book-two.jpg" alt="" style="object-position:50% 55%"><figcaption>$c3</figcaption></figure>
+  </div>
+
+  <div class="foot"><div class="bar"><span>$EMAIL</span><span>WhatsApp $PHONE</span><span>$WEB</span></div><div class="rainbow"></div></div>
+</section>
+
+<section class="page">
+  <div class="p2top">
+    <div>
+      <span class="eyebrow">$p2_eb</span>
+      <h2>$p2_h</h2>
+      <p class="lead">$p2_lead</p>
+      <ul class="checks">
+        <li>$li1</li><li>$li2</li><li>$li3</li><li>$li4</li><li>$li5</li><li class="you">$li_you</li>
+      </ul>
+      <div class="who-row">
+        <div class="faces">
+          <figure><img src="img/john.jpg" alt="John"><figcaption>John</figcaption></figure>
+          <figure><img src="img/conor.jpg" alt="Conor"><figcaption>Conor</figcaption></figure>
+        </div>
+        <div><h3>$who_h</h3><p>$who</p></div>
+      </div>
+    </div>
+    <div class="side">
+      <img src="img/stand-tablecloth.jpg" alt="" style="object-position:50% 60%">
+      <div class="ages">
+        <h3>$ages_h</h3>
+        <p>$ages</p>
+        <div class="chips"><span style="background:var(--teal)">$a1</span><span style="background:var(--orange)">$a2</span><span style="background:var(--pink)">$a3</span><span style="background:var(--purple)">$a4</span><span style="background:var(--green)">$a5</span></div>
+      </div>
+      <div class="rebook"><span class="n">$rb_n</span><div><b>$rb</b><p>$rb_t</p></div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:6mm"><span class="eyebrow">$q_eb</span></div>
+  <div class="quotes">
+    <figure class="quote" style="margin:0;--c:var(--pink);--c-soft:#FFEAF0"><blockquote>$q1</blockquote><figcaption class="who"><img src="../assets/logos/bsb.webp" alt=""><div><b>$q1n</b><span>$q1r</span></div></figcaption></figure>
+    <figure class="quote" style="margin:0;--c:var(--green);--c-soft:#EAF7E6"><blockquote>$q2</blockquote><figcaption class="who"><img src="../assets/logos/morna.webp" alt=""><div><b>$q2n</b><span>$q2r</span></div></figcaption></figure>
+  </div>
+
+  <div class="trust"><span class="eyebrow">$trust</span><div class="logos">$LOGOS</div></div>
+
+
+  <div class="cta">
+    <div>
+      <h2>$cta_h</h2>
+      <p>$cta</p>
+      <div class="contacts">
+        <span><i style="background:var(--teal)">@</i>$EMAIL</span>
+        <span><i style="background:#25D366">✆</i>WhatsApp $PHONE</span>
+        <span><i style="background:var(--orange)">◎</i>$WEB</span>
+      </div>
+    </div>
+    <div class="qr">$QR<p>$qr</p></div>
+  </div>
+</section>
+
+</body>
+</html>

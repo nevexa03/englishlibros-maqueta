@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>English Libros · Dossier para colegios</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+:root{--ink:#1B2550;--ink-2:#4B5378;--mist:#F3F8FB;--teal:#19B5BF;--teal-soft:#DDF5F6;--teal-ink:#0A757D;--pink:#FF5C8D;--green:#5DBB46;--orange:#FF8A2B;--yellow:#FFC21A;--purple:#7B5BD6;
+  --f-display:"Fredoka","Baloo 2",system-ui,sans-serif;--f-body:"Nunito",system-ui,sans-serif;--f-hand:"Gochi Hand",cursive}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:var(--f-body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;overflow:hidden;position:relative;page-break-after:always;padding:11mm 13mm 0}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;line-height:1.05;letter-spacing:-.01em}
+p{margin:0}
+img{display:block}
+.eyebrow{font-weight:800;font-size:8.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-ink)}
+.hand{font-family:var(--f-hand)}
+.rainbow{height:2.2mm;background:linear-gradient(90deg,var(--teal),var(--green),var(--yellow),var(--orange),var(--pink),var(--purple))}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7mm}
+.top img{height:15mm}
+.top .tag{font-family:var(--f-display);font-weight:600;font-size:10pt;color:#fff;background:var(--ink);border-radius:999px;padding:2mm 4.5mm}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 84mm;gap:7mm;align-items:center}
+.hero h1{font-size:27pt;margin:2.5mm 0 4mm;text-wrap:balance}
+.hero .lead{font-size:10.6pt;line-height:1.5;color:var(--ink-2)}
+.hero .lead b{color:var(--ink)}
+.hero .ph{position:relative}
+.hero .ph img{width:84mm;height:64mm;object-fit:cover;border-radius:5mm;box-shadow:0 3mm 7mm rgba(27,37,80,.18)}
+.sticker{position:absolute;left:-7mm;bottom:-5mm;background:var(--yellow);color:var(--ink);font-family:var(--f-hand);font-size:13.5pt;padding:2mm 4.5mm;border-radius:999px;transform:rotate(-4deg);box-shadow:0 2mm 4mm rgba(27,37,80,.2)}
+
+/* key promises */
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:10mm 0 8mm}
+.key{border-radius:5mm;padding:4.5mm 4.5mm 4mm;background:var(--c-soft);border:.5mm solid var(--c)}
+.key .n{font-family:var(--f-display);font-weight:600;font-size:25pt;line-height:1;color:var(--c-ink)}
+.key h3{font-size:11.5pt;margin:1.2mm 0 1.6mm;color:var(--ink)}
+.key p{font-size:8.8pt;line-height:1.42;color:var(--ink-2)}
+
+/* how it works */
+.sec-h{display:flex;align-items:baseline;gap:4mm;margin-bottom:4mm}
+.sec-h h2{font-size:16pt}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm}
+.step{background:var(--mist);border-radius:4mm;padding:4mm 3.6mm}
+.step i{display:grid;place-items:center;width:8mm;height:8mm;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-family:var(--f-display);font-weight:600;font-size:11pt;margin-bottom:2.4mm}
+.step h3{font-size:10.5pt;margin-bottom:1.4mm}
+.step p{font-size:8.4pt;line-height:1.42;color:var(--ink-2)}
+
+/* photo strip */
+.strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.5mm;margin-top:7mm}
+.strip figure{margin:0;position:relative}
+.strip img{width:100%;height:56mm;object-fit:cover;border-radius:4mm}
+.strip figcaption{position:absolute;left:3mm;bottom:3mm;background:#fff;border-radius:999px;padding:1mm 3.4mm;font-family:var(--f-hand);font-size:10.5pt;box-shadow:0 1.5mm 3mm rgba(27,37,80,.2)}
+.foot{position:absolute;left:0;right:0;bottom:0}
+.foot .bar{display:flex;justify-content:space-between;padding:2.6mm 13mm;font-size:8.4pt;color:var(--ink-2)}
+
+/* page 2 */
+.p2top{display:grid;grid-template-columns:1fr 76mm;gap:7mm;align-items:start}
+.p2top h2{font-size:21pt;margin:2mm 0 3mm}
+.p2top .lead{font-size:9.8pt;line-height:1.55;color:var(--ink-2);margin-bottom:5mm}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:2.6mm}
+.checks li{display:flex;gap:2.6mm;align-items:center;font-size:9.6pt;font-weight:600}
+.checks li::before{content:"✓";display:grid;place-items:center;flex:none;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--green);color:#fff;font-size:8pt;font-weight:800}
+.checks li.you{color:var(--teal-ink)}
+.checks li.you::before{content:"★";background:var(--teal)}
+.side{display:grid;gap:3.5mm}
+.side img{width:100%;height:36mm;object-fit:cover;border-radius:4mm}
+.ages{background:var(--mist);border-radius:4mm;padding:3.8mm 4mm}
+.ages h3{font-size:10.5pt;margin-bottom:1.4mm}
+.ages p{font-size:8.3pt;line-height:1.42;color:var(--ink-2);margin-bottom:2.4mm}
+.chips{display:flex;flex-wrap:wrap;gap:1.6mm}
+.chips span{font-family:var(--f-display);font-weight:600;font-size:8.6pt;color:#fff;border-radius:999px;padding:.8mm 3mm}
+.rebook{display:flex;gap:3.5mm;align-items:center;background:var(--ink);color:#fff;border-radius:4mm;padding:3.6mm 4mm}
+.rebook .n{font-family:var(--f-display);font-weight:600;font-size:21pt;line-height:1;color:var(--yellow)}
+.rebook b{font-family:var(--f-display);font-weight:600;font-size:10.5pt;display:block}
+.rebook p{font-size:8.4pt;line-height:1.4;opacity:.88}
+
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.quote{border-radius:4mm;padding:4.2mm 4.5mm;background:var(--c-soft);position:relative}
+.quote blockquote{margin:0 0 3mm;font-size:9pt;line-height:1.48}
+.quote blockquote::before{content:"\201C";font-family:var(--f-display);font-size:26pt;line-height:0;vertical-align:-3.6mm;color:var(--c);margin-right:1mm}
+.quote .who{display:flex;gap:2.6mm;align-items:center}
+.quote .who img{width:10mm;height:10mm;object-fit:contain;background:#fff;border-radius:2mm;padding:.8mm}
+.quote .who b{display:block;font-size:8.8pt}
+.quote .who span{display:block;font-size:7.6pt;line-height:1.3;color:var(--ink-2)}
+
+.trust{margin-top:7mm}
+.trust .eyebrow{display:block;text-align:center;margin-bottom:3mm}
+.logos{display:grid;grid-template-columns:repeat(8,1fr);gap:3mm 5mm;align-items:center}
+.logos img{width:100%;height:11mm;object-fit:contain}
+
+.who-row{display:grid;grid-template-columns:auto 1fr;gap:4mm;align-items:center;margin-top:7mm;padding-top:5mm;border-top:.4mm dashed #cfd9e6}
+.faces{display:flex}
+.faces figure{margin:0;text-align:center}
+.faces figure+figure{margin-left:-3mm}
+.faces img{width:17mm;height:17mm;border-radius:50%;object-fit:cover;object-position:50% 25%;border:1mm solid #fff;box-shadow:0 1mm 3mm rgba(27,37,80,.2)}
+.faces figcaption{font-family:var(--f-hand);font-size:10.5pt;margin-top:.6mm}
+.who-row h3{font-size:12pt;margin-bottom:1.4mm}
+.who-row p{font-size:8.5pt;line-height:1.45;color:var(--ink-2)}
+
+.cta{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:7mm 13mm 7.5mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center}
+.cta h2{font-size:17pt;margin-bottom:1.6mm}
+.cta > div > p{font-size:9.4pt;opacity:.88;margin-bottom:3.6mm}
+.contacts{display:grid;gap:1.6mm;font-size:10pt;font-weight:600}
+.contacts span{display:flex;gap:2.6mm;align-items:center}
+.contacts i{display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;font-style:normal;font-size:8pt;flex:none}
+.qr{background:#fff;border-radius:4mm;padding:3mm;width:36mm;text-align:center}
+.qr svg{width:30mm;height:30mm;display:block}
+.qr p{color:var(--ink);font-size:7.2pt;font-weight:700;line-height:1.25;margin-top:1.6mm}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="top">
+    <img src="../assets/img/logo-v3.webp" alt="English Libros">
+    <span class="tag">Dossier para colegios</span>
+  </div>
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Ferias del libro en inglés · España y Portugal</span>
+      <h1>La feria del libro que tus alumnos esperan con ilusión.</h1>
+      <p class="lead">Llevamos a tu colegio miles de libros en inglés para todas las edades. Tus alumnos descubren libros que les encantan, tu colegio despierta la pasión por la lectura y además el colegio se lleva el 15% de las ventas. <b>Sin ningún coste y sin trabajo para el colegio.</b></p>
+    </div>
+    <div class="ph">
+      <img src="img/fair-tour-v2.jpg" alt="">
+      <span class="sticker">¡15% de las ventas para tu colegio!</span>
+    </div>
+  </div>
+
+  <div class="keys">
+    <div class="key" style="--c:#FFC21A;--c-soft:#FFF6DC;--c-ink:#A86B00"><div class="n">15%</div><h3>de las ventas para tu colegio</h3><p>El colegio se beneficia del 15% de todo lo que se vende en la feria.</p></div>
+    <div class="key" style="--c:#5DBB46;--c-soft:#EAF7E6;--c-ink:#2F7A20"><div class="n">0 €</div><h3>sin ningún coste</h3><p>Organizar la feria no le cuesta nada al colegio. Sin cuotas y sin compromiso.</p></div>
+    <div class="key" style="--c:#19B5BF;--c-soft:#DDF5F6;--c-ink:#0A757D"><div class="n">✓</div><h3>nos encargamos de todo</h3><p>Transporte, montaje, venta y recogida. Vosotros solo ponéis el espacio.</p></div>
+  </div>
+
+  <div class="sec-h"><span class="eyebrow">Cómo funciona</span><h2>Organizar una feria no puede ser más fácil.</h2></div>
+  <div class="steps">
+    <div class="step" style="--c:var(--teal)"><i>1</i><h3>Elige la fecha</h3><p>Buscamos contigo la fecha que mejor le venga a tu colegio.</p></div>
+    <div class="step" style="--c:var(--orange)"><i>2</i><h3>Llevamos la feria</h3><p>Llegamos con miles de libros en inglés seleccionados con cariño y nos encargamos de todo el montaje.</p></div>
+    <div class="step" style="--c:var(--pink)"><i>3</i><h3>Descubrir y disfrutar</h3><p>Los alumnos exploran y eligen los libros que más les gustan. Familias y profesorado también pueden visitarla.</p></div>
+    <div class="step" style="--c:var(--green)"><i>4</i><h3>15% para el colegio</h3><p>Al terminar, el colegio recibe el 15% de las ventas de la feria.</p></div>
+  </div>
+
+  <div class="strip">
+    <figure><img src="img/pupil-two-books.jpg" alt="" style="object-position:50% 38%"><figcaption>Miles de libros</figcaption></figure>
+    <figure><img src="img/reel-girl-sound-book.jpg" alt="" style="object-position:50% 45%"><figcaption>Te ayudamos a elegir</figcaption></figure>
+    <figure><img src="img/pupils-picture-book-two.jpg" alt="" style="object-position:50% 55%"><figcaption>Cada alumno elige el suyo</figcaption></figure>
+  </div>
+
+  <div class="foot"><div class="bar"><span>bookfairs@englishlibros.com</span><span>WhatsApp +34 663 069 998</span><span>englishlibros.com</span></div><div class="rainbow"></div></div>
+</section>
+
+<section class="page">
+  <div class="p2top">
+    <div>
+      <span class="eyebrow">Para el colegio</span>
+      <h2>Nos encargamos de todo.</h2>
+      <p class="lead">Cero trabajo extra para el profesorado. Nuestro equipo gestiona toda la feria: transportamos los libros, montamos los expositores, ayudamos a cada alumno a encontrar su próximo libro favorito y lo recogemos todo al terminar.</p>
+      <ul class="checks">
+        <li>Transporte y entrega de todos los libros</li><li>Montaje y organización completos</li><li>Gestión de todas las compras y pagos</li><li>Carteles e información para las familias</li><li>Recogida y embalaje</li><li class="you">Vosotros solo ponéis el espacio</li>
+      </ul>
+      <div class="who-row">
+        <div class="faces">
+          <figure><img src="img/john.jpg" alt="John"><figcaption>John</figcaption></figure>
+          <figure><img src="img/conor.jpg" alt="Conor"><figcaption>Conor</figcaption></figure>
+        </div>
+        <div><h3>Una empresa familiar</h3><p>English Libros nació hace más de 16 años como un pequeño proyecto familiar con una ilusión sencilla: acercar los libros en inglés a los niños y compartir nuestra pasión por la lectura. John y Conor están en cada feria.</p></div>
+      </div>
+    </div>
+    <div class="side">
+      <img src="img/stand-tablecloth.jpg" alt="" style="object-position:50% 60%">
+      <div class="ages">
+        <h3>Libros para cada edad, gusto y nivel</h3>
+        <p>Libros de tela y sonidos, primeros lectores, novela, cómic, divulgación y juvenil. Hasta para el profesorado.</p>
+        <div class="chips"><span style="background:var(--teal)">0–6</span><span style="background:var(--orange)">6–12</span><span style="background:var(--pink)">13–15</span><span style="background:var(--purple)">15–18</span><span style="background:var(--green)">Profesores</span></div>
+      </div>
+      <div class="rebook"><span class="n">100%</span><div><b>de los colegios repiten</b><p>Todos los colegios que han tenido una feria de English Libros han vuelto a contar con nosotros, y muchos organizan dos ferias al año.</p></div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:6mm"><span class="eyebrow">Lo que dicen los colegios</span></div>
+  <div class="quotes">
+    <figure class="quote" style="margin:0;--c:var(--pink);--c-soft:#FFEAF0"><blockquote>English Libros lleva 3 años visitando nuestro colegio y siempre hay mucha emoción antes, durante y después de su llegada. Se han convertido en una parte importante de nuestro calendario escolar.</blockquote><figcaption class="who"><img src="../assets/logos/bsb.webp" alt=""><div><b>Gilly Clifford</b><span>Coordinación de inglés · The British School of Barcelona (Sitges)</span></div></figcaption></figure>
+    <figure class="quote" style="margin:0;--c:var(--green);--c-soft:#EAF7E6"><blockquote>Dos veces al año recibimos con mucha ilusión a John y a su familia en Morna. Su selección engancha a todos los lectores, desde los más pequeños hasta los adolescentes. ¡Ya estamos deseando que vuelva!</blockquote><figcaption class="who"><img src="../assets/logos/morna.webp" alt=""><div><b>Fiona Robertson</b><span>Dirección de Primaria · Morna International College, Ibiza</span></div></figcaption></figure>
+  </div>
+
+  <div class="trust"><span class="eyebrow">Colegios internacionales y bilingües que confían en nosotros</span><div class="logos"><img src="../assets/logos/bsb.webp" alt=""><img src="../assets/logos/morna.webp" alt=""><img src="../assets/logos/st-george.webp" alt=""><img src="../assets/logos/la-devesa.webp" alt=""><img src="../assets/logos/kings.webp" alt=""><img src="../assets/logos/sotogrande.webp" alt=""><img src="../assets/logos/laude.webp" alt=""><img src="../assets/logos/richmond.webp" alt=""></div></div>
+
+
+  <div class="cta">
+    <div>
+      <h2>¿Organizamos una feria en tu colegio?</h2>
+      <p>Escríbenos y te proponemos fechas. Respuesta en 24–48 horas, sin compromiso.</p>
+      <div class="contacts">
+        <span><i style="background:var(--teal)">@</i>bookfairs@englishlibros.com</span>
+        <span><i style="background:#25D366">✆</i>WhatsApp +34 663 069 998</span>
+        <span><i style="background:var(--orange)">◎</i>englishlibros.com</span>
+      </div>
+    </div>
+    <div class="qr"><svg width="25mm" height="25mm" version="1.1" viewBox="0 0 25 25" xmlns="http://www.w3.org/2000/svg"><path d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM11,0H12V1H11zM12,0H13V1H12zM13,0H14V1H13zM16,0H17V1H16zM18,0H19V1H18zM19,0H20V1H19zM20,0H21V1H20zM21,0H22V1H21zM22,0H23V1H22zM23,0H24V1H23zM24,0H25V1H24zM0,1H1V2H0zM6,1H7V2H6zM8,1H9V2H8zM11,1H12V2H11zM12,1H13V2H12zM13,1H14V2H13zM14,1H15V2H14zM18,1H19V2H18zM24,1H25V2H24zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM8,2H9V3H8zM9,2H10V3H9zM16,2H17V3H16zM18,2H19V3H18zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM24,2H25V3H24zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM8,3H9V4H8zM9,3H10V4H9zM10,3H11V4H10zM13,3H14V4H13zM14,3H15V4H14zM18,3H19V4H18zM20,3H21V4H20zM21,3H22V4H21zM22,3H23V4H22zM24,3H25V4H24zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM9,4H10V5H9zM12,4H13V5H12zM14,4H15V5H14zM18,4H19V5H18zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM24,4H25V5H24zM0,5H1V6H0zM6,5H7V6H6zM9,5H10V6H9zM10,5H11V6H10zM11,5H12V6H11zM13,5H14V6H13zM18,5H19V6H18zM24,5H25V6H24zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM23,6H24V7H23zM24,6H25V7H24zM8,7H9V8H8zM9,7H10V8H9zM11,7H12V8H11zM14,7H15V8H14zM16,7H17V8H16zM0,8H1V9H0zM6,8H7V9H6zM8,8H9V9H8zM12,8H13V9H12zM13,8H14V9H13zM15,8H16V9H15zM16,8H17V9H16zM17,8H18V9H17zM18,8H19V9H18zM21,8H22V9H21zM22,8H23V9H22zM23,8H24V9H23zM0,9H1V10H0zM4,9H5V10H4zM5,9H6V10H5zM9,9H10V10H9zM11,9H12V10H11zM15,9H16V10H15zM16,9H17V10H16zM19,9H20V10H19zM20,9H21V10H20zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM2,10H3V11H2zM3,10H4V11H3zM6,10H7V11H6zM9,10H10V11H9zM10,10H11V11H10zM11,10H12V11H11zM12,10H13V11H12zM15,10H16V11H15zM16,10H17V11H16zM18,10H19V11H18zM19,10H20V11H19zM20,10H21V11H20zM21,10H22V11H21zM23,10H24V11H23zM24,10H25V11H24zM0,11H1V12H0zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM10,11H11V12H10zM15,11H16V12H15zM17,11H18V12H17zM18,11H19V12H18zM19,11H20V12H19zM21,11H22V12H21zM24,11H25V12H24zM0,12H1V13H0zM1,12H2V13H1zM3,12H4V13H3zM4,12H5V13H4zM6,12H7V13H6zM8,12H9V13H8zM10,12H11V13H10zM11,12H12V13H11zM12,12H13V13H12zM14,12H15V13H14zM15,12H16V13H15zM17,12H18V13H17zM18,12H19V13H18zM24,12H25V13H24zM0,13H1V14H0zM2,13H3V14H2zM4,13H5V14H4zM9,13H10V14H9zM14,13H15V14H14zM15,13H16V14H15zM19,13H20V14H19zM23,13H24V14H23zM0,14H1V15H0zM2,14H3V15H2zM4,14H5V15H4zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM11,14H12V15H11zM12,14H13V15H12zM13,14H14V15H13zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM19,14H20V15H19zM20,14H21V15H20zM21,14H22V15H21zM23,14H24V15H23zM24,14H25V15H24zM0,15H1V16H0zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM7,15H8V16H7zM9,15H10V16H9zM11,15H12V16H11zM14,15H15V16H14zM15,15H16V16H15zM19,15H20V16H19zM21,15H22V16H21zM22,15H23V16H22zM24,15H25V16H24zM0,16H1V17H0zM4,16H5V17H4zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM11,16H12V17H11zM12,16H13V17H12zM13,16H14V17H13zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM20,16H21V17H20zM22,16H23V17H22zM8,17H9V18H8zM9,17H10V18H9zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM16,17H17V18H16zM20,17H21V18H20zM0,18H1V19H0zM1,18H2V19H1zM2,18H3V19H2zM3,18H4V19H3zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM9,18H10V19H9zM10,18H11V19H10zM11,18H12V19H11zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM16,18H17V19H16zM18,18H19V19H18zM20,18H21V19H20zM24,18H25V19H24zM0,19H1V20H0zM6,19H7V20H6zM12,19H13V20H12zM14,19H15V20H14zM16,19H17V20H16zM20,19H21V20H20zM23,19H24V20H23zM24,19H25V20H24zM0,20H1V21H0zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM6,20H7V21H6zM10,20H11V21H10zM11,20H12V21H11zM13,20H14V21H13zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM22,20H23V21H22zM0,21H1V22H0zM2,21H3V22H2zM3,21H4V22H3zM4,21H5V22H4zM6,21H7V22H6zM9,21H10V22H9zM10,21H11V22H10zM11,21H12V22H11zM12,21H13V22H12zM13,21H14V22H13zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM23,21H24V22H23zM24,21H25V22H24zM0,22H1V23H0zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM6,22H7V23H6zM9,22H10V23H9zM10,22H11V23H10zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM0,23H1V24H0zM6,23H7V24H6zM10,23H11V24H10zM12,23H13V24H12zM14,23H15V24H14zM16,23H17V24H16zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM24,23H25V24H24zM0,24H1V25H0zM1,24H2V25H1zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM14,24H15V25H14zM16,24H17V25H16zM18,24H19V25H18zM21,24H22V25H21zM24,24H25V25H24z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg><p>Escanea para escribir a Conor por WhatsApp</p></div>
+  </div>
+</section>
+
+</body>
+</html>
