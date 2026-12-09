@@ -357,6 +357,8 @@ PRODUCTS_JSON = """{%- comment -%} Shop products for the best sellers and the bo
 """
 
 # ---------------------------------------------------------------- build pages
+import shutil
+shutil.rmtree(OUT, ignore_errors=True)
 sections, templates, chunk_owner = {}, {}, {}
 page_chunks = {}
 for fn in PAGES:
@@ -396,8 +398,9 @@ for fn, items in page_chunks.items():
         if h not in done:
             stype = ('el-' + name) if shared else f'el-{pagekey[fn]}-{name}'
             stype = re.sub(r'[^a-z0-9\-]', '-', stype)
+            base_, n_ = stype, 2
             while stype in done.values():
-                stype += '-2'
+                stype = f'{base_}-{n_}'; n_ += 1
             done[h] = stype
             title = (name.replace('-', ' ').capitalize() if shared else f'{label} · {name.replace("-", " ")}')
             extra = None
@@ -405,7 +408,9 @@ for fn, items in page_chunks.items():
                 extra = {'settings': [{'type': 'collection_list', 'id': 'age_collections', 'label': 'Age collections', 'limit': 8}]}
             write(f'sections/{stype}.liquid', HEAD_LIQUID + liq.strip() + '\n' + schema(title, extra))
         sid = name.replace('-', '_')
-        while sid in secs: sid += '_2'
+        sid0, n_ = sid, 2
+        while sid in secs:
+            sid = f'{sid0}_{n_}'; n_ += 1
         secs[sid] = {'type': done[h], 'settings': {}}
         if 'age_collections' in read(os.path.join(OUT, 'sections', done[h] + '.liquid')):
             secs[sid]['settings'] = {'age_collections': ['0-3-years', '3-5-years', '5-7-years', '7-11-years', '11-13-years', '13-years']}

@@ -17,8 +17,8 @@
       "type": "el-about-team-strip",
       "settings": {}
     },
-    "block_2_2": {
-      "type": "el-about-block-2-2",
+    "block_3": {
+      "type": "el-about-block-3",
       "settings": {}
     },
     "stats": {
@@ -35,7 +35,7 @@
     "block",
     "block_2",
     "team_strip",
-    "block_2_2",
+    "block_3",
     "stats",
     "cta_band"
   ]
