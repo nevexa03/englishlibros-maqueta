@@ -1,0 +1,31 @@
+{%- comment -%} "You may also like" in the side cart (like Kalles): loaded by the side cart script with the
+  product recommendations of the newest book in the cart {%- endcomment -%}
+<div class="elk-upsell__box">
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    <div class="elk-upsell__title">{{ 'el.you_may_also_like' | t }}</div>
+    <div class="elk-upsell__view"><div class="elk-upsell__track">
+      {%- for p in recommendations.products -%}
+        <div class="elk-upsell__item"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+          <a class="elk-upsell__img" href="{{ p.url }}" tabindex="-1">
+            {%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 160 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="80" height="80" loading="lazy">{%- endif -%}
+          </a>
+          <div class="elk-upsell__info">
+            <a class="elk-upsell__name" href="{{ p.url }}">{{ p.title | escape }}</a>
+            <div class="elk-upsell__price">{{ p.price | money }}</div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div></div>
+    {%- if recommendations.products_count > 1 -%}
+      <div class="elk-upsell__nav">
+        <button type="button" class="elk-upsell__arrow" data-elk-prev aria-label="{{ 'general.slider.previous_slide' | t }}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="elk-upsell__dots">
+          {%- for p in recommendations.products -%}
+            <button type="button" class="elk-dot{% if forloop.first %} is-on{% endif %}" data-elk-dot="{{ forloop.index0 }}" aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+        <button type="button" class="elk-upsell__arrow" data-elk-next aria-label="{{ 'general.slider.next_slide' | t }}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>

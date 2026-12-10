@@ -479,6 +479,11 @@
                 </table>
               </div>
             {%- endif -%}
+            {%- if cart != empty -%}
+              <input type="hidden" name="discount" value="" data-elk-discount>
+              <div class="elk-tool"><button type="button" class="elk-tool__btn" data-elk-coupon-open title="{{ 'el.add_a_coupon' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1l8.4 8.4-9.6 9.6z"/><circle cx="8" cy="8" r="1.6"/></svg><span class="visually-hidden">{{ 'el.add_a_coupon' | t }}</span></button></div>
+              <div class="elk-upsell" data-elk-upsell="{{ routes.product_recommendations_url }}?section_id=el-cart-upsell&product_id={{ cart.items.first.product_id }}&limit=5"></div>
+            {%- endif -%}
             <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
             <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">
               {{ 'accessibility.loading' | t }}
@@ -536,6 +541,7 @@
 
         <!-- CTAs -->
 
+        <p class="elk-agree"><input type="checkbox" id="CartDrawer-Agree" data-elk-agree><label for="CartDrawer-Agree">{{ 'el.i_agree_with_the_terms_and_conditions' | t }}</label></p>
         <div class="cart__ctas" {{ block.shopify_attributes }}>
           <button
             type="submit"
@@ -550,6 +556,13 @@
             {{ 'sections.cart.checkout' | t }}
           </button>
         </div>
+      </div>
+      <div class="elk-coupon" data-elk-coupon>
+        <label class="elk-coupon__title" for="CartDrawer-Coupon">{{ 'el.add_a_coupon' | t }}</label>
+        <p>{{ 'el.coupon_code_will_work_on_checkout_page' | t }}</p>
+        <input type="text" id="CartDrawer-Coupon" autocomplete="off" placeholder="{{ 'el.coupon_code' | t }}">
+        <button type="button" class="elk-coupon__save" data-elk-coupon-save>{{ 'el.save' | t }}</button>
+        <button type="button" class="elk-coupon__back" data-elk-coupon-close>{{ 'el.cancel' | t }}</button>
       </div>
     </div>
   </div>

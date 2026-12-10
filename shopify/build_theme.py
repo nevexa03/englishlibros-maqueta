@@ -50,6 +50,16 @@ EXTRA_TR = {
     "Subtotal:": "Subtotal:",
     "Tax included and shipping calculated at checkout": "Impuestos incluidos y gastos de envío calculados al finalizar la compra",
     "Tax and shipping calculated at checkout": "Impuestos y gastos de envío calculados al finalizar la compra",
+    # side cart extras, same as Kalles: coupon, "You may also like", terms checkbox
+    "Add A Coupon": "Añadir un cupón",
+    "Coupon code will work on checkout page": "El código de cupón se aplicará en la página de pago",
+    "Coupon code": "Código de cupón",
+    "Save": "Guardar",
+    "Cancel": "Cancelar",
+    "You may also like": "También te puede gustar",
+    "I agree with the terms and conditions.": "Acepto los términos y condiciones.",
+    "You must agree with the terms and conditions of sales to check out.":
+        "Debes aceptar los términos y condiciones de venta para finalizar la compra.",
     "Basket": "Cesta",
     "items": "artículos",
     "Sorry, something went wrong. Please check the form and try again.":
@@ -767,7 +777,76 @@ m_ = re.search(r'(<small class="tax-note caption-large rte">).*?(</small>)', src
 assert m_
 src_ = src_[:m_.start()] + m_.group(1) + "{%- if cart.taxes_included -%}" + t('Tax included and shipping calculated at checkout') + \
        "{%- else -%}" + t('Tax and shipping calculated at checkout') + "{%- endif -%}" + m_.group(2) + src_[m_.end():]
+
+# Side cart extras, as in Kalles (Pablo, 10 Dec 2026): a grey band with a coupon button (the code is kept for the checkout,
+# like Kalles: hidden "discount" field of the cart form), "You may also like" (Shopify recommendations for the newest book
+# in the cart, one per slide, arrows and dots) and "I agree with the terms and conditions." (required to check out).
+# The drawer is re-rendered after every change, so the script in EL_BODY uses delegated events and restores the state.
+TAG_SVG = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" '
+           'stroke-linejoin="round"><path d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1l8.4 8.4-9.6 9.6z"/><circle cx="8" cy="8" r="1.6"/></svg>')
+def _sub1(s, old, new):
+    assert s.count(old) == 1, old
+    return s.replace(old, new)
+src_ = _sub1(src_, """            {%- endif -%}
+            <p id="CartDrawer-LiveRegionText\"""", """            {%- endif -%}
+            {%- if cart != empty -%}
+              <input type="hidden" name="discount" value="" data-elk-discount>
+              <div class="elk-tool"><button type="button" class="elk-tool__btn" data-elk-coupon-open title=\"""" + t('Add A Coupon') + """\">""" + TAG_SVG + """<span class="visually-hidden">""" + t('Add A Coupon') + """</span></button></div>
+              <div class="elk-upsell" data-elk-upsell="{{ routes.product_recommendations_url }}?section_id=el-cart-upsell&product_id={{ cart.items.first.product_id }}&limit=5"></div>
+            {%- endif -%}
+            <p id="CartDrawer-LiveRegionText\"""")
+src_ = _sub1(src_, """        <div class="cart__ctas" {{ block.shopify_attributes }}>""",
+             """        <p class="elk-agree"><input type="checkbox" id="CartDrawer-Agree" data-elk-agree><label for="CartDrawer-Agree">""" + t('I agree with the terms and conditions.') + """</label></p>
+        <div class="cart__ctas" {{ block.shopify_attributes }}>""")
+src_ = _sub1(src_, """      </div>
+    </div>
+  </div>
+</cart-drawer>""", """      </div>
+      <div class="elk-coupon" data-elk-coupon>
+        <label class="elk-coupon__title" for="CartDrawer-Coupon">""" + t('Add A Coupon') + """</label>
+        <p>""" + t('Coupon code will work on checkout page') + """</p>
+        <input type="text" id="CartDrawer-Coupon" autocomplete="off" placeholder=\"""" + t('Coupon code') + """\">
+        <button type="button" class="elk-coupon__save" data-elk-coupon-save>""" + t('Save') + """</button>
+        <button type="button" class="elk-coupon__back" data-elk-coupon-close>""" + t('Cancel') + """</button>
+      </div>
+    </div>
+  </div>
+</cart-drawer>""")
 write('snippets/cart-drawer.liquid', src_)
+
+_ARR = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="%s"/></svg>'
+write('sections/el-cart-upsell.liquid', """{%- comment -%} "You may also like" in the side cart (like Kalles): loaded by the side cart script with the
+  product recommendations of the newest book in the cart {%- endcomment -%}
+<div class="elk-upsell__box">
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    <div class="elk-upsell__title">""" + t('You may also like') + """</div>
+    <div class="elk-upsell__view"><div class="elk-upsell__track">
+      {%- for p in recommendations.products -%}
+        <div class="elk-upsell__item"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+          <a class="elk-upsell__img" href="{{ p.url }}" tabindex="-1">
+            {%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 160 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="80" height="80" loading="lazy">{%- endif -%}
+          </a>
+          <div class="elk-upsell__info">
+            <a class="elk-upsell__name" href="{{ p.url }}">{{ p.title | escape }}</a>
+            <div class="elk-upsell__price">{{ p.price | money }}</div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div></div>
+    {%- if recommendations.products_count > 1 -%}
+      <div class="elk-upsell__nav">
+        <button type="button" class="elk-upsell__arrow" data-elk-prev aria-label="{{ 'general.slider.previous_slide' | t }}">""" + _ARR % 'm15 5-7 7 7 7' + """</button>
+        <div class="elk-upsell__dots">
+          {%- for p in recommendations.products -%}
+            <button type="button" class="elk-dot{% if forloop.first %} is-on{% endif %}" data-elk-dot="{{ forloop.index0 }}" aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+        <button type="button" class="elk-upsell__arrow" data-elk-next aria-label="{{ 'general.slider.next_slide' | t }}">""" + _ARR % 'm9 5 7 7-7 7' + """</button>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+""")
 
 CHEVRON = '<svg viewBox="0 0 24 24" width="9" height="9" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg>'
 write('sections/el-product-breadcrumb.liquid', """<nav class="elk-crumb" aria-label="Breadcrumb"><div class="elk-wrap">
@@ -987,6 +1066,99 @@ EL_BODY = """    {%- comment -%} The new header's basket opens Dawn's side cart 
           subscribe(PUB_SUB_EVENTS.cartUpdate, () => fetch(window.Shopify && Shopify.routes ? Shopify.routes.root + 'cart.js' : '/cart.js')
             .then((r) => r.json()).then((c) => show(c.item_count)).catch(() => {}));
         });
+      })();
+    </script>
+    {%- comment -%} Side cart extras like Kalles: coupon, "You may also like", terms checkbox (see snippets/cart-drawer) {%- endcomment -%}
+    <div class="elk-toast" role="alert" hidden data-elk-toast>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2 1 21h22zm1 15h-2v-2h2zm0-4h-2V9h2z"/></svg>
+      <span>""" + t('You must agree with the terms and conditions of sales to check out.') + """</span>
+      <button type="button" data-elk-toast-close aria-label="{{ 'accessibility.close' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <script>
+      (() => {
+        const drawer = document.querySelector('cart-drawer');
+        if (!drawer) return;
+        const ss = { get: (k) => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } },
+                     set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+        const cache = {};
+        const toast = document.querySelector('[data-elk-toast]');
+        let timer;
+        const hideToast = () => { if (toast) toast.hidden = true; };
+        const slider = (box) => {
+          const track = box.querySelector('.elk-upsell__track');
+          const items = box.querySelectorAll('.elk-upsell__item');
+          const dots = box.querySelectorAll('[data-elk-dot]');
+          let i = 0;
+          const go = (n) => {
+            i = (n + items.length) % items.length;
+            track.style.transform = 'translateX(' + (-100 * i) + '%)';
+            items.forEach((el, k) => { el.toggleAttribute('aria-hidden', k !== i); el.querySelectorAll('a').forEach((a) => a.tabIndex = k === i && !a.classList.contains('elk-upsell__img') ? 0 : -1); });
+            dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+          };
+          box.addEventListener('click', (e) => {
+            if (e.target.closest('[data-elk-prev]')) go(i - 1);
+            else if (e.target.closest('[data-elk-next]')) go(i + 1);
+            else if (e.target.closest('[data-elk-dot]')) go(+e.target.closest('[data-elk-dot]').dataset.elkDot);
+          });
+          go(0);
+        };
+        const setup = () => {
+          const code = ss.get('elkCoupon');
+          const disc = drawer.querySelector('[data-elk-discount]');
+          if (disc) disc.value = code;
+          const inp = drawer.querySelector('#CartDrawer-Coupon');
+          if (inp && !inp.dataset.set) { inp.dataset.set = 1; inp.value = code; }
+          const agree = drawer.querySelector('[data-elk-agree]');
+          if (agree && !agree.dataset.set) { agree.dataset.set = 1; agree.checked = ss.get('elkAgree') === '1'; }
+          const up = drawer.querySelector('[data-elk-upsell]');
+          if (up && !up.dataset.done) {
+            up.dataset.done = 1;
+            const url = up.dataset.elkUpsell;
+            (cache[url] = cache[url] || fetch(url).then((r) => r.text())).then((html) => {
+              const box = new DOMParser().parseFromString(html, 'text/html').querySelector('.elk-upsell__box');
+              if (!box || !box.querySelector('.elk-upsell__item') || !up.isConnected) return;
+              up.replaceChildren(box);
+              slider(box);
+            }).catch(() => {});
+          }
+        };
+        const coupon = (open) => {
+          const p = drawer.querySelector('[data-elk-coupon]');
+          if (!p) return;
+          p.classList.toggle('is-open', open);
+          if (open) setTimeout(() => { const i = p.querySelector('input'); if (i) i.focus(); }, 250);
+          else { const b = drawer.querySelector('[data-elk-coupon-open]'); if (b) b.focus(); }
+        };
+        const save = () => {
+          const inp = drawer.querySelector('#CartDrawer-Coupon');
+          ss.set('elkCoupon', inp ? inp.value.trim() : '');
+          setup();
+          coupon(false);
+        };
+        document.addEventListener('click', (e) => {
+          const el = e.target;
+          if (el.closest('[data-elk-coupon-open]')) coupon(true);
+          else if (el.closest('[data-elk-coupon-close]')) coupon(false);
+          else if (el.closest('[data-elk-coupon-save]')) save();
+          else if (el.closest('[data-elk-toast-close]')) hideToast();
+          else if (el.closest('#CartDrawer-Checkout')) {
+            const agree = drawer.querySelector('[data-elk-agree]');
+            if (agree && !agree.checked) {
+              e.preventDefault();
+              e.stopPropagation();
+              if (toast) { toast.hidden = false; clearTimeout(timer); timer = setTimeout(hideToast, 5000); }
+            } else setup();
+          }
+        }, true);
+        document.addEventListener('change', (e) => {
+          if (e.target.matches('[data-elk-agree]')) { ss.set('elkAgree', e.target.checked ? '1' : ''); if (e.target.checked) hideToast(); }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && e.target.id === 'CartDrawer-Coupon') { e.preventDefault(); save(); }
+          if (e.key === 'Escape' && drawer.querySelector('[data-elk-coupon].is-open')) { e.stopPropagation(); coupon(false); }
+        }, true);
+        new MutationObserver(setup).observe(drawer, { childList: true, subtree: true });
+        setup();
       })();
     </script>
     {%- endif %}
