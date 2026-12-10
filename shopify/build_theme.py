@@ -767,6 +767,21 @@ LAYOUT = HEAD_LIQUID + NAV_LIQUID + """{%- liquid
 """
 write('layout/el.liquid', LAYOUT.replace('MAIL_JSON', json.dumps(MAIL_URL)))
 
+# ---------------------------------------------------------------- legal page headers: breadcrumb and lead in both languages
+# (the Spanish legal pages are written directly in Spanish, so these two lines had no entry in TR)
+for _sec, _crumb, _lead_en, _lead_es in (
+        ('el-legal-page-hero', 'Legal notice', 'Who is behind this website.', 'Quién está detrás de esta web.'),
+        ('el-privacy-page-hero', 'Privacy policy', 'What we do with the data you send us, and your rights.',
+         'Qué hacemos con los datos que nos envías y cuáles son tus derechos.')):
+    ALL_TR.setdefault(_lead_en, _lead_es)
+    _p = os.path.join(OUT, 'sections', _sec + '.liquid')
+    _s = read(_p)
+    _h1 = re.search(r"<h1>(\{\{ 'el\.[a-z0-9_]+' \| t \}\})</h1>", _s).group(1)  # same key as the title, already translated
+    assert _s.count(' / ' + _crumb + '</p>') == 1 and _lead_en in _s
+    _s = _s.replace(' / ' + _crumb + '</p>', ' / ' + _h1 + '</p>')
+    _s = _s.replace('<p class="lead">' + _lead_en + '</p>', '<p class="lead">' + t(_lead_en) + '</p>')
+    write('sections/' + _sec + '.liquid', _s)
+
 # ---------------------------------------------------------------- product page and side cart (same look as Kalles)
 # Pablo (10 Dec 2026): the product page and the side cart look like Conor's current shop (Kalles), not redesigned:
 # that is phase B. Standard Dawn main-product + two small sections (breadcrumb, description tabs) + el-kalles.css
