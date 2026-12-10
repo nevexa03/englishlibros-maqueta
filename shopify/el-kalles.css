@@ -147,8 +147,8 @@ cart-drawer .elk-upsell__dots { flex: 1; display: flex; justify-content: center;
 cart-drawer .elk-dot { width: 11px; height: 11px; margin: 5px; padding: 0; border-radius: 50%; background: #fff;
   border: 2px solid #ccc; cursor: pointer; }
 cart-drawer .elk-dot.is-on { background: #000; border-color: #ccc; }
-cart-drawer .elk-agree { margin: 0 0 15px; font-size: 13px; line-height: 22px; letter-spacing: 1px; color: #000; display: flex; gap: 8px; align-items: flex-start; }
-cart-drawer .elk-agree input { margin: 5px 0 0; width: 13px; height: 13px; flex: 0 0 13px; accent-color: #000; cursor: pointer; }
+cart-drawer .elk-agree { margin: 0 0 15px; font-size: 13px; line-height: 22px; letter-spacing: 1px; color: #000; text-indent: 26px; }
+cart-drawer .elk-agree input { display: none; } /* hidden, exactly like Kalles (Pablo, 10 Dec 2026): the label still ticks it */
 cart-drawer .elk-agree label { cursor: pointer; }
 cart-drawer .drawer__inner { position: relative; overflow: hidden; overflow: clip; }
 cart-drawer .elk-coupon { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; padding: 20px; background: #fff; max-height: 100%; overflow: auto;
@@ -160,9 +160,9 @@ cart-drawer .elk-coupon p { margin: 0 0 20px; line-height: 23.8px; }
 cart-drawer .elk-coupon input { width: 100%; height: 40px; padding: 0 15px; border: 1px solid #000; border-radius: 60px; font: 13px Poppins, sans-serif;
   color: #000; outline: 0; box-shadow: none; -webkit-appearance: none; appearance: none; }
 cart-drawer .elk-coupon__save, cart-drawer .elk-coupon__back { display: block; width: 100%; min-height: 40px; margin-top: 15px; padding: 5px 25px;
-  border-radius: 60px; font: 600 14px Poppins, sans-serif; letter-spacing: 1px; cursor: pointer; }
-cart-drawer .elk-coupon__save { background: #ffb100; border: 2px solid #ffb100; color: #fff; margin-top: 20px; }
-cart-drawer .elk-coupon__back { background: #fff; border: 2px solid #000; color: #000; }
+  border-radius: 60px; font: 600 14px "Instrument Serif", serif; letter-spacing: normal; cursor: pointer; }
+cart-drawer .elk-coupon__save { background: #fff; border: 2px solid #fff; color: #fff; margin-top: 35px; } /* white on white, exactly like Kalles */
+cart-drawer .elk-coupon__back { background: #fff; border: 2px solid #000; color: #000; margin-top: 20px; }
 .elk-toast { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001; display: flex; align-items: center; gap: 20px;
   padding: 0 0 0 20px; min-height: 60px; background: #e0b252; color: #fff; font: 14px/1.5 Poppins, sans-serif; letter-spacing: 1px; }
 .elk-toast[hidden] { display: none; }

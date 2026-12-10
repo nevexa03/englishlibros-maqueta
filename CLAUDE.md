@@ -143,8 +143,8 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   banda gris con botón de cupón (panel "Add A Coupon"; el código va al pago en el campo oculto `discount` del formulario, comprobado:
   llega como `discount_code`), "You may also like" (`sections/el-cart-upsell`, recomendaciones de Shopify del último libro añadido,
   5 con flechas y puntos) y "I agree with the terms and conditions." obligatoria (si no se marca sale la barra "You must agree…").
-  Diferencias a propósito con Kalles: la casilla de términos se ve (en Kalles está oculta) y el botón "Save" del cupón es amarillo
-  (en Kalles es blanco sobre blanco). Colecciones, página de carrito y búsqueda siguen Dawn de serie.
+  **Exactamente igual que Kalles, fallos incluidos** (lo pidió Pablo el 10 dic 2026): la casilla de términos está oculta (solo se ve el texto;
+  al pulsarlo se marca sin que se note) y el botón "Save" del cupón es blanco sobre blanco. Arreglarlo es trabajo de la fase B. Colecciones, página de carrito y búsqueda siguen Dawn de serie.
   **No adelantar nada de la fase B**: la tienda por edades nueva, el carrito con barra de envío gratis y las fichas personalizadas son fase B.
   En el tema siguen archivos viejos sin uso (`el-shop-*`, `snippets/el-book.liquid`): no se pueden borrar por API.
 - Formularios = formulario nativo de contacto de Shopify (llegan a `englishlibros@hotmail.com`, el email de la tienda);
