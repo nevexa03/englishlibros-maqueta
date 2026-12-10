@@ -179,8 +179,9 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   Comprobado en la vista previa, EN y ES, ordenador y móvil: se ven, y los enlaces del pie y de la casilla de consentimiento del formulario de
   feria (contacto y Book Fair Experience) llevan a ellas. Texto subido por API (10 dic, OK de Pablo): EN como contenido de la página y ES
   registrado con `translationsRegister` (title + body_html; el handle no se traduce), ambos de `shopify/legal_pages.json`.
-  **Falta que Pablo cambie en el admin** "(shown on the live website)" (NIE y domicilio; en la política solo el NIE) por los datos reales,
-  y lo mismo en la traducción ES con Translate & Adapt ("(se muestra en la web definitiva)"). Nunca en el repo.
+  NIE y domicilio reales de Conor ya puestos en la tienda (10 dic, los pasó Pablo), en EN y en la traducción ES de las dos páginas
+  (en la política de privacidad también el domicilio). Solo en Shopify: en `shopify/legal_pages.json` y en el repo siguen los marcadores.
+  Si se regenera el texto desde el repo, no volver a subirlo encima sin poner otra vez los datos en el admin.
 - Falta: probar un envío real
   de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
