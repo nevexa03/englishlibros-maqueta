@@ -324,7 +324,7 @@ def overrides(fn, html):
     # hero: the three book covers are real products from the shop
     # notes that only make sense in the mockup
     html = re.sub(r'\s*<p style="font-size:13px;color:var\(--ink-2\)">\(Maqueta:.*?</p>', '', html)
-    html = HERO_COVERS.sub(lambda m: "{%- assign p = all_products['" + m.group(1) + "'] -%}{%- if p.featured_image -%}<img src=\"{{ p.featured_image | image_url: width: 420 }}\" alt=\"{{ p.title | escape }} " + t('book cover') + "\">{%- endif -%}", html)
+    html = HERO_COVERS.sub(lambda m: "{%- assign p = all_products['" + m.group(1) + "'] -%}{%- if p.featured_image -%}<img src=\"{{ p.featured_image | image_url: width: 420 }}\" srcset=\"{{ p.featured_image | image_url: width: 240 }} 240w, {{ p.featured_image | image_url: width: 420 }} 420w\" sizes=\"(max-width: 700px) 130px, 190px\" alt=\"{{ p.title | escape }} " + t('book cover') + "\">{%- endif -%}", html)
     if fn == 'shop.html':
         html = re.sub(r'<section class="section shop-preview">.*?</section>', '{{> el-shop-grid}}', html, flags=re.S)
         html = html.replace('<h1>Your shop, just as it is.</h1>', '<h1>English books for every age.</h1>')
@@ -447,8 +447,37 @@ DAWN_ALT = {
 """)],
     'snippets/cart-drawer.liquid': [('item.image.alt | escape', 'item.image.alt | default: item.product.title | escape')],
     'sections/main-cart-items.liquid': [('item.image.alt | escape', 'item.image.alt | default: item.product.title | escape')],
+    'assets/global.js': [("""        if (html.querySelector('.grid__item')) {
+          this.classList.add('product-recommendations--loaded');
+        }
+      })
+      .catch((e) => {
+        console.error(e);
+      });""", """        if (html.querySelector('.grid__item')) {
+          this.classList.add('product-recommendations--loaded');
+        } else {
+          this.classList.add('product-recommendations--empty'); // English Libros: no reserved space when there is nothing to show
+        }
+      })
+      .catch((e) => {
+        this.classList.add('product-recommendations--empty');
+        console.error(e);
+      });""")],
     'sections/predictive-search.liquid': [('product.featured_media.alt | escape', 'product.featured_media.alt | default: product.title | escape')],
 }
+
+def faq_schema(chunk):
+    """FAQPage JSON-LD with the questions and answers of the visible FAQ (locale keys, so English or Spanish like the page)."""
+    qa = re.findall(r'<details><summary>(.*?)<i></i></summary><p>(.*?)</p></details>', chunk, re.S)
+    assert len(qa) == 9, len(qa)
+    items = []
+    for q, a in qa:
+        q, a = H.unescape(q.strip()), H.unescape(a.strip())
+        assert '<' not in q + a and q in ALL_TR and a in ALL_TR, q
+        items.append('{"@type":"Question","name":' + "{{ '%s' | t | json }}" % key(q) +
+                     ',"acceptedAnswer":{"@type":"Answer","text":' + "{{ '%s' | t | json }}" % key(a) + '}}')
+    return ('\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"{{ request.locale.iso_code }}","mainEntity":['
+            + ','.join(items) + ']}</script>\n')
 
 # ---------------------------------------------------------------- build pages
 import shutil
@@ -478,6 +507,8 @@ for fn in PAGES:
             liq = ch.replace('{{> el-shop-grid}}', SHOP_GRID)
         else:
             liq = liquify(ch, meta)
+        if fn == 'book-fair-experience.html' and sec_name(ch) == 'faq':
+            liq += faq_schema(ch)
         h = hashlib.md5(liq.encode()).hexdigest()
         page_chunks[fn].append((sec_name(ch), h, liq))
         chunk_owner.setdefault(h, []).append(fn)
@@ -849,6 +880,7 @@ EL_HEAD = """    {%- comment -%} English Libros: new header/footer and brand fon
     <script>window.EL_F={{ el_f | json }};window.EL_R={{ el_r | json }};</script>
     {%- unless settings.favicon %}<link rel="icon" type="image/png" href="{{ el_f }}favicon.png"><link rel="apple-touch-icon" href="{{ el_f }}apple-touch-icon.png">{% endunless %}
     {% render 'el-schema' %}
+    <style>product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(95.5vw + 248px)}@media (min-width:750px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(100vw + 186px)}}@media (min-width:990px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:min(25vw + 186px,470px)}}</style>
     <style>:root{--font-body-family:"Nunito",system-ui,sans-serif;--font-heading-family:"Fredoka",system-ui,sans-serif;--font-heading-weight:500}</style>
 """
 EL_BODY = """    {%- if request.locale.iso_code == 'es' -%}<script src="{{ 'el.es.js' | asset_url }}" defer></script>{%- else -%}<script src="{{ 'el.js' | asset_url }}" defer></script>{%- endif %}

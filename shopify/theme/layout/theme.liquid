@@ -332,6 +332,7 @@
     <script>window.EL_F={{ el_f | json }};window.EL_R={{ el_r | json }};</script>
     {%- unless settings.favicon %}<link rel="icon" type="image/png" href="{{ el_f }}favicon.png"><link rel="apple-touch-icon" href="{{ el_f }}apple-touch-icon.png">{% endunless %}
     {% render 'el-schema' %}
+    <style>product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(95.5vw + 248px)}@media (min-width:750px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(100vw + 186px)}}@media (min-width:990px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:min(25vw + 186px,470px)}}</style>
     <style>:root{--font-body-family:"Nunito",system-ui,sans-serif;--font-heading-family:"Fredoka",system-ui,sans-serif;--font-heading-weight:500}</style>
   </head>
 
