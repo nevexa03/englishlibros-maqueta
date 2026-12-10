@@ -386,6 +386,8 @@ DAWN_ALT = {
 """, """        | image_tag:
           alt: el_alt,
 """)],
+    # product page price without the currency code, as in Kalles (collections, cart and search keep Dawn's)
+    'snippets/price.liquid': [('  if settings.currency_code_enabled\n', "  if settings.currency_code_enabled and price_class != 'price--large'\n")],
     'snippets/cart-drawer.liquid': [('item.image.alt | escape', 'item.image.alt | default: item.product.title | escape'),
                                     ('<h2 class="drawer__heading">{{ \'sections.cart.title\' | t }}</h2>', '<h2 class="drawer__heading">' + t('Shopping cart') + '</h2>'),
                                     ('<h2 class="totals__total">{{ \'sections.cart.estimated_total\' | t }}</h2>', '<h2 class="totals__total">' + t('Subtotal:') + '</h2>')],
