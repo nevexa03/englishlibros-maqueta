@@ -474,8 +474,10 @@ def faq_schema(chunk):
     for q, a in qa:
         q, a = H.unescape(q.strip()), H.unescape(a.strip())
         assert '<' not in q + a and q in ALL_TR and a in ALL_TR, q
-        items.append('{"@type":"Question","name":' + "{{ '%s' | t | json }}" % key(q) +
-                     ',"acceptedAnswer":{"@type":"Answer","text":' + "{{ '%s' | t | json }}" % key(a) + '}}')
+        # the t filter returns HTML-escaped text (we&#39;ll): plain text again before json
+        un = " | replace: '&#39;', \"'\" | replace: '&quot;', '\"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | json"
+        items.append('{"@type":"Question","name":' + "{{ '%s' | t%s }}" % (key(q), un) +
+                     ',"acceptedAnswer":{"@type":"Answer","text":' + "{{ '%s' | t%s }}" % (key(a), un) + '}}')
     return ('\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"{{ request.locale.iso_code }}","mainEntity":['
             + ','.join(items) + ']}</script>\n')
 
