@@ -813,6 +813,7 @@ src_ = _sub1(src_, """      </div>
   </div>
 </cart-drawer>""")
 write('snippets/cart-drawer.liquid', src_)
+TOAST_T = t('You must agree with the terms and conditions of sales to check out.')  # used in theme.liquid (EL_BODY)
 
 _ARR = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="%s"/></svg>'
 write('sections/el-cart-upsell.liquid', """{%- comment -%} "You may also like" in the side cart (like Kalles): loaded by the side cart script with the
@@ -1071,7 +1072,7 @@ EL_BODY = """    {%- comment -%} The new header's basket opens Dawn's side cart 
     {%- comment -%} Side cart extras like Kalles: coupon, "You may also like", terms checkbox (see snippets/cart-drawer) {%- endcomment -%}
     <div class="elk-toast" role="alert" hidden data-elk-toast>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2 1 21h22zm1 15h-2v-2h2zm0-4h-2V9h2z"/></svg>
-      <span>""" + t('You must agree with the terms and conditions of sales to check out.') + """</span>
+      <span>""" + TOAST_T + """</span>
       <button type="button" data-elk-toast-close aria-label="{{ 'accessibility.close' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
     <script>
