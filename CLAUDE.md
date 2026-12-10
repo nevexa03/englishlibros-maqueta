@@ -138,8 +138,13 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   cantidad en píldora + botón amarillo `#FFB100` con la fuente SC_Gum_Kids (`BryndanWriteBook-nGPM.ttf` de Archivos), sin "Comprar ya",
   pestañas "Full Description" / "Additional Information" en banda turquesa `#98D8DB` (acordeón en móvil; `sections/el-product-tabs`,
   el segundo texto sale del metacampo `custom.additonal_information`, con la errata en la clave), sin productos relacionados (Kalles no los
-  tiene). Carrito: 340 px, "SHOPPING CART", foto 120 px, "Subtotal:", nota de impuestos y "CHECK OUT" amarillo. No se copiaron los extras del
-  carrito de Kalles (cupón, "You may also like", casilla de términos). Colecciones, página de carrito y búsqueda siguen Dawn de serie.
+  tiene). Carrito: 340 px, "SHOPPING CART", foto 120 px, papelera en el "−" con 1 unidad, "Subtotal:", nota de impuestos y "CHECK OUT" amarillo.
+  **Extras del carrito de Kalles añadidos** (Pablo, 10 dic 2026; en `snippets/cart-drawer` + script en `EL_BODY` de `theme.liquid`):
+  banda gris con botón de cupón (panel "Add A Coupon"; el código va al pago en el campo oculto `discount` del formulario, comprobado:
+  llega como `discount_code`), "You may also like" (`sections/el-cart-upsell`, recomendaciones de Shopify del último libro añadido,
+  5 con flechas y puntos) y "I agree with the terms and conditions." obligatoria (si no se marca sale la barra "You must agree…").
+  Diferencias a propósito con Kalles: la casilla de términos se ve (en Kalles está oculta) y el botón "Save" del cupón es amarillo
+  (en Kalles es blanco sobre blanco). Colecciones, página de carrito y búsqueda siguen Dawn de serie.
   **No adelantar nada de la fase B**: la tienda por edades nueva, el carrito con barra de envío gratis y las fichas personalizadas son fase B.
   En el tema siguen archivos viejos sin uso (`el-shop-*`, `snippets/el-book.liquid`): no se pueden borrar por API.
 - Formularios = formulario nativo de contacto de Shopify (llegan a `englishlibros@hotmail.com`, el email de la tienda);
