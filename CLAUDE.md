@@ -131,6 +131,15 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   `OnlineStoreThemeJsonTemplate/<plantilla>?theme_id=...`; si se cambia el texto de una plantilla hay que volver a registrarlos.
   Carrito: `cart_type: drawer` (carrito lateral básico de Dawn, sin barra de envío gratis ni productos sugeridos); el icono de la
   cabecera nueva lo abre y su contador se actualiza (script en `EL_BODY` de `theme.liquid`; en las páginas de marca lleva a `/cart`).
+  **Ficha de producto y carrito lateral = copia del aspecto de Kalles** (lo pidió Pablo el 10 dic 2026: que se vean igual que en la web
+  actual, ni mejor ni peor, porque quiere venderle a Conor las fichas personalizadas en la fase B). Todo en `shopify/el-kalles.css`
+  (→ `assets/el-kalles.css`, limitado a `body.elk-product` y `cart-drawer`): Poppins 400/600 (`shopify/fonts/`, OFL), migas en barra gris
+  (`sections/el-product-breadcrumb`), título 23,5 px, precio gris 22 px sin "EUR" (parche en `snippets/price.liquid`), extracto de 50 palabras,
+  cantidad en píldora + botón amarillo `#FFB100` con la fuente SC_Gum_Kids (`BryndanWriteBook-nGPM.ttf` de Archivos), sin "Comprar ya",
+  pestañas "Full Description" / "Additional Information" en banda turquesa `#98D8DB` (acordeón en móvil; `sections/el-product-tabs`,
+  el segundo texto sale del metacampo `custom.additonal_information`, con la errata en la clave), sin productos relacionados (Kalles no los
+  tiene). Carrito: 340 px, "SHOPPING CART", foto 120 px, "Subtotal:", nota de impuestos y "CHECK OUT" amarillo. No se copiaron los extras del
+  carrito de Kalles (cupón, "You may also like", casilla de términos). Colecciones, página de carrito y búsqueda siguen Dawn de serie.
   **No adelantar nada de la fase B**: la tienda por edades nueva, el carrito con barra de envío gratis y las fichas personalizadas son fase B.
   En el tema siguen archivos viejos sin uso (`el-shop-*`, `snippets/el-book.liquid`): no se pueden borrar por API.
 - Formularios = formulario nativo de contacto de Shopify (llegan a `englishlibros@hotmail.com`, el email de la tienda);
