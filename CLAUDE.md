@@ -173,7 +173,13 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   que enviará los correos. Las fotos del correo no llevan caras de niños en primer plano.
   **Decidido por Pablo (10 dic 2026): se activa este correo** (no le gusta el correo de Shopify), así que la frase de Google Sheets
   de la política de privacidad ("Google (Google Sheets, to organise fair requests)") se queda tal cual.
-- Falta: crear las páginas `legal-notice` y `privacy-policy` (necesita OK de Pablo, se publican en la tienda en vivo), probar un envío real
+- **Páginas legales** (10 dic 2026): Pablo creó en el admin "Legal notice" (`legal-notice`, `gid://shopify/Page/169332441389`) y
+  "Privacy policy" (`privacy-policy`, `gid://shopify/Page/169332474157`); se les asignó por API `templateSuffix` `legal-notice` / `privacy-policy`
+  (el selector del admin solo enseña las plantillas de Kalles; en Kalles esas plantillas no existen y usan la de página por defecto).
+  Comprobado en la vista previa, EN y ES, ordenador y móvil: se ven, y los enlaces del pie y de la casilla de consentimiento del formulario de
+  feria (contacto y Book Fair Experience) llevan a ellas. **El texto de las dos páginas está vacío**: se pega en el admin (versión EN de
+  `shopify/legal_pages.json`, con el NIE y la dirección reales escritos allí, nunca en el repo) y la ES con Translate & Adapt.
+- Falta: probar un envío real
   de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
 ## Pendiente
