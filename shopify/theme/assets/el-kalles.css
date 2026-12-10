@@ -125,6 +125,8 @@ cart-drawer .elk-tool { margin: 0 -20px; background: #f5f5f5; text-align: center
 cart-drawer .elk-tool__btn { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; margin: 16px 8px;
   border: 0; border-radius: 50%; background: transparent; color: #000; cursor: pointer;
   box-shadow: 9px 5px 10px 0 #dfe3ea, -5px -5px 10px 0 #faffff; }
+cart-drawer #CartDrawer-CartItems { min-width: 0; width: 100%; }
+cart-drawer .elk-upsell { display: grid; grid-template-columns: minmax(0, 1fr); }
 cart-drawer .elk-upsell__box { margin: 20px 0; border-radius: 5px; overflow: hidden; box-shadow: 0 0 3px 0 rgba(0,0,0,.2); }
 cart-drawer .elk-upsell__title { background: #f5f5f5; padding: 10px; font-size: 15px; font-weight: 600; text-align: center; color: #000; }
 cart-drawer .elk-upsell__view { overflow: hidden; }
