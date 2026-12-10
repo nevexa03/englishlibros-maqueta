@@ -1,0 +1,106 @@
+/* Product page and side cart with the look of Conor's current shop (Kalles 4.2), on top of standard Dawn.
+   Measured on englishlibros.com (10 Dec 2026): Poppins 14px with 1px letter spacing, title 23.5px, grey price 22px,
+   pill quantity box, yellow pill buttons (#FFB100) in the shop's button font, teal tab band (#98D8DB).
+   Copied into the theme as assets/el-kalles.css by shopify/build_theme.py. Phase B replaces all of this. */
+
+/* ---------- product page ---------- */
+.elk-product main { font-family: Poppins, sans-serif; letter-spacing: 1px; color: #000; }
+.elk-wrap { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+.elk-crumb { background: #f6f6f6; padding: 22px 0; font-size: 13px; line-height: 18px; letter-spacing: 1px; }
+.elk-crumb a { color: #222; text-decoration: none; }
+.elk-crumb a:hover { color: #56cfe1; }
+.elk-crumb svg { margin: 0 6px; color: #222; vertical-align: 0; }
+.elk-crumb span { color: #878787; }
+
+@media screen and (min-width: 990px) {
+  .elk-product main .page-width { max-width: 1200px; padding: 0 15px; }
+  .elk-product .product--medium:not(.product--no-media) .product__media-wrapper { max-width: 50%; width: 50%; }
+  .elk-product .product--medium:not(.product--no-media) .product__info-wrapper { max-width: 50%; width: 50%; padding: 0 0 0 30px; }
+}
+.elk-product .product__media-item .media, .elk-product .thumbnail { border: 0; }
+
+.elk-product .product__title { margin-bottom: 0; }
+.elk-product .product__title h1 { font-family: Poppins, sans-serif; font-size: 23.5px; font-weight: 400; line-height: 29px;
+  letter-spacing: normal; color: #222; margin: 0 0 10px; }
+.elk-product .product__info-container > * + * { margin: 0 0 20px; }
+.elk-product .product__info-container .price { font-family: Poppins, sans-serif; letter-spacing: 1px; }
+.elk-product .product__info-container .price--large .price-item { font-size: 22px; line-height: 22px; color: #696969; letter-spacing: 1px; }
+.elk-product .product__tax { display: none; }
+.elk-excerpt { font-size: 14px; line-height: 23.8px; letter-spacing: 1px; color: #000; }
+
+.elk-product .product-form__quantity .quantity__label { display: none; }
+.elk-product .product-form__quantity .quantity { width: 120px; min-height: 40px; height: 40px; border: 1px solid #000; border-radius: 40px; }
+.elk-product .product-form__quantity .quantity::before, .elk-product .product-form__quantity .quantity::after { display: none; }
+.elk-product .product-form__quantity .quantity__button { width: 40px; color: #000; }
+.elk-product .product-form__quantity .quantity__button svg { width: 12px; }
+.elk-product .product-form__quantity .quantity__input { font-family: Poppins, sans-serif; font-size: 16px; color: #000; opacity: 1; }
+
+.elk-product .product-form__submit { background: #ffb100; color: #fff; border: 0; border-radius: 40px; min-height: 40px; height: 40px;
+  padding: 5px 25px; font-family: SC_Gum_Kids, Poppins, sans-serif; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+  box-shadow: none; }
+.elk-product .product-form__submit::before, .elk-product .product-form__submit::after { display: none; }
+.elk-product .product-form__submit:hover { background: #ffb100; color: #fff; }
+.elk-product .product-form__submit[disabled] { opacity: .6; }
+.elk-product .product-form__buttons { max-width: none; }
+@media screen and (min-width: 750px) {
+  .elk-product .product-form__quantity { display: inline-block; vertical-align: top; margin: 0 10px 0 0 !important; }
+  .elk-product .product-form__quantity + div { display: inline-block; vertical-align: top; margin: 0 !important; }
+  .elk-product .product-form__submit { width: auto; min-width: 160px; }
+}
+
+/* description tabs: teal band with pill tabs on computers, grey accordion on phones (as in Kalles) */
+.elk-tabs { margin-top: 60px; background: #98d8db; color: #000; font-family: Poppins, sans-serif; letter-spacing: 1px; }
+.elk-tabs .elk-wrap { padding-top: 50px; padding-bottom: 50px; }
+.elk-tabs__head { display: flex; justify-content: center; flex-wrap: wrap; }
+.elk-tabs__head button { height: 40px; padding: 0 25px; border: 1px solid transparent; border-radius: 60px; background: none; color: #000;
+  font: 400 14px/16.8px Poppins, sans-serif; letter-spacing: 1px; cursor: pointer; }
+.elk-tabs__head button[aria-selected="true"] { border-color: #000; }
+.elk-tab > summary { display: none; }
+.elk-tab__body { padding: 25px 0 0; font-size: 14px; line-height: 23.8px; letter-spacing: 1px; color: #000; }
+.elk-tab__body p { margin: 0 0 18px; }
+.elk-tab__body > :last-child { margin-bottom: 0; }
+@media screen and (max-width: 767px) {
+  .elk-tabs { margin-top: 30px; background: #fff; }
+  .elk-tabs .elk-wrap { padding-top: 0; padding-bottom: 30px; }
+  .elk-tabs__head { display: none; }
+  .elk-tab { margin-bottom: 10px; }
+  .elk-tab > summary { display: flex; align-items: center; justify-content: space-between; height: 44px; padding-left: 10px;
+    background: rgba(0, 0, 0, .08); font-size: 14px; cursor: pointer; list-style: none; }
+  .elk-tab > summary::-webkit-details-marker { display: none; }
+  .elk-tab > summary i { position: relative; width: 44px; height: 44px; background: #000; }
+  .elk-tab > summary i::before, .elk-tab > summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px;
+    background: #fff; transform: translate(-50%, -50%); }
+  .elk-tab > summary i::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .elk-tab[open] > summary i::after { display: none; }
+  .elk-tab__body { padding: 15px 10px 5px; }
+}
+
+/* ---------- side cart ---------- */
+cart-drawer .drawer__inner { width: 340px; padding: 0; font-family: Poppins, sans-serif; letter-spacing: 1px; color: #000; }
+cart-drawer .drawer__header { padding: 15px 20px; border-bottom: 1px solid #ebebeb; }
+cart-drawer .drawer__heading { font-family: Poppins, sans-serif; font-size: 16px; font-weight: 400; letter-spacing: 1px;
+  text-transform: uppercase; color: #222; margin: 0; }
+cart-drawer .drawer__contents { padding: 0 20px; }
+cart-drawer .cart-items thead { display: none; }
+cart-drawer .cart-item { padding: 20px 0; }
+cart-drawer .cart-item__media { width: 120px; }
+cart-drawer .cart-item__name { font-family: Poppins, sans-serif; font-size: 14px; letter-spacing: 1px; color: #000; text-decoration: none; }
+cart-drawer .cart-item__details .product-option, cart-drawer .cart-item__details .price { font-size: 14px; color: #696969; letter-spacing: 1px; }
+cart-drawer .cart-item__totals { display: none; }
+cart-drawer .quantity { width: 120px; min-height: 40px; height: 40px; border: 1px solid #000; border-radius: 60px; }
+cart-drawer .quantity::before, cart-drawer .quantity::after { display: none; }
+cart-drawer .quantity__input { font-family: Poppins, sans-serif; font-size: 16px; }
+cart-drawer .drawer__footer { padding: 20px; border-top: 1px solid #ebebeb; }
+cart-drawer .totals { justify-content: space-between; }
+cart-drawer .totals__total, cart-drawer .totals__total-value { font-family: Poppins, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 1px;
+  text-transform: none; color: #000; }
+cart-drawer .tax-note { margin: 10px 0 20px; font-size: 13px; line-height: 22px; letter-spacing: 1px; text-align: left; color: #000; }
+cart-drawer .cart__ctas { padding-top: 0; }
+cart-drawer #CartDrawer-Checkout { background: #ffb100; color: #fff; border: 0; border-radius: 60px; min-height: 40px; height: 40px;
+  font-family: SC_Gum_Kids, Poppins, sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; box-shadow: none; }
+cart-drawer #CartDrawer-Checkout::before, cart-drawer #CartDrawer-Checkout::after { display: none; }
+cart-drawer .drawer__inner-empty .button { background: #ffb100; color: #fff; border-radius: 60px; font-family: SC_Gum_Kids, Poppins, sans-serif;
+  letter-spacing: 2px; text-transform: uppercase; }
+cart-drawer .drawer__inner-empty .button::before, cart-drawer .drawer__inner-empty .button::after { display: none; }
+@media screen and (max-width: 749px) { cart-drawer .drawer__inner { width: 340px; max-width: 100vw; } }

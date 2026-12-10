@@ -1,0 +1,15 @@
+<nav class="elk-crumb" aria-label="Breadcrumb"><div class="elk-wrap">
+  <a href="{{ routes.root_url }}">{{ 'el.home' | t }}</a><svg viewBox="0 0 24 24" width="9" height="9" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">{{ product.title }}</span>
+</div></nav>
+
+{% schema %}
+{
+  "name": "EL product breadcrumb",
+  "settings": [],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  }
+}
+{% endschema %}

@@ -43,6 +43,13 @@ del PAGES['shop.html']
 EXTRA_TR = {
         "book cover": "portada del libro",
     "Shop by age:": "Comprar por edad:",  # same Spanish as before on the home page
+    # product page and side cart, same wording as Conor's current shop (Kalles)
+    "Full Description": "Descripción completa",
+    "Additional Information": "Información adicional",
+    "Shopping cart": "Carrito de compra",
+    "Subtotal:": "Subtotal:",
+    "Tax included and shipping calculated at checkout": "Impuestos incluidos y gastos de envío calculados al finalizar la compra",
+    "Tax and shipping calculated at checkout": "Impuestos y gastos de envío calculados al finalizar la compra",
     "Basket": "Cesta",
     "items": "artículos",
     "Sorry, something went wrong. Please check the form and try again.":
@@ -379,7 +386,9 @@ DAWN_ALT = {
 """, """        | image_tag:
           alt: el_alt,
 """)],
-    'snippets/cart-drawer.liquid': [('item.image.alt | escape', 'item.image.alt | default: item.product.title | escape')],
+    'snippets/cart-drawer.liquid': [('item.image.alt | escape', 'item.image.alt | default: item.product.title | escape'),
+                                    ('<h2 class="drawer__heading">{{ \'sections.cart.title\' | t }}</h2>', '<h2 class="drawer__heading">' + t('Shopping cart') + '</h2>'),
+                                    ('<h2 class="totals__total">{{ \'sections.cart.estimated_total\' | t }}</h2>', '<h2 class="totals__total">' + t('Subtotal:') + '</h2>')],
     'sections/main-cart-items.liquid': [('item.image.alt | escape', 'item.image.alt | default: item.product.title | escape')],
     'assets/global.js': [("""        if (html.querySelector('.grid__item')) {
           this.classList.add('product-recommendations--loaded');
@@ -746,6 +755,96 @@ LAYOUT = HEAD_LIQUID + NAV_LIQUID + """{%- liquid
 """
 write('layout/el.liquid', LAYOUT.replace('MAIL_JSON', json.dumps(MAIL_URL)))
 
+# ---------------------------------------------------------------- product page and side cart (same look as Kalles)
+# Pablo (10 Dec 2026): the product page and the side cart look like Conor's current shop (Kalles), not redesigned:
+# that is phase B. Standard Dawn main-product + two small sections (breadcrumb, description tabs) + el-kalles.css
+# (Poppins, yellow pill buttons in the shop's own button font, teal tab band). Scoped to the product page (body.elk-product)
+# and to the side cart (cart-drawer).
+src_ = read(os.path.join(OUT, 'snippets', 'cart-drawer.liquid'))
+m_ = re.search(r'(<small class="tax-note caption-large rte">).*?(</small>)', src_, re.S)
+assert m_
+src_ = src_[:m_.start()] + m_.group(1) + "{%- if cart.taxes_included -%}" + t('Tax included and shipping calculated at checkout') + \
+       "{%- else -%}" + t('Tax and shipping calculated at checkout') + "{%- endif -%}" + m_.group(2) + src_[m_.end():]
+write('snippets/cart-drawer.liquid', src_)
+
+CHEVRON = '<svg viewBox="0 0 24 24" width="9" height="9" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg>'
+write('sections/el-product-breadcrumb.liquid', """<nav class="elk-crumb" aria-label="Breadcrumb"><div class="elk-wrap">
+  <a href="{{ routes.root_url }}">""" + t('Home') + "</a>" + CHEVRON + """<span aria-current="page">{{ product.title }}</span>
+</div></nav>
+""" + schema('EL product breadcrumb', {'enabled_on': {'templates': ['product']}}))
+
+write('sections/el-product-tabs.liquid', """{%- liquid
+  assign el_info = product.metafields.custom.additonal_information | metafield_tag
+-%}
+{%- if product.description != blank or el_info != blank -%}
+<div class="elk-tabs" id="ElTabs-{{ section.id }}">
+  <div class="elk-wrap">
+    <div class="elk-tabs__head" role="tablist">
+      {%- if product.description != blank %}<button type="button" role="tab" aria-selected="true" data-tab="desc">""" + t('Full Description') + """</button>{% endif -%}
+      {%- if el_info != blank %}<button type="button" role="tab" aria-selected="{% if product.description == blank %}true{% else %}false{% endif %}" data-tab="info">""" + t('Additional Information') + """</button>{% endif -%}
+    </div>
+    {%- if product.description != blank -%}
+    <details class="elk-tab" data-tab="desc" open>
+      <summary>""" + t('Full Description') + """<i aria-hidden="true"></i></summary>
+      <div class="elk-tab__body rte">{{ product.description }}</div>
+    </details>
+    {%- endif -%}
+    {%- if el_info != blank -%}
+    <details class="elk-tab" data-tab="info"{% if product.description == blank %} open{% endif %}>
+      <summary>""" + t('Additional Information') + """<i aria-hidden="true"></i></summary>
+      <div class="elk-tab__body rte">{{ el_info }}</div>
+    </details>
+    {%- endif -%}
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.getElementById('ElTabs-{{ section.id }}');
+    if (!root) return;
+    const tabs = [...root.querySelectorAll('.elk-tab')];
+    const btns = [...root.querySelectorAll('.elk-tabs__head button')];
+    const mobile = window.matchMedia('(max-width: 767px)');
+    if (mobile.matches) tabs.forEach((d) => d.removeAttribute('open'));
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-selected', x === b));
+      tabs.forEach((d) => d.toggleAttribute('open', d.dataset.tab === b.dataset.tab));
+    }));
+  })();
+</script>
+{%- endif -%}
+""" + schema('EL product tabs', {'enabled_on': {'templates': ['product']}}))
+
+PRODUCT_TEMPLATE = {
+    'sections': {
+        'breadcrumb': {'type': 'el-product-breadcrumb', 'settings': {}},
+        'main': {
+            'type': 'main-product',
+            'blocks': {
+                'title': {'type': 'title', 'settings': {}},
+                'price': {'type': 'price', 'settings': {}},
+                'excerpt': {'type': 'custom_liquid', 'settings': {'custom_liquid':
+                    "{%- if product.description != blank -%}<div class=\"elk-excerpt\">{{ product.description | strip_html | truncatewords: 50, '…' }}</div>{%- endif -%}"}},
+                'variant_picker': {'type': 'variant_picker', 'settings': {'picker_type': 'button', 'swatch_shape': 'circle'}},
+                'quantity_selector': {'type': 'quantity_selector', 'settings': {}},
+                'buy_buttons': {'type': 'buy_buttons', 'settings': {'show_dynamic_checkout': False, 'show_gift_card_recipient': False,
+                                                                     'show_physical_stores': False}},
+            },
+            'block_order': ['title', 'price', 'excerpt', 'variant_picker', 'quantity_selector', 'buy_buttons'],
+            'settings': {'enable_sticky_info': True, 'color_scheme': 'scheme-1', 'media_size': 'medium', 'constrain_to_viewport': True,
+                         'media_fit': 'contain', 'gallery_layout': 'thumbnail', 'mobile_thumbnails': 'show', 'media_position': 'left',
+                         'image_zoom': 'lightbox', 'hide_variants': True, 'enable_video_looping': False, 'padding_top': 28, 'padding_bottom': 0},
+        },
+        'tabs': {'type': 'el-product-tabs', 'settings': {}},
+        'disclosures': {'type': 'disclosures', 'settings': {'padding_top': 36, 'padding_bottom': 0}},
+    },
+    'order': ['breadcrumb', 'main', 'tabs', 'disclosures'],
+}
+write('templates/product.json', json.dumps(PRODUCT_TEMPLATE, ensure_ascii=False, indent=2))
+
+for w_ in ('400', '600'):
+    shutil.copyfile(os.path.join(ROOT, 'shopify', 'fonts', f'poppins-{w_}-latin.woff2'), os.path.join(OUT, 'assets', f'el-poppins-{w_}-latin.woff2'))
+write('assets/el-kalles.css', read(os.path.join(ROOT, 'shopify', 'el-kalles.css')))
+
 # ---------------------------------------------------------------- locales (merged into Dawn's files on upload)
 key('WA_TEXT')
 EN['el.og_image_alt'] = 'English Libros: English book fairs for international and bilingual schools in Spain and Portugal'
@@ -858,6 +957,9 @@ EL_HEAD = """    {%- comment -%} English Libros: new header/footer and brand fon
     <script>window.EL_F={{ el_f | json }};window.EL_R={{ el_r | json }};</script>
     {%- unless settings.favicon %}<link rel="icon" type="image/png" href="{{ el_f }}favicon.png"><link rel="apple-touch-icon" href="{{ el_f }}apple-touch-icon.png">{% endunless %}
     {% render 'el-schema' %}
+    {%- comment -%} Product page and side cart with the look of the current shop (Kalles): fonts and styles {%- endcomment -%}
+    <style>@font-face{font-family:"Poppins";src:url({{ 'el-poppins-400-latin.woff2' | asset_url }}) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Poppins";src:url({{ 'el-poppins-600-latin.woff2' | asset_url }}) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:"SC_Gum_Kids";src:url({{ 'BryndanWriteBook-nGPM.ttf' | file_url }}) format("truetype");font-display:swap}</style>
+    {{ 'el-kalles.css' | asset_url | stylesheet_tag }}
     <style>product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(95.5vw + 248px)}@media (min-width:750px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(100vw + 186px)}}@media (min-width:990px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:min(25vw + 186px,470px)}}</style>
 """
 EL_BODY = """    {%- comment -%} The new header's basket opens Dawn's side cart (like Kalles) and shows the number of items {%- endcomment -%}
@@ -890,6 +992,9 @@ EL_BODY = """    {%- comment -%} The new header's basket opens Dawn's side cart 
 """
 assert theme.count('  </head>') == 1 and theme.count('  </body>') == 1
 theme = theme.replace('  </head>', EL_HEAD + '  </head>').replace('  </body>', EL_BODY + '  </body>')
+_b = '<body class="gradient'
+assert theme.count(_b) == 1
+theme = theme.replace(_b, _b + "{% if template.name == 'product' %} elk-product{% endif %}")
 write('layout/theme.liquid', theme)
 
 # ---------------------------------------------------------------- legal page bodies (created as Shopify pages)

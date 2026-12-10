@@ -1,0 +1,51 @@
+{%- liquid
+  assign el_info = product.metafields.custom.additonal_information | metafield_tag
+-%}
+{%- if product.description != blank or el_info != blank -%}
+<div class="elk-tabs" id="ElTabs-{{ section.id }}">
+  <div class="elk-wrap">
+    <div class="elk-tabs__head" role="tablist">
+      {%- if product.description != blank %}<button type="button" role="tab" aria-selected="true" data-tab="desc">{{ 'el.full_description' | t }}</button>{% endif -%}
+      {%- if el_info != blank %}<button type="button" role="tab" aria-selected="{% if product.description == blank %}true{% else %}false{% endif %}" data-tab="info">{{ 'el.additional_information' | t }}</button>{% endif -%}
+    </div>
+    {%- if product.description != blank -%}
+    <details class="elk-tab" data-tab="desc" open>
+      <summary>{{ 'el.full_description' | t }}<i aria-hidden="true"></i></summary>
+      <div class="elk-tab__body rte">{{ product.description }}</div>
+    </details>
+    {%- endif -%}
+    {%- if el_info != blank -%}
+    <details class="elk-tab" data-tab="info"{% if product.description == blank %} open{% endif %}>
+      <summary>{{ 'el.additional_information' | t }}<i aria-hidden="true"></i></summary>
+      <div class="elk-tab__body rte">{{ el_info }}</div>
+    </details>
+    {%- endif -%}
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.getElementById('ElTabs-{{ section.id }}');
+    if (!root) return;
+    const tabs = [...root.querySelectorAll('.elk-tab')];
+    const btns = [...root.querySelectorAll('.elk-tabs__head button')];
+    const mobile = window.matchMedia('(max-width: 767px)');
+    if (mobile.matches) tabs.forEach((d) => d.removeAttribute('open'));
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-selected', x === b));
+      tabs.forEach((d) => d.toggleAttribute('open', d.dataset.tab === b.dataset.tab));
+    }));
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL product tabs",
+  "settings": [],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  }
+}
+{% endschema %}

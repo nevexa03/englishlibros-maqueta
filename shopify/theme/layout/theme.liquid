@@ -332,10 +332,13 @@
     <script>window.EL_F={{ el_f | json }};window.EL_R={{ el_r | json }};</script>
     {%- unless settings.favicon %}<link rel="icon" type="image/png" href="{{ el_f }}favicon.png"><link rel="apple-touch-icon" href="{{ el_f }}apple-touch-icon.png">{% endunless %}
     {% render 'el-schema' %}
+    {%- comment -%} Product page and side cart with the look of the current shop (Kalles): fonts and styles {%- endcomment -%}
+    <style>@font-face{font-family:"Poppins";src:url({{ 'el-poppins-400-latin.woff2' | asset_url }}) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Poppins";src:url({{ 'el-poppins-600-latin.woff2' | asset_url }}) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:"SC_Gum_Kids";src:url({{ 'BryndanWriteBook-nGPM.ttf' | file_url }}) format("truetype");font-display:swap}</style>
+    {{ 'el-kalles.css' | asset_url | stylesheet_tag }}
     <style>product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(95.5vw + 248px)}@media (min-width:750px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(100vw + 186px)}}@media (min-width:990px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:min(25vw + 186px,470px)}}</style>
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient{% if template.name == 'product' %} elk-product{% endif %}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
