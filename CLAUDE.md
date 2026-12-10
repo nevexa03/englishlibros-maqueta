@@ -119,10 +119,20 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   cambiar la maqueta o el generador). Cada `<section>` de una página es una sección de Shopify; los textos con traducción en
   `src/i18n_es.py` (+ `EXTRA_TR` del generador) van a `locales/en.default.json` / `es.json` (claves `el.*`, fusionadas con las de Dawn
   desde `shopify/dawn-base/`, copia exacta de Dawn 16.2.0). Fotos, logos y vídeos = Archivos de Shopify con el mismo nombre (`?width=` para tamaños).
-- Páginas de marca con layout propio `layout/el.liquid` (CSS/JS de la maqueta: `el.css`, `el.js`/`el.es.js`); tienda (colecciones,
-  producto, carrito, búsqueda) con Dawn + cabecera/pie nuevos (`el-chrome.css`, mismos estilos limitados a `.el-chrome`).
-  Plantillas: index, page.book-fair-experience, page.where-you-can-find-us (handle `where-can-you-find-us`), page.testimonials,
-  page.about-us, page.contact, page.shop (cuadrícula real de libros), page.legal-notice, page.privacy-policy.
+- Páginas de marca con layout propio `layout/el.liquid` (CSS/JS de la maqueta: `el.css`, `el.js`/`el.es.js`): index,
+  page.book-fair-experience, page.where-you-can-find-us (handle `where-can-you-find-us`), page.testimonials, page.about-us,
+  page.contact, page.legal-notice, page.privacy-policy.
+- **La tienda replica la de Kalles (decidido por Pablo el 10 dic 2026)**: colecciones, fichas de producto, carrito y búsqueda son
+  **Dawn de serie** (ajustes del preset "Dawn" sin colores ni fuentes de marca) con la cabecera y el pie nuevos (`el-chrome.css`,
+  estilos limitados a `.el-chrome`). `/pages/shop` (`page.shop.json`) y los hubs `collection.shop-by-age` / `collection.shop-by-category`
+  tienen el mismo contenido y orden que en Kalles, con secciones normales de Dawn (`SHOP_TEMPLATES` del generador): banner, título,
+  "Choose How To Shop!" (3 círculos de Archivos), Best Sellers y What's New (los dos muestran `all-products`, como en Kalles: no hay
+  colección de más vendidos). Sus textos en ES (`shopify/shop_es.json`) se registran con `translationsRegister` sobre
+  `OnlineStoreThemeJsonTemplate/<plantilla>?theme_id=...`; si se cambia el texto de una plantilla hay que volver a registrarlos.
+  Carrito: `cart_type: drawer` (carrito lateral básico de Dawn, sin barra de envío gratis ni productos sugeridos); el icono de la
+  cabecera nueva lo abre y su contador se actualiza (script en `EL_BODY` de `theme.liquid`; en las páginas de marca lleva a `/cart`).
+  **No adelantar nada de la fase B**: la tienda por edades nueva, el carrito con barra de envío gratis y las fichas personalizadas son fase B.
+  En el tema siguen archivos viejos sin uso (`el-shop-*`, `snippets/el-book.liquid`): no se pueden borrar por API.
 - Formularios = formulario nativo de contacto de Shopify (llegan a `englishlibros@hotmail.com`, el email de la tienda);
   `EMAIL` del generador = email que se ve en la web (cambiar a bookfairs@ cuando funcione). Best sellers, portadas del hero y buscador de libros usan productos reales.
 - **Subir cambios**: generar → commit y push a main → `themeFilesUpsert` con body `URL` =
@@ -134,7 +144,7 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   logos "X logo"/"Logo de X"; el generador pone width/height a todas las imágenes (`img{height:auto}` en el.css), logos de colegios a
   `?width=200`, logo con srcset, portadas con srcset, alt de reserva = título del libro en las fotos de producto de Dawn (6 archivos de
   Dawn copiados en `shopify/dawn-base/` y parcheados en `DAWN_ALT`), og:image con alt/tamaño, JSON-LD Organization + WebSite (`el-schema`),
-  favicon en las páginas de tienda y h2 "All books" en la tienda. Los alt de las fotos de producto en la propia tienda siguen vacíos
+  favicon en las páginas de tienda. Los alt de las fotos de producto en la propia tienda siguen vacíos
   (escribirlos es tocar datos de la tienda: solo con OK de Pablo). Lighthouse tras el cambio: inicio móvil 86, ordenador 97, producto móvil 75.
 - **10 dic 2026**: (1) fichas de producto sin salto al cargar las recomendaciones: `theme.liquid` reserva su altura (medida a 360–1920 px)
   y `global.js` de Dawn (copia exacta en `dawn-base/`, parcheada en `DAWN_ALT`) añade `product-recommendations--empty` si no hay
