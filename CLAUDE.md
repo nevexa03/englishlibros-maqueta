@@ -177,8 +177,10 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   "Privacy policy" (`privacy-policy`, `gid://shopify/Page/169332474157`); se les asignó por API `templateSuffix` `legal-notice` / `privacy-policy`
   (el selector del admin solo enseña las plantillas de Kalles; en Kalles esas plantillas no existen y usan la de página por defecto).
   Comprobado en la vista previa, EN y ES, ordenador y móvil: se ven, y los enlaces del pie y de la casilla de consentimiento del formulario de
-  feria (contacto y Book Fair Experience) llevan a ellas. **El texto de las dos páginas está vacío**: se pega en el admin (versión EN de
-  `shopify/legal_pages.json`, con el NIE y la dirección reales escritos allí, nunca en el repo) y la ES con Translate & Adapt.
+  feria (contacto y Book Fair Experience) llevan a ellas. Texto subido por API (10 dic, OK de Pablo): EN como contenido de la página y ES
+  registrado con `translationsRegister` (title + body_html; el handle no se traduce), ambos de `shopify/legal_pages.json`.
+  **Falta que Pablo cambie en el admin** "(shown on the live website)" (NIE y domicilio; en la política solo el NIE) por los datos reales,
+  y lo mismo en la traducción ES con Translate & Adapt ("(se muestra en la web definitiva)"). Nunca en el repo.
 - Falta: probar un envío real
   de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
