@@ -157,6 +157,8 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   Vistas previas: `node shopify/email/preview.js <carpeta>`. Se activa poniendo la URL del despliegue (web app, termina en /exec)
   en `MAIL_URL` de `build_theme.py` y volviendo a generar/subir `layout/el.liquid`. Falta que Pablo lo despliegue en la cuenta de Google
   que enviará los correos. Las fotos del correo no llevan caras de niños en primer plano.
+  **Decidido por Pablo (10 dic 2026): se activa este correo** (no le gusta el correo de Shopify), así que la frase de Google Sheets
+  de la política de privacidad ("Google (Google Sheets, to organise fair requests)") se queda tal cual.
 - Falta: crear las páginas `legal-notice` y `privacy-policy` (necesita OK de Pablo, se publican en la tienda en vivo), probar un envío real
   de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
