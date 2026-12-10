@@ -501,8 +501,10 @@
           const p = drawer.querySelector('[data-elk-coupon]');
           if (!p) return;
           p.classList.toggle('is-open', open);
-          if (open) setTimeout(() => { const i = p.querySelector('input'); if (i) i.focus(); }, 250);
-          else { const b = drawer.querySelector('[data-elk-coupon-open]'); if (b) b.focus(); }
+          if (open) setTimeout(() => { const i = p.querySelector('input'); if (i) i.focus({ preventScroll: true }); }, 250);
+          else { const b = drawer.querySelector('[data-elk-coupon-open]'); if (b) b.focus({ preventScroll: true }); }
+          const inner = drawer.querySelector('.drawer__inner');
+          if (inner) inner.scrollTop = 0;
         };
         const save = () => {
           const inp = drawer.querySelector('#CartDrawer-Coupon');

@@ -150,7 +150,7 @@ cart-drawer .elk-dot.is-on { background: #000; border-color: #ccc; }
 cart-drawer .elk-agree { margin: 0 0 15px; font-size: 13px; line-height: 22px; letter-spacing: 1px; color: #000; display: flex; gap: 8px; align-items: flex-start; }
 cart-drawer .elk-agree input { margin: 5px 0 0; width: 13px; height: 13px; flex: 0 0 13px; accent-color: #000; cursor: pointer; }
 cart-drawer .elk-agree label { cursor: pointer; }
-cart-drawer .drawer__inner { position: relative; overflow: hidden; }
+cart-drawer .drawer__inner { position: relative; overflow: hidden; overflow: clip; }
 cart-drawer .elk-coupon { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; padding: 20px; background: #fff; max-height: 100%; overflow: auto;
   border-top: 1px solid #e6e6e6; box-shadow: 0 0 10px 0 #e6e6e6; transform: translateY(104%); visibility: hidden;
   transition: transform .25s ease-in-out, visibility 0s .25s; font-size: 14px; letter-spacing: 1px; color: #000; }
