@@ -136,6 +136,11 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   Dawn copiados en `shopify/dawn-base/` y parcheados en `DAWN_ALT`), og:image con alt/tamaño, JSON-LD Organization + WebSite (`el-schema`),
   favicon en las páginas de tienda y h2 "All books" en la tienda. Los alt de las fotos de producto en la propia tienda siguen vacíos
   (escribirlos es tocar datos de la tienda: solo con OK de Pablo). Lighthouse tras el cambio: inicio móvil 86, ordenador 97, producto móvil 75.
+- **10 dic 2026**: (1) fichas de producto sin salto al cargar las recomendaciones: `theme.liquid` reserva su altura (medida a 360–1920 px)
+  y `global.js` de Dawn (copia exacta en `dawn-base/`, parcheada en `DAWN_ALT`) añade `product-recommendations--empty` si no hay
+  ninguna, para no dejar hueco; al bajar de golpe en ordenador el CLS pasa de 0,236 a 0,003. (2) JSON-LD FAQPage en Book Fair Experience
+  con las 9 preguntas desde las claves de idioma (EN/ES; `t` devuelve `&#39;`, por eso el `replace` antes de `json`). (3) Portadas del
+  hero con srcset 240/420. Las descripciones de colecciones no se tocan sin OK de Pablo (dato de la tienda en vivo).
 - **Correo de confirmación con diseño** (lo pidió Pablo el 9 dic 2026): `shopify/email/english-libros-emails.gs` (Google Apps Script):
   a quien rellena un formulario le llega un email con los colores y textos de la marca, con todas sus respuestas (feria / pedido /
   otra consulta, EN o ES); también guarda una fila en Google Sheets y, si `TEAM_EMAIL` tiene valor, manda una copia al equipo.
