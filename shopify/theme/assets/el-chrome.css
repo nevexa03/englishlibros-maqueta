@@ -1079,11 +1079,6 @@
 .el-chrome .dots button[aria-current="true"]::before{width:30px;background:var(--ink)}
 @media (min-width:641px){.el-chrome .bento .b4{display:flex;flex-direction:column;justify-content:center}}
 .el-chrome .rebook-num{background:var(--teal-ink)}
-.el-chrome .el-grid-title{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
-.el-chrome .el-pages{display:flex;justify-content:center;gap:14px;margin-top:40px}
-.el-chrome .book-grid--all{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:1000px){.el-chrome .book-grid--all{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.el-chrome .book-grid--all{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .el-chrome .form-err{grid-column:1/-1;background:#FFE3EC;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700}
 .el-chrome .cart-count[hidden]{display:none}
 .el-chrome .shopify-section{display:block}

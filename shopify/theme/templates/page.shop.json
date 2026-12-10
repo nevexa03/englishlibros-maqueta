@@ -1,31 +1,125 @@
 {
-  "layout": "el",
   "sections": {
-    "page_hero": {
-      "type": "el-shop-page-hero",
-      "settings": {}
-    },
-    "all_books": {
-      "type": "el-shop-all-books",
+    "banner": {
+      "type": "image-banner",
       "settings": {
-        "age_collections": [
-          "0-3-years",
-          "3-5-years",
-          "5-7-years",
-          "7-11-years",
-          "11-13-years",
-          "13-years"
-        ]
+        "image": "shopify://shop_images/Shop_Header.png",
+        "image_height": "adapt",
+        "show_text_box": false,
+        "show_text_below": false,
+        "stack_images_on_mobile": false
       }
     },
-    "cta_band": {
-      "type": "el-shop-cta-band",
-      "settings": {}
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 20
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Can’t wait for the next book fair?",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Browse our online shop for a wide selection of English children’s books!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ]
+    },
+    "choose": {
+      "type": "multicolumn",
+      "settings": {
+        "title": "Choose How To Shop!",
+        "heading_size": "h2",
+        "image_width": "half",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1"
+      },
+      "blocks": {
+        "age": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Shop_by_Age_Logo.png",
+            "title": "",
+            "text": "",
+            "link_label": "Shop by Age",
+            "link": "shopify://collections/shop-by-age"
+          }
+        },
+        "category": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Shop_by_Category_Logo.png",
+            "title": "",
+            "text": "",
+            "link_label": "Shop by Category",
+            "link": "shopify://collections/shop-by-category"
+          }
+        },
+        "all": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Shop_All_Logo.png",
+            "title": "",
+            "text": "",
+            "link_label": "Shop All",
+            "link": "shopify://collections/all-products"
+          }
+        }
+      },
+      "block_order": [
+        "age",
+        "category",
+        "all"
+      ]
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all-products",
+        "products_to_show": 25,
+        "title": "Best Sellers",
+        "heading_size": "h2",
+        "columns_desktop": 5,
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "columns_mobile": "2"
+      }
+    },
+    "whats_new": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all-products",
+        "products_to_show": 25,
+        "title": "What’s New",
+        "heading_size": "h2",
+        "columns_desktop": 5,
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "columns_mobile": "2"
+      }
     }
   },
   "order": [
-    "page_hero",
-    "all_books",
-    "cta_band"
+    "banner",
+    "intro",
+    "choose",
+    "best_sellers",
+    "whats_new"
   ]
 }

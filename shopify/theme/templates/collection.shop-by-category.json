@@ -1,0 +1,185 @@
+{
+  "sections": {
+    "banner": {
+      "type": "image-banner",
+      "settings": {
+        "image": "shopify://shop_images/Shop_By_Category_Header.png",
+        "image_height": "adapt",
+        "show_text_box": false,
+        "show_text_below": false,
+        "stack_images_on_mobile": false
+      }
+    },
+    "list_1": {
+      "type": "collection-list",
+      "settings": {
+        "title": "",
+        "columns_desktop": 6,
+        "columns_mobile": "2",
+        "image_ratio": "square"
+      },
+      "blocks": {
+        "c0": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "activity-books"
+          }
+        },
+        "c1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "interactive-books"
+          }
+        },
+        "c2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "adventure"
+          }
+        },
+        "c3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "mystery"
+          }
+        },
+        "c4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "animals-and-nature"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "list_2": {
+      "type": "collection-list",
+      "settings": {
+        "title": "",
+        "columns_desktop": 6,
+        "columns_mobile": "2",
+        "image_ratio": "square"
+      },
+      "blocks": {
+        "c0": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "science-fiction"
+          }
+        },
+        "c1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "fiction"
+          }
+        },
+        "c2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "fantasy"
+          }
+        },
+        "c3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "science-technology"
+          }
+        },
+        "c4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "christmas-books"
+          }
+        },
+        "c5": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "picture-books"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ]
+    },
+    "list_3": {
+      "type": "collection-list",
+      "settings": {
+        "title": "",
+        "columns_desktop": 6,
+        "columns_mobile": "2",
+        "image_ratio": "square"
+      },
+      "blocks": {
+        "c0": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "emotions"
+          }
+        },
+        "c1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "history"
+          }
+        },
+        "c2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "history-13"
+          }
+        },
+        "c3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "princesses"
+          }
+        },
+        "c4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "vehicles-and-construction"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "recommended": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all-products",
+        "products_to_show": 25,
+        "title": "Recommended For You",
+        "heading_size": "h2",
+        "columns_desktop": 5,
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "columns_mobile": "2"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "list_1",
+    "list_2",
+    "list_3",
+    "recommended"
+  ]
+}

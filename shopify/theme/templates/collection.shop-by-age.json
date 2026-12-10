@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "banner": {
+      "type": "image-banner",
+      "settings": {
+        "image": "shopify://shop_images/Shop_By_Age_Header.png",
+        "image_height": "adapt",
+        "show_text_box": false,
+        "show_text_below": false,
+        "stack_images_on_mobile": false
+      }
+    },
+    "ages": {
+      "type": "collection-list",
+      "settings": {
+        "title": "",
+        "columns_desktop": 6,
+        "columns_mobile": "2",
+        "image_ratio": "square"
+      },
+      "blocks": {
+        "c0": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "0-3-years"
+          }
+        },
+        "c1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "3-5-years"
+          }
+        },
+        "c2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "5-7-years"
+          }
+        },
+        "c3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "7-11-years"
+          }
+        },
+        "c4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "11-13-years"
+          }
+        },
+        "c5": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "13-years"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ]
+    },
+    "recommended": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all-products",
+        "products_to_show": 25,
+        "title": "Recommended For You",
+        "heading_size": "h2",
+        "columns_desktop": 5,
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "columns_mobile": "2"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "ages",
+    "recommended"
+  ]
+}

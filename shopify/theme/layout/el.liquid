@@ -64,9 +64,6 @@
     when 'contact'
       assign EL_TITLE = 'el_meta.contact_us_english_libros' | t
       assign EL_DESC = 'el_meta.contact_english_libros_to_book_a_fair_or_ask' | t
-    when 'shop'
-      assign EL_TITLE = 'el_meta.shop_english_libros' | t
-      assign EL_DESC = 'el_meta.the_english_libros_online_shop_for_english_c' | t
     when 'legal-notice'
       assign EL_TITLE = 'el_meta.legal_notice_english_libros' | t
       assign EL_DESC = 'el_meta.legal_notice_of_the_english_libros_website' | t
@@ -108,7 +105,7 @@
 {{ 'el.css' | asset_url | stylesheet_tag }}
 {% render 'el-schema' %}
 <script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};window.EL_MAIL="";</script>
-{%- if template.name == 'index' or page.handle == 'shop' %}{% render 'el-products-json' %}{% endif %}
+{%- if template.name == 'index' %}{% render 'el-products-json' %}{% endif %}
 {{ content_for_header }}
 </head>
 <body class="page-{{ EL_NAV }}">

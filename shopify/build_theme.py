@@ -35,21 +35,14 @@ PAGES = {
     'privacy-policy.html': ('page.privacy-policy', 'privacy-policy', 'Privacy'),
 }
 LINK = {fn: ('/' if h is None else '/pages/' + h) for fn, (_, h, _l) in PAGES.items()}
+# The shop page (/pages/shop) is not built from the mockup: it keeps the content of Conor's current shop page,
+# made of standard Dawn sections (SHOP_TEMPLATES below). Phase B (the new shop) will replace it.
+del PAGES['shop.html']
 
 # Texts that only exist in the Shopify version (not in the mockup)
 EXTRA_TR = {
-    "English books for every age.": "Libros en inglés para todas las edades.",
-    "Picture books, early readers, fiction and non-fiction, chosen by the team behind our school book fairs and delivered to your door.":
-        "Álbumes ilustrados, primeros lectores, ficción y no ficción, elegidos por el equipo de nuestras ferias escolares y enviados a tu casa.",
-    "All books": "Todos los libros",
-    "Shop by age:": "Comprar por edad:",
-    "View book →": "Ver libro →",
-    "book cover": "portada del libro",
-    "Sold out": "Agotado",
-    "Ages {{ lo }}–{{ hi }}": "{{ lo }}–{{ hi }} años",
-    "Ages {{ lo }}+": "{{ lo }}+ años",
-    "Previous page": "Página anterior",
-    "Next page": "Página siguiente",
+        "book cover": "portada del libro",
+    "Shop by age:": "Comprar por edad:",  # same Spanish as before on the home page
     "Basket": "Cesta",
     "items": "artículos",
     "Sorry, something went wrong. Please check the form and try again.":
@@ -325,66 +318,7 @@ def overrides(fn, html):
     # notes that only make sense in the mockup
     html = re.sub(r'\s*<p style="font-size:13px;color:var\(--ink-2\)">\(Maqueta:.*?</p>', '', html)
     html = HERO_COVERS.sub(lambda m: "{%- assign p = all_products['" + m.group(1) + "'] -%}{%- if p.featured_image -%}<img src=\"{{ p.featured_image | image_url: width: 420 }}\" srcset=\"{{ p.featured_image | image_url: width: 240 }} 240w, {{ p.featured_image | image_url: width: 420 }} 420w\" sizes=\"(max-width: 700px) 130px, 190px\" alt=\"{{ p.title | escape }} " + t('book cover') + "\">{%- endif -%}", html)
-    if fn == 'shop.html':
-        html = re.sub(r'<section class="section shop-preview">.*?</section>', '{{> el-shop-grid}}', html, flags=re.S)
-        html = html.replace('<h1>Your shop, just as it is.</h1>', '<h1>English books for every age.</h1>')
-        html = re.sub(r'<p class="lead">The online shop stays exactly.*?</p>',
-                      '<p class="lead">Picture books, early readers, fiction and non-fiction, chosen by the team behind our school book fairs and delivered to your door.</p>', html, flags=re.S)
-        html = html.replace('{{> el-shop-grid}}', '<section class="section" id="all-books">{{> el-shop-grid}}</section>')
     return html
-
-SHOP_GRID = """<div class="wrap">
-    {%- paginate collections.all.products by 48 -%}
-    <h2 class="el-grid-title">""" + t('All books') + """</h2>
-    <div class="age-row" style="margin:0 0 28px">
-      <b>""" + t('Shop by age:') + """</b>
-      {%- for c in section.settings.age_collections -%}<a class="chip" href="{{ c.url }}">{{ c.title | remove: ' years' | replace: ' - ', '–' }}</a>{%- endfor -%}
-    </div>
-    <div class="book-grid book-grid--all">
-      {%- for p in collections.all.products -%}{% render 'el-book', p: p, i: forloop.index0 %}{%- endfor -%}
-    </div>
-    {%- if paginate.pages > 1 -%}
-    <nav class="el-pages" aria-label="Pagination">
-      {%- if paginate.previous %}<a class="btn ghost" href="{{ paginate.previous.url }}">← """ + t('Previous page') + """</a>{% endif -%}
-      {%- if paginate.next %}<a class="btn ghost" href="{{ paginate.next.url }}">""" + t('Next page') + """ →</a>{% endif -%}
-    </nav>
-    {%- endif -%}
-    {%- endpaginate -%}
-  </div>"""
-
-BOOK_CARD = """{%- comment -%} One book card, same design as the best sellers of the mockup. {%- endcomment -%}
-{%- liquid
-  assign ages = '0 - 3 years|3 - 5 years|5 - 7 years|7 - 11 years|11 - 13 years|13+ years' | split: '|'
-  assign los = '0,3,5,7,11,13' | split: ','
-  assign his = '3,5,7,11,13,13+' | split: ','
-  assign lo = nil
-  assign hi = nil
-  for a in ages
-    if p.tags contains a
-      if lo == nil
-        assign lo = los[forloop.index0]
-      endif
-      assign hi = his[forloop.index0]
-    endif
-  endfor
-  assign bgs = '#FFF3CC,#DDF5F6,#ECE6FA,#FFE3EC' | split: ','
-  assign bi = i | modulo: 4
-  assign img2 = p.images[1] | default: p.featured_image
--%}
-<a class="book rv" href="{{ p.url }}" style="transition-delay:{{ i | modulo: 4 | times: 80 }}ms">
-  <div class="cover" style="--bgc:{{ bgs[bi] }}">
-    {%- if lo -%}<span class="age">{% if hi == '13+' %}""" + "{{ '%s' | t: lo: lo }}" % key('Ages {{ lo }}+') + """{% else %}""" + "{{ '%s' | t: lo: lo, hi: hi }}" % key('Ages {{ lo }}–{{ hi }}') + """{% endif %}</span>{%- endif -%}
-    {%- unless p.available %}<span class="badge">""" + t('Sold out') + """</span>{% endunless -%}
-    <div class="inner">
-      {%- if img2 -%}<img class="page" src="{{ img2 | image_url: width: 300 }}" srcset="{{ img2 | image_url: width: 200 }} 200w, {{ img2 | image_url: width: 300 }} 300w, {{ img2 | image_url: width: 500 }} 500w" sizes="(max-width: 700px) 40vw, (max-width: 1000px) 26vw, 220px" alt="" loading="lazy">{%- endif -%}
-      {%- if p.featured_image -%}<img class="front" src="{{ p.featured_image | image_url: width: 300 }}" srcset="{{ p.featured_image | image_url: width: 200 }} 200w, {{ p.featured_image | image_url: width: 300 }} 300w, {{ p.featured_image | image_url: width: 500 }} 500w" sizes="(max-width: 700px) 40vw, (max-width: 1000px) 26vw, 220px" alt="{{ p.featured_image.alt | default: p.title | escape }} """ + t('book cover') + """" loading="lazy">{%- endif -%}
-      <span class="spine"></span>
-    </div>
-  </div>
-  <h3>{{ p.title }}</h3>
-  <div class="meta"><span class="price">{{ p.price | money }}</span><span class="view">""" + t('View book →') + """</span></div>
-</a>
-"""
 
 PRODUCTS_JSON = """{%- comment -%} Shop products for the best sellers and the book finder (site JS reads window.EL_P). {%- endcomment -%}
 <script>window.EL_P={
@@ -505,10 +439,7 @@ for fn in PAGES:
         chunks[1] = re.sub(r'(<div class="wrap legal">).*(</div>\s*</section>)$', r'\1{{ page.content }}\2', chunks[1], flags=re.S)
     page_chunks[fn] = []
     for ch in chunks:
-        if '{{> el-shop-grid}}' in ch:
-            liq = ch.replace('{{> el-shop-grid}}', SHOP_GRID)
-        else:
-            liq = liquify(ch, meta)
+        liq = liquify(ch, meta)
         if fn == 'book-fair-experience.html' and sec_name(ch) == 'faq':
             liq += faq_schema(ch)
         h = hashlib.md5(liq.encode()).hexdigest()
@@ -530,17 +461,12 @@ for fn, items in page_chunks.items():
                 stype = f'{base_}-{n_}'; n_ += 1
             done[h] = stype
             title = (name.replace('-', ' ').capitalize() if shared else f'{label} · {name.replace("-", " ")}')
-            extra = None
-            if '{{> el-shop-grid}}' in liq or 'collections.all.products' in liq:
-                extra = {'settings': [{'type': 'collection_list', 'id': 'age_collections', 'label': 'Age collections', 'limit': 8}]}
-            write(f'sections/{stype}.liquid', HEAD_LIQUID + liq.strip() + '\n' + schema(title, extra))
+            write(f'sections/{stype}.liquid', HEAD_LIQUID + liq.strip() + '\n' + schema(title))
         sid = name.replace('-', '_')
         sid0, n_ = sid, 2
         while sid in secs:
             sid = f'{sid0}_{n_}'; n_ += 1
         secs[sid] = {'type': done[h], 'settings': {}}
-        if 'age_collections' in read(os.path.join(OUT, 'sections', done[h] + '.liquid')):
-            secs[sid]['settings'] = {'age_collections': ['0-3-years', '3-5-years', '5-7-years', '7-11-years', '11-13-years', '13-years']}
         order.append(sid)
     templates[tpl] = {'layout': 'el', 'sections': secs, 'order': order}
 for tpl, data in templates.items():
@@ -563,12 +489,17 @@ bot = read(S('partials', 'bottom.html'))
 bot = bot[bot.index('<footer>'):bot.index('{{extra-scripts}}')]
 bot = bot.replace('© 2026 English Libros.', "© {{ 'now' | date: '%Y' }} English Libros.")
 bot = liquify(bot, {})
+# without the old all-books grid on /pages/shop, the footer's shop links go to the shop's own collections
+for a_, z_ in (('<a class="lean" href="{{ R }}/pages/shop"', '<a class="lean" href="{{ R }}/collections/all-products"'),
+               ('<li><a href="{{ R }}/pages/shop">' + t('All books'), '<li><a href="{{ R }}/collections/all-products">' + t('All books')),
+               ('<li><a href="{{ R }}/pages/shop">' + t('Shop by age'), '<li><a href="{{ R }}/collections/shop-by-age">' + t('Shop by age'))):
+    assert bot.count(a_) == 1, a_
+    bot = bot.replace(a_, z_)
 write('sections/el-footer.liquid', HEAD_LIQUID + bot.strip() + '\n' + schema('EL footer', {'class': 'el-chrome', 'enabled_on': {'groups': ['footer']}}))
 write('sections/header-group.json', json.dumps({'type': 'header', 'name': 'Header group', 'sections': {'el_header': {'type': 'el-header', 'settings': {}}}, 'order': ['el_header']}, indent=2))
 write('sections/footer-group.json', json.dumps({'type': 'footer', 'name': 'Footer group', 'sections': {'el_footer': {'type': 'el-footer', 'settings': {}}}, 'order': ['el_footer']}, indent=2))
 
 # ---------------------------------------------------------------- snippets
-write('snippets/el-book.liquid', BOOK_CARD)
 write('snippets/el-schema.liquid', SCHEMA)
 for rel, pairs in DAWN_ALT.items():
     src_ = read(os.path.join(DAWN, os.path.basename(rel)))
@@ -588,11 +519,6 @@ css = css.replace('.page-hero + .testi', '.shopify-section:has(> .page-hero) + .
 css = css.replace('img{max-width:100%;display:block}', 'img{max-width:100%;height:auto;display:block}', 1)
 css += """
 /* ===== Shopify version ===== */
-.el-grid-title{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
-.el-pages{display:flex;justify-content:center;gap:14px;margin-top:40px}
-.book-grid--all{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:1000px){.book-grid--all{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.book-grid--all{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .form-err{grid-column:1/-1;background:#FFE3EC;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700}
 .cart-count[hidden]{display:none}
 .shopify-section{display:block}
@@ -800,7 +726,7 @@ LAYOUT = HEAD_LIQUID + NAV_LIQUID + """{%- liquid
 {{ 'el.css' | asset_url | stylesheet_tag }}
 {% render 'el-schema' %}
 <script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};window.EL_MAIL=MAIL_JSON;</script>
-{%- if template.name == 'index' or page.handle == 'shop' %}{% render 'el-products-json' %}{% endif %}
+{%- if template.name == 'index' %}{% render 'el-products-json' %}{% endif %}
 {{ content_for_header }}
 </head>
 <body class="page-{{ EL_NAV }}">
@@ -845,28 +771,78 @@ for loc, data in (('en.default', EN), ('es', ES)):
     base = json.loads(raw[len(head):] if head else raw)
     write(f'locales/{loc}.json', head + json.dumps(merge(base, nest(data)), ensure_ascii=False, indent=2))
 
-# Dawn's global settings in the brand colours, for the shop pages (collections, product, cart, search)
+# Dawn's own global settings (preset "Dawn"), untouched: the shop pages (collections, product, cart, search) look like
+# standard Dawn with the new header and footer. Only change: the side cart (drawer) that opens when a book is added,
+# like Conor's current shop (Kalles). No suggested products in it (cart_drawer_collection stays empty).
 sd = json.loads(read(os.path.join(DAWN, 'settings_data.json')))
 cur = dict(sd['presets']['Dawn'])
-def scheme(bg, text, button, label):
-    return {'settings': {'background': bg, 'background_gradient': '', 'text': text, 'button': button,
-                         'button_label': label, 'secondary_button_label': text, 'shadow': '#1B2550'}}
-cur['color_schemes'] = {
-    'scheme-1': scheme('#FFFFFF', '#1B2550', '#1B2550', '#FFFFFF'),
-    'scheme-2': scheme('#F3F8FB', '#1B2550', '#1B2550', '#FFFFFF'),
-    'scheme-3': scheme('#1B2550', '#FFFFFF', '#FFC21A', '#1B2550'),
-    'scheme-4': scheme('#FF5C8D', '#FFFFFF', '#FFFFFF', '#FF5C8D'),
-    'scheme-5': scheme('#FFC21A', '#1B2550', '#1B2550', '#FFFFFF'),
-}
-cur.update({'currency_code_enabled': False, 'cart_type': 'page', 'page_width': 1200,
-            'buttons_radius': 40, 'buttons_border_thickness': 2, 'inputs_radius': 14, 'variant_pills_radius': 40,
-            'card_corner_radius': 16, 'collection_card_corner_radius': 16, 'blog_card_corner_radius': 16,
-            'media_radius': 14, 'media_border_opacity': 0, 'text_boxes_radius': 16, 'popup_corner_radius': 16,
-            'badge_corner_radius': 40, 'animations_hover_elements': 'vertical-lift',
-            'social_instagram_link': 'https://www.instagram.com/english_libros/',
-            'social_facebook_link': 'https://www.facebook.com/englishlibros/'})
+cur['cart_type'] = 'drawer'
 sd['current'] = cur
 write('config/settings_data.json', json.dumps(sd, indent=2))
+
+# ---------------------------------------------------------------- shop page and "shop by" hubs (standard Dawn sections)
+# Same content and order as Conor's current shop (Kalles): page.shop, collection.shop-by-age, collection.shop-by-category.
+# The images are the shop's own files. Spanish texts: registered as theme translations (SHOP_ES, shopify/shop_es.json).
+IMG = lambda name: 'shopify://shop_images/' + name
+def banner(img):
+    return {'type': 'image-banner', 'settings': {'image': IMG(img), 'image_height': 'adapt', 'show_text_box': False,
+            'show_text_below': False, 'stack_images_on_mobile': False}}
+def books(title):
+    return {'type': 'featured-collection', 'settings': {'collection': 'all-products', 'products_to_show': 25, 'title': title,
+            'heading_size': 'h2', 'columns_desktop': 5, 'enable_desktop_slider': True, 'swipe_on_mobile': True, 'columns_mobile': '2'}}
+def col_list(handles):
+    return {'type': 'collection-list', 'settings': {'title': '', 'columns_desktop': 6, 'columns_mobile': '2', 'image_ratio': 'square'},
+            'blocks': {f'c{i}': {'type': 'featured_collection', 'settings': {'collection': h}} for i, h in enumerate(handles)},
+            'block_order': [f'c{i}' for i in range(len(handles))]}
+def tpl(secs):
+    return {'sections': dict(secs), 'order': [k for k, _ in secs]}
+SHOP_TEMPLATES = {
+    'page.shop': tpl([
+        ('banner', banner('Shop_Header.png')),
+        ('intro', {'type': 'rich-text', 'settings': {'padding_top': 40, 'padding_bottom': 20}, 'blocks': {
+            'heading': {'type': 'heading', 'settings': {'heading': 'Can’t wait for the next book fair?', 'heading_size': 'h1'}},
+            'text': {'type': 'text', 'settings': {'text': '<p>Browse our online shop for a wide selection of English children’s books!</p>'}}},
+            'block_order': ['heading', 'text']}),
+        ('choose', {'type': 'multicolumn', 'settings': {'title': 'Choose How To Shop!', 'heading_size': 'h2', 'image_width': 'half',
+            'image_ratio': 'adapt', 'columns_desktop': 3, 'column_alignment': 'center', 'background_style': 'none',
+            'button_label': '', 'button_link': '', 'columns_mobile': '1'},
+            'blocks': {k: {'type': 'column', 'settings': {'image': IMG(img), 'title': '', 'text': '', 'link_label': label, 'link': link}}
+                       for k, img, label, link in (
+                ('age', 'Shop_by_Age_Logo.png', 'Shop by Age', 'shopify://collections/shop-by-age'),
+                ('category', 'Shop_by_Category_Logo.png', 'Shop by Category', 'shopify://collections/shop-by-category'),
+                ('all', 'Shop_All_Logo.png', 'Shop All', 'shopify://collections/all-products'))},
+            'block_order': ['age', 'category', 'all']}),
+        ('best_sellers', books('Best Sellers')),
+        ('whats_new', books('What’s New')),
+    ]),
+    'collection.shop-by-age': tpl([
+        ('banner', banner('Shop_By_Age_Header.png')),
+        ('ages', col_list(['0-3-years', '3-5-years', '5-7-years', '7-11-years', '11-13-years', '13-years'])),
+        ('recommended', books('Recommended For You')),
+    ]),
+    'collection.shop-by-category': tpl([
+        ('banner', banner('Shop_By_Category_Header.png')),
+        ('list_1', col_list(['activity-books', 'interactive-books', 'adventure', 'mystery', 'animals-and-nature'])),
+        ('list_2', col_list(['science-fiction', 'fiction', 'fantasy', 'science-technology', 'christmas-books', 'picture-books'])),
+        ('list_3', col_list(['emotions', 'history', 'history-13', 'princesses', 'vehicles-and-construction'])),
+        ('recommended', books('Recommended For You')),
+    ]),
+}
+for name, data in SHOP_TEMPLATES.items():
+    write(f'templates/{name}.json', json.dumps(data, ensure_ascii=False, indent=2))
+SHOP_ES = {
+    'Can’t wait for the next book fair?': '¿No puedes esperar a la próxima feria del libro?',
+    '<p>Browse our online shop for a wide selection of English children’s books!</p>':
+        '<p>¡Descubre en nuestra tienda online una amplia selección de libros infantiles en inglés!</p>',
+    'Choose How To Shop!': '¡Elige cómo comprar!',
+    'Shop by Age': 'Comprar por edad',
+    'Shop by Category': 'Comprar por categoría',
+    'Shop All': 'Ver todos los libros',
+    'Best Sellers': 'Los más vendidos',
+    'What’s New': 'Novedades',
+    'Recommended For You': 'Recomendados para ti',
+}
+json.dump(SHOP_ES, open(os.path.join(ROOT, 'shopify', 'shop_es.json'), 'w'), ensure_ascii=False, indent=1)
 
 theme = read(os.path.join(DAWN, 'theme.liquid'))
 EL_HEAD = """    {%- comment -%} English Libros: new header/footer and brand fonts on the shop pages {%- endcomment -%}
@@ -883,9 +859,34 @@ EL_HEAD = """    {%- comment -%} English Libros: new header/footer and brand fon
     {%- unless settings.favicon %}<link rel="icon" type="image/png" href="{{ el_f }}favicon.png"><link rel="apple-touch-icon" href="{{ el_f }}apple-touch-icon.png">{% endunless %}
     {% render 'el-schema' %}
     <style>product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(95.5vw + 248px)}@media (min-width:750px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(100vw + 186px)}}@media (min-width:990px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:min(25vw + 186px,470px)}}</style>
-    <style>:root{--font-body-family:"Nunito",system-ui,sans-serif;--font-heading-family:"Fredoka",system-ui,sans-serif;--font-heading-weight:500}</style>
 """
-EL_BODY = """    {%- if request.locale.iso_code == 'es' -%}<script src="{{ 'el.es.js' | asset_url }}" defer></script>{%- else -%}<script src="{{ 'el.js' | asset_url }}" defer></script>{%- endif %}
+EL_BODY = """    {%- comment -%} The new header's basket opens Dawn's side cart (like Kalles) and shows the number of items {%- endcomment -%}
+    {%- if settings.cart_type == 'drawer' -%}
+    <div id="cart-icon-bubble" hidden></div>
+    <script>
+      (() => {
+        const link = document.querySelector('.el-chrome a.icon-btn[href$="/cart"]');
+        if (!link) return;
+        link.addEventListener('click', (e) => {
+          const drawer = document.querySelector('cart-drawer');
+          if (!drawer || /\\/cart\\/?$/.test(location.pathname)) return;
+          e.preventDefault();
+          drawer.open(link);
+        });
+        const show = (n) => {
+          const c = document.getElementById('cartCount');
+          if (c) { c.textContent = n; c.hidden = n === 0; }
+          link.setAttribute('aria-label', link.getAttribute('aria-label').replace(/\\d+/, n));
+        };
+        document.addEventListener('DOMContentLoaded', () => {
+          if (typeof subscribe !== 'function' || typeof PUB_SUB_EVENTS === 'undefined') return;
+          subscribe(PUB_SUB_EVENTS.cartUpdate, () => fetch(window.Shopify && Shopify.routes ? Shopify.routes.root + 'cart.js' : '/cart.js')
+            .then((r) => r.json()).then((c) => show(c.item_count)).catch(() => {}));
+        });
+      })();
+    </script>
+    {%- endif %}
+    {%- if request.locale.iso_code == 'es' -%}<script src="{{ 'el.es.js' | asset_url }}" defer></script>{%- else -%}<script src="{{ 'el.js' | asset_url }}" defer></script>{%- endif %}
 """
 assert theme.count('  </head>') == 1 and theme.count('  </body>') == 1
 theme = theme.replace('  </head>', EL_HEAD + '  </head>').replace('  </body>', EL_BODY + '  </body>')

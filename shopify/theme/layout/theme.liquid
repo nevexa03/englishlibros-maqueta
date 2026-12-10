@@ -333,7 +333,6 @@
     {%- unless settings.favicon %}<link rel="icon" type="image/png" href="{{ el_f }}favicon.png"><link rel="apple-touch-icon" href="{{ el_f }}apple-touch-icon.png">{% endunless %}
     {% render 'el-schema' %}
     <style>product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(95.5vw + 248px)}@media (min-width:750px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:calc(100vw + 186px)}}@media (min-width:990px){product-recommendations.related-products:not(.product-recommendations--loaded):not(.product-recommendations--empty){min-height:min(25vw + 186px,470px)}}</style>
-    <style>:root{--font-body-family:"Nunito",system-ui,sans-serif;--font-heading-family:"Fredoka",system-ui,sans-serif;--font-heading-weight:500}</style>
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
@@ -416,6 +415,32 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    {%- comment -%} The new header's basket opens Dawn's side cart (like Kalles) and shows the number of items {%- endcomment -%}
+    {%- if settings.cart_type == 'drawer' -%}
+    <div id="cart-icon-bubble" hidden></div>
+    <script>
+      (() => {
+        const link = document.querySelector('.el-chrome a.icon-btn[href$="/cart"]');
+        if (!link) return;
+        link.addEventListener('click', (e) => {
+          const drawer = document.querySelector('cart-drawer');
+          if (!drawer || /\/cart\/?$/.test(location.pathname)) return;
+          e.preventDefault();
+          drawer.open(link);
+        });
+        const show = (n) => {
+          const c = document.getElementById('cartCount');
+          if (c) { c.textContent = n; c.hidden = n === 0; }
+          link.setAttribute('aria-label', link.getAttribute('aria-label').replace(/\d+/, n));
+        };
+        document.addEventListener('DOMContentLoaded', () => {
+          if (typeof subscribe !== 'function' || typeof PUB_SUB_EVENTS === 'undefined') return;
+          subscribe(PUB_SUB_EVENTS.cartUpdate, () => fetch(window.Shopify && Shopify.routes ? Shopify.routes.root + 'cart.js' : '/cart.js')
+            .then((r) => r.json()).then((c) => show(c.item_count)).catch(() => {}));
+        });
+      })();
+    </script>
+    {%- endif %}
     {%- if request.locale.iso_code == 'es' -%}<script src="{{ 'el.es.js' | asset_url }}" defer></script>{%- else -%}<script src="{{ 'el.js' | asset_url }}" defer></script>{%- endif %}
   </body>
 </html>

@@ -1251,11 +1251,6 @@ html[lang="es"] .hero h1{font-size:clamp(40px,5.3vw,70px)}
 .rebook-num{background:var(--teal-ink)}
 
 /* ===== Shopify version ===== */
-.el-grid-title{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
-.el-pages{display:flex;justify-content:center;gap:14px;margin-top:40px}
-.book-grid--all{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:1000px){.book-grid--all{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.book-grid--all{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .form-err{grid-column:1/-1;background:#FFE3EC;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700}
 .cart-count[hidden]{display:none}
 .shopify-section{display:block}
