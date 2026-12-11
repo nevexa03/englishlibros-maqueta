@@ -182,6 +182,16 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   NIE y domicilio reales de Conor ya puestos en la tienda (10 dic, los pasó Pablo), en EN y en la traducción ES de las dos páginas
   (en la política de privacidad también el domicilio). Solo en Shopify: en `shopify/legal_pages.json` y en el repo siguen los marcadores.
   Si se regenera el texto desde el repo, no volver a subirlo encima sin poner otra vez los datos en el admin.
+- **Auditoría tema vs maqueta (11 dic 2026)**, en la vista previa, EN y ES, ordenador (1366) y móvil (390): textos, títulos,
+  meta descripciones y alt iguales que la maqueta (salvo lo previsto: email hotmail, datos legales reales, sin aviso "Maqueta",
+  libros reales en el buscador). Capturas de página entera del mismo alto que la maqueta. Todas las interacciones probadas igual que en la
+  maqueta (menú móvil, vídeos, furgoneta, carrusel, buscador, calendario → formulario, galería, recorrido, mapa, corcho, pestañas de contacto,
+  validación de formularios sin enviar). Scroll a 60 fps sin tareas largas. 155 enlaces internos sin rotos. Corregido ese día:
+  pie "Todos los derechos reservados.", "Compra por edad", aria "Cesta, 0 productos", enlaces de libros en ES (`/es/es/` → `/es/`,
+  `p.url` ya lleva el idioma), la galería amplía la foto original y meta descripción de reserva = descripción de la tienda (como Kalles).
+  Lighthouse móvil: inicio 88 (ES 85), BFE 87, Partners 95, Testimonials 89, About 89, Contact 84, Shop 87, producto 90, colección 73
+  (Kalles en vivo 62); ordenador: inicio 98, BFE 99; CLS 0 en todas. Los avisos de accesibilidad son la barra de vista previa, la animación
+  de entrada de Dawn (falso contraste) y los fallos copiados de Kalles en la ficha.
 - Falta: probar un envío real
   de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
