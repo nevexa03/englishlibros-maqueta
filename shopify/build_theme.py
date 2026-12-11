@@ -674,6 +674,8 @@ PATCHES = [
     $$('.field, .btn', f).forEach(el => el.hidden = true);
     $('.simple-done', f).classList.add('on');
   });"""),
+    # gallery lightbox: open the full-size file (Shopify Files use ?width= instead of -1000.webp)
+    ("$('img', lb).src = img.src.replace(/-(320|600|1000)\\.webp$/, '.webp');", "$('img', lb).src = img.src.replace(/-(320|600|1000)\\.webp$/, '.webp').replace(/\\?width=\\d+$/, '');"),
     # best sellers: real products (photos, prices and links from the shop)
     # (p.url already carries the /es prefix in Spanish, so no EL_R in front of it)
     ("bk.innerHTML = BOOKS.map((b, i) => `", "bk.innerHTML = BOOKS.filter(b => EL_P[b.h]).map(b => Object.assign({}, b, { p: EL_P[b.h].p, u: EL_P[b.h].u, i1: EL_P[b.h].i1, i2: EL_P[b.h].i2 })).map((b, i) => `"),
