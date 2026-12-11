@@ -825,6 +825,7 @@ TR.update({
     "A student choosing an English book at the school book fair": "Un alumno eligiendo un libro en inglés en la feria del colegio",
     "A student choosing English picture books at the fair": "Una alumna eligiendo álbumes ilustrados en inglés en la feria",
     "A student holding the two English books she chose at the fair": "Una alumna con los dos libros en inglés que ha elegido en la feria",
+    "Colourful English picture and non-fiction books on a table at an English book fair": "Álbumes ilustrados y libros de conocimientos en inglés, llenos de color, en una mesa de una feria del libro en inglés",
     "A student showing the English book he chose at the fair": "Un alumno enseñando el libro en inglés que ha elegido en la feria",
     "A young student trying an English sound book at the fair": "Una alumna pequeña probando un libro con sonidos en inglés en la feria",
     "A table of English non-fiction books for children": "Una mesa de libros de conocimiento en inglés para niños",
