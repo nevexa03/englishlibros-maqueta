@@ -1186,6 +1186,16 @@ EL_BODY = """    {%- comment -%} The new header's basket opens Dawn's side cart 
     {%- endif %}
     {%- if request.locale.iso_code == 'es' -%}<script src="{{ 'el.es.js' | asset_url }}" defer></script>{%- else -%}<script src="{{ 'el.js' | asset_url }}" defer></script>{%- endif %}
 """
+# meta description: like Kalles, fall back to the shop description when a collection or product has none
+_md = """    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}"""
+assert theme.count(_md) == 1
+theme = theme.replace(_md, """    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% elsif shop.description != blank %}
+      <meta name="description" content="{{ shop.description | escape }}">
+    {% endif %}""")
 assert theme.count('  </head>') == 1 and theme.count('  </body>') == 1
 theme = theme.replace('  </head>', EL_HEAD + '  </head>').replace('  </body>', EL_BODY + '  </body>')
 _b = '<body class="gradient'
