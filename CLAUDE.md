@@ -96,8 +96,9 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   del pie (logo y redes quedan solos); la foto `readers-floor-circle` de About Us dice "Book Fair Day!" (ES "¡Día de feria del libro!");
   en "What we do" de Book Fair Experience, "Walk the class to the fair" pasa a "Assist students with book recommendations"
   (ES "Ayudar a los alumnos con recomendaciones de libros"). Orden de la lista: Transport · Setup · Assist students · Purchases and payments ·
-  Packing. Foto pequeña de la cabecera de Book Fair Experience = `books-table-sunny` (768 px, la mandó Conor; también en Archivos de Shopify)
-  en lugar de `pupil-two-books` (que sigue en el dossier). Los "descuentos para alumnos y profesores" de su FAQ siguen sin ponerse en la web.
+  Packing. Foto pequeña de la cabecera de Book Fair Experience = `books-covers-pile` (portadas con Sleepy Unicorn y Elepop, 1200 px, la mandó Conor
+  por WhatsApp el 11 dic y Pablo pidió ponerla; hay que subirla a Archivos de Shopify con ese nombre). Antes fue `books-table-sunny` y antes `pupil-two-books`
+  (que sigue en el dossier). Los "descuentos para alumnos y profesores" de su FAQ siguen sin ponerse en la web.
 - **Campaña para captar colegios** (la quiere Conor, sobre todo privados y concertados): Meta "Clientes potenciales" con
   formulario instantáneo (Mayor intención; preguntas: colegio, ciudad, tipo privado/concertado/público, cargo, trimestre).
   Requiere acceso a su Meta Business y política de privacidad publicada. No entra en A ni B: se presupuesta aparte.
