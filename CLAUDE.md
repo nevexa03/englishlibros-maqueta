@@ -92,8 +92,10 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   16 mesas suyas + 5 del colegio; más de 1.500 libros; los niños pagan en efectivo con sobres personalizados, los padres con
   tarjeta o Bizum; envían póster y, si hace falta, un comunicado; sin coste ni mínimo de alumnos; el colegio elige los libros
   al final del día con su crédito.
-- **Dudas del texto de Conor del 7 dic aún sin confirmar**: "Walk the class to the fair" sigue en la lista de "lo que hacemos"
-  (no queda claro si lo hace el equipo o el profesor). Los "descuentos para alumnos y profesores" de su FAQ no se pusieron en la web.
+- **Cambios de Conor tras ver la vista previa (11 dic 2026)**, hechos en la maqueta y en el tema: fuera la frase "Family-run English book fairs…"
+  del pie (logo y redes quedan solos); la foto `readers-floor-circle` de About Us dice "Book Fair Day!" (ES "¡Día de feria del libro!");
+  en "What we do" de Book Fair Experience, "Walk the class to the fair" pasa a "Assist students with book recommendations"
+  (ES "Ayudar a los alumnos con recomendaciones de libros"). Los "descuentos para alumnos y profesores" de su FAQ siguen sin ponerse en la web.
 - **Campaña para captar colegios** (la quiere Conor, sobre todo privados y concertados): Meta "Clientes potenciales" con
   formulario instantáneo (Mayor intención; preguntas: colegio, ciudad, tipo privado/concertado/público, cargo, trimestre).
   Requiere acceso a su Meta Business y política de privacidad publicada. No entra en A ni B: se presupuesta aparte.
