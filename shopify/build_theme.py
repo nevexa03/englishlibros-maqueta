@@ -42,7 +42,6 @@ del PAGES['shop.html']
 # Texts that only exist in the Shopify version (not in the mockup)
 EXTRA_TR = {
         "book cover": "portada del libro",
-    "Shop by age:": "Comprar por edad:",  # same Spanish as before on the home page
     # product page and side cart, same wording as Conor's current shop (Kalles)
     "Full Description": "Descripción completa",
     "Additional Information": "Información adicional",
@@ -61,7 +60,8 @@ EXTRA_TR = {
     "You must agree with the terms and conditions of sales to check out.":
         "Debes aceptar los términos y condiciones de venta para finalizar la compra.",
     "Basket": "Cesta",
-    "items": "artículos",
+    "items": "productos",  # "Cesta, 0 productos", as in the mockup
+    "All rights reserved.": "Todos los derechos reservados.",
     "Sorry, something went wrong. Please check the form and try again.":
         "Lo sentimos, algo ha fallado. Revisa el formulario e inténtalo de nuevo.",
     "WA_TEXT": "Hola%20Conor%2C%20me%20gustar%C3%ADa%20organizar%20una%20feria%20del%20libro%20en%20mi%20colegio.",
@@ -508,7 +508,8 @@ write('sections/el-header.liquid', HEAD_LIQUID + NAV_LIQUID + top.strip() + '\n'
 
 bot = read(S('partials', 'bottom.html'))
 bot = bot[bot.index('<footer>'):bot.index('{{extra-scripts}}')]
-bot = bot.replace('© 2026 English Libros.', "© {{ 'now' | date: '%Y' }} English Libros.")
+assert bot.count('© 2026 English Libros. All rights reserved.') == 1
+bot = bot.replace('© 2026 English Libros. All rights reserved.', "© {{ 'now' | date: '%Y' }} English Libros. " + t('All rights reserved.'))
 bot = liquify(bot, {})
 # without the old all-books grid on /pages/shop, the footer's shop links go to the shop's own collections
 for a_, z_ in (('<a class="lean" href="{{ R }}/pages/shop"', '<a class="lean" href="{{ R }}/collections/all-products"'),
@@ -1031,8 +1032,8 @@ SHOP_ES = {
     '<p>Browse our online shop for a wide selection of English children’s books!</p>':
         '<p>¡Descubre en nuestra tienda online una amplia selección de libros infantiles en inglés!</p>',
     'Choose How To Shop!': '¡Elige cómo comprar!',
-    'Shop by Age': 'Comprar por edad',
-    'Shop by Category': 'Comprar por categoría',
+    'Shop by Age': 'Compra por edad',
+    'Shop by Category': 'Compra por categoría',
     'Shop All': 'Ver todos los libros',
     'Best Sellers': 'Los más vendidos',
     'What’s New': 'Novedades',
