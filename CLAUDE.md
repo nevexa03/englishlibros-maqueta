@@ -192,12 +192,17 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   Lighthouse móvil: inicio 88 (ES 85), BFE 87, Partners 95, Testimonials 89, About 89, Contact 84, Shop 87, producto 90, colección 73
   (Kalles en vivo 62); ordenador: inicio 98, BFE 99; CLS 0 en todas. Los avisos de accesibilidad son la barra de vista previa, la animación
   de entrada de Dawn (falso contraste) y los fallos copiados de Kalles en la ficha.
+- **Vista previa para Conor**: `https://englishlibros.com/?preview_theme_id=190080549165`. La primera visita con `?preview_theme_id` quita el `/es`
+  y abre el inicio en inglés; después el español va bien (botón EN | ES de la cabecera o `/es`). Decírselo a Conor al mandar el enlace.
+- **Guía en PDF de los correos de confirmación y Google Sheets** (11 dic 2026, para Pablo/Conor):
+  `shopify/email/English-Libros-correos-y-Google-Sheets.pdf` (6 págs.: cómo funciona, los 3 correos en ES y EN, copia para el equipo,
+  columnas de la hoja y paso a paso sin compartir contraseñas). Se hizo con HTML + Playwright desde las vistas previas de `preview.js`.
 - Falta: probar un envío real
   de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
 ## Pendiente
-1. **Dominio y correo**: ver en el Shopify de Conor si `englishlibros.com` está gestionado por Shopify o por otro
-   proveedor (DNS/registrador), para montar el correo profesional `bookfairs@englishlibros.com`.
+1. **Dominio y correo**: el dominio `englishlibros.com` está en **OVHcloud** (lo dijo Pablo el 11 dic 2026); Pablo montará
+   `bookfairs@englishlibros.com` cuando Conor le dé acceso. Al añadir los registros MX no tocar los registros A/CNAME que apuntan a Shopify.
 2. **Pasar la maqueta al tema de Shopify de Conor** (regla 3). **Fecha prometida a Conor (9 dic 2026): vista previa entre el sábado 12 y el
    lunes 14 de diciembre, como muy tarde el jueves 17**; quiere mandar la web a Óscar (director de un colegio) en cuanto esté publicada.
    Formularios con el formulario nativo de Shopify (sin apps) y `englishlibros@hotmail.com` en la web hasta que funcione bookfairs@: añadir Dawn sin publicar (Kalles sigue publicado) →
