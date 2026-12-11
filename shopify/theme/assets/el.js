@@ -328,7 +328,7 @@ if (bk) {
     { h: 'the-big-big-dinosaur-dig', t: 'The Big, Big Dinosaur Dig', p: 16, a: 'Ages 3–7', bg: '#FFE3EC' }
   ];
   bk.innerHTML = BOOKS.filter(b => EL_P[b.h]).map(b => Object.assign({}, b, { p: EL_P[b.h].p, u: EL_P[b.h].u, i1: EL_P[b.h].i1, i2: EL_P[b.h].i2 })).map((b, i) => `
-  <a class="book rv" href="${EL_R}${b.u}" style="transition-delay:${i * 80}ms">
+  <a class="book rv" href="${b.u}" style="transition-delay:${i * 80}ms">
     <div class="cover" style="--bgc:${b.bg}">
       <span class="age">${b.a}</span>${i === 0 ? '<span class="badge">BEST SELLER</span>' : ''}
       <div class="inner"><img class="page" src="${b.i2}" alt="" loading="lazy"><img class="front" src="${b.i1}" alt="${b.t} book cover" loading="lazy"><span class="spine"></span></div>
@@ -579,11 +579,11 @@ if (finder) {
     const [m, ...alts] = top;
     res.innerHTML = `
       <p class="f-title">${exact ? 'Our pick for your reader' : 'Our closest match'}</p>
-      <a class="f-main" href="${EL_R}${m.u}">
+      <a class="f-main" href="${m.u}">
         <img src="${m.i}" alt="${m.t} book cover">
         <span><b>${m.t}</b><small>${ageLabel(m)}</small><em>€${m.p.toFixed(2).replace('.', ',')}</em><span class="btn sun">View book →</span></span>
       </a>
-      ${alts.length ? `<p class="f-also">They might also like</p><div class="f-alts">${alts.map(a => `<a href="${EL_R}${a.u}"><img src="${a.i}" alt=""><span>${a.t}</span></a>`).join('')}</div>` : ''}`;
+      ${alts.length ? `<p class="f-also">They might also like</p><div class="f-alts">${alts.map(a => `<a href="${a.u}"><img src="${a.i}" alt=""><span>${a.t}</span></a>`).join('')}</div>` : ''}`;
   }
 }
 

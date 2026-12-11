@@ -675,14 +675,15 @@ PATCHES = [
     $('.simple-done', f).classList.add('on');
   });"""),
     # best sellers: real products (photos, prices and links from the shop)
+    # (p.url already carries the /es prefix in Spanish, so no EL_R in front of it)
     ("bk.innerHTML = BOOKS.map((b, i) => `", "bk.innerHTML = BOOKS.filter(b => EL_P[b.h]).map(b => Object.assign({}, b, { p: EL_P[b.h].p, u: EL_P[b.h].u, i1: EL_P[b.h].i1, i2: EL_P[b.h].i2 })).map((b, i) => `"),
-    ('<a class="book rv" href="https://englishlibros.com/products/${b.h}" target="_blank" rel="noopener" style=', '<a class="book rv" href="${EL_R}${b.u}" style='),
+    ('<a class="book rv" href="https://englishlibros.com/products/${b.h}" target="_blank" rel="noopener" style=', '<a class="book rv" href="${b.u}" style='),
     ('<img class="page" src="assets/books/${b.h}-2.webp" alt="" loading="lazy"><img class="front" src="assets/books/${b.h}-1.webp"',
      '<img class="page" src="${b.i2}" alt="" loading="lazy"><img class="front" src="${b.i1}"'),
     # book finder: every product of the shop, with its tags
-    ('<a class="f-main" href="https://englishlibros.com/products/${m.h}" target="_blank" rel="noopener">', '<a class="f-main" href="${EL_R}${m.u}">'),
+    ('<a class="f-main" href="https://englishlibros.com/products/${m.h}" target="_blank" rel="noopener">', '<a class="f-main" href="${m.u}">'),
     ('<img src="${__img(`assets/books/${m.h}-1.webp`)}"', '<img src="${m.i}"'),
-    ('<a href="https://englishlibros.com/products/${a.h}" target="_blank" rel="noopener"><img src="${__img(`assets/books/${a.h}-1.webp`)}"', '<a href="${EL_R}${a.u}"><img src="${a.i}"'),
+    ('<a href="https://englishlibros.com/products/${a.h}" target="_blank" rel="noopener"><img src="${__img(`assets/books/${a.h}-1.webp`)}"', '<a href="${a.u}"><img src="${a.i}"'),
 ]
 def patch(js):
     for a, z in PATCHES:
