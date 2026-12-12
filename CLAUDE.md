@@ -201,7 +201,7 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   y abre el inicio en inglés; después el español va bien (botón EN | ES de la cabecera o `/es`). Decírselo a Conor al mandar el enlace.
 - **Guía en PDF de los correos de confirmación y Google Sheets** (11 dic 2026, para Pablo/Conor):
   `shopify/email/English-Libros-correos-y-Google-Sheets.pdf` (6 págs.: cómo funciona, los 3 correos en ES y EN, copia para el equipo,
-  columnas de la hoja y paso a paso sin compartir contraseñas). Se hizo con HTML + Playwright desde las vistas previas de `preview.js`.
+  columnas de la hoja; el paso a paso se quitó el 12 dic: lo monta Pablo). Versión corta para Conor: `-Conor.pdf` (2 págs.). Se hizo con HTML + Playwright desde las vistas previas de `preview.js`.
 - Falta: probar un envío real
   de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
