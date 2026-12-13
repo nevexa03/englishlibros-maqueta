@@ -211,7 +211,16 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 - **PUBLICADA (13 dic 2026)**: Pablo publicó el tema Dawn "Nueva web EnglishLibros · Dawn · Pablo dic 2026" con el OK de Conor. Kalles
   ("Borrador Nueva Web 29/04/25") queda sin publicar como plan B. Revisión en vivo: 11 páginas EN en móvil y ordenador, todas 200, sin imágenes
   rotas ni `noindex`. El idioma ES seguía sin publicar en la tienda (`/es` daba 404 a los visitantes; el admin sí lo ve): publicarlo en
-  Configuración → Idiomas. Falta el envío de prueba del formulario.
+  Configuración → Idiomas (Pablo lo publicó el 13 dic: `/es` ya da 200 a todo el mundo). Falta el envío de prueba del formulario.
+- **Auditoría en vivo (13 dic 2026)**, ordenador 1366, iPhone 14 y Pixel 7 (emulados en Chromium: aquí no hay WebKit), EN y ES: textos iguales a la
+  maqueta salvo lo previsto; capturas de página entera del mismo alto que la maqueta; todas las interacciones OK; formulario de feria validado
+  y llega a enviar a `/contact` (bloqueado en la prueba, no se mandó nada); vídeos con `playsinline`/`muted` y rangos 206 para iPhone;
+  151 enlaces internos sin rotos; sitemap con EN y ES; hreflang, canonical, og:image y JSON-LD (Organization, WebSite, FAQPage, Product) bien.
+  Lighthouse móvil: inicio 91 (ES 89), BFE 92, Partners 92, Testimonials 81, About 91, Contact 90, Shop 73, producto 82, colección 83;
+  ordenador: inicio 99, BFE 99, Contact 100. Accesibilidad y SEO 100 en las páginas de marca, CLS 0 en todas.
+  Pendiente menor (datos de la tienda, con OK de Pablo): título/descripción SEO de `/pages/shop` en inglés también en `/es`, y esa página sin H1.
+  En la emulación de iPhone, Shopify manda la 2.ª visita por `shop.app` (reconocimiento de Shop); el proxy de la sesión lo bloquea: usar un
+  contexto nuevo por página. El tema en vivo no se puede editar por API (themeFilesUpsert bloqueado en MAIN): duplicarlo o usar el editor de código.
 
 ## Pendiente
 1. **Dominio y correo**: el dominio `englishlibros.com` está en **OVHcloud** (lo dijo Pablo el 11 dic 2026); Pablo montará
