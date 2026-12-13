@@ -99,6 +99,9 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   Packing. Foto pequeña de la cabecera de Book Fair Experience = `books-covers-pile` (portadas con Sleepy Unicorn y Elepop, 1200 px, la mandó Conor
   por WhatsApp el 11 dic y Pablo pidió ponerla; hay que subirla a Archivos de Shopify con ese nombre). Antes fue `books-table-sunny` y antes `pupil-two-books`
   (que sigue en el dossier). Los "descuentos para alumnos y profesores" de su FAQ siguen sin ponerse en la web.
+- **Calendario de ferias (13 dic 2026, Conor)**: intro "Every month, a new adventure through books. Discover our book fairs throughout the school year."
+  (ES "Cada mes, una nueva aventura entre libros. Descubre nuestras ferias a lo largo del curso escolar."); octubre "Spooky season fair" / "Feria de Halloween";
+  noviembre "Autumn fair" / "Feria de libros de otoño". La descripción de noviembre (regalos de Navidad) no la cambió.
 - **Campaña para captar colegios** (la quiere Conor, sobre todo privados y concertados): Meta "Clientes potenciales" con
   formulario instantáneo (Mayor intención; preguntas: colegio, ciudad, tipo privado/concertado/público, cargo, trimestre).
   Requiere acceso a su Meta Business y política de privacidad publicada. No entra en A ni B: se presupuesta aparte.
