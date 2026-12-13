@@ -222,6 +222,14 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   En la emulación de iPhone, Shopify manda la 2.ª visita por `shop.app` (reconocimiento de Shop); el proxy de la sesión lo bloquea: usar un
   contexto nuevo por página. El tema en vivo no se puede editar por API (themeFilesUpsert bloqueado en MAIN): duplicarlo o usar el editor de código.
 
+- **v2 del tema (13 dic 2026)**: como el tema publicado no se puede editar por API, se duplicó con `themeDuplicate` →
+  "Web EnglishLibros · Dawn · v2 13 dic", `gid://shopify/OnlineStoreTheme/190151131437` (sin publicar), y se le subió el aviso
+  "This book is in English" / "Este libro está en inglés" bajo el título de cada ficha (bloque `english` de `templates/product.json`,
+  estilo `.elk-lang` en `el-kalles.css`). Las traducciones de las plantillas se copian solas al duplicar (comprobado con page.shop).
+  Cuando Pablo publique la v2, **ese pasa a ser el tema de trabajo** (sustituir el id 190080549165 en los pasos de subida).
+  Para cada cambio futuro con la web ya publicada: duplicar el tema en vivo, subir a la copia, revisar en vista previa y publicar con OK.
+  SEO de `/pages/shop` en ES registrado (meta_title / meta_description de la página, `translationsRegister`).
+
 ## Pendiente
 1. **Dominio y correo**: el dominio `englishlibros.com` está en **OVHcloud** (lo dijo Pablo el 11 dic 2026); Pablo montará
    `bookfairs@englishlibros.com` cuando Conor le dé acceso. Al añadir los registros MX no tocar los registros A/CNAME que apuntan a Shopify.
