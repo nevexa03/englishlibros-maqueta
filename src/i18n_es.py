@@ -396,7 +396,7 @@ JS = [
  # calendar
  ("['Sep', 'September', 'Back-to-school fair', 'Start the year with new books for every class and a fresh library shelf.'", "['Sep', 'Septiembre', 'Feria de vuelta al cole', 'Empieza el curso con libros nuevos para cada clase y una estantería renovada en la biblioteca.'"),
  ("['Oct', 'October', 'Spooky season fair', 'Halloween reads, monsters and mysteries. Always a favourite with Primary.'", "['Oct', 'Octubre', 'Feria de Halloween', 'Lecturas de Halloween, monstruos y misterios. Siempre triunfa en Primaria.'"),
- ("['Nov', 'November', 'Autumn fair', 'Families buy books as Christmas presents. One of our busiest months.'", "['Nov', 'Noviembre', 'Feria de libros de otoño', 'Las familias compran libros para regalar en Navidad. Uno de nuestros meses con más ferias.'"),
+ ("['Nov', 'November', 'Autumn fair', 'Cosy autumn reads for rainy days and falling leaves. One of our busiest months.'", "['Nov', 'Noviembre', 'Feria de libros de otoño', 'Lecturas de otoño para días de lluvia y hojas que caen. Uno de nuestros meses con más ferias.'"),
  ("['Dec', 'December', 'Christmas fair', 'Festive books and gifts before the holidays. Book early!'", "['Dic', 'Diciembre', 'Feria de Navidad', 'Libros navideños y regalos antes de las vacaciones. ¡Reserva pronto!'"),
  ("['Jan', 'January', 'New year, new books', 'A fresh start after the holidays, perfect for new reading goals.'", "['Ene', 'Enero', 'Año nuevo, libros nuevos', 'Un buen comienzo después de las vacaciones, perfecto para nuevos retos de lectura.'"),
  ("['Feb', 'February', 'Reading challenge fair', 'Kick off a reading challenge with books for every level.'", "['Feb', 'Febrero', 'Feria del reto lector', 'Arranca un reto de lectura con libros para cada nivel.'"),

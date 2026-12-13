@@ -557,7 +557,7 @@ if (cal) {
   const M = [
     ['Sep', 'September', 'Back-to-school fair', 'Start the year with new books for every class and a fresh library shelf.', ['Autumn'], '#19B5BF'],
     ['Oct', 'October', 'Spooky season fair', 'Halloween reads, monsters and mysteries. Always a favourite with Primary.', ['Autumn'], '#FF8A2B'],
-    ['Nov', 'November', 'Autumn fair', 'Families buy books as Christmas presents. One of our busiest months.', ['Autumn', 'Before Christmas'], '#FF5C8D'],
+    ['Nov', 'November', 'Autumn fair', 'Cosy autumn reads for rainy days and falling leaves. One of our busiest months.', ['Autumn', 'Before Christmas'], '#FF5C8D'],
     ['Dec', 'December', 'Christmas fair', 'Festive books and gifts before the holidays. Book early!', ['Before Christmas'], '#5DBB46'],
     ['Jan', 'January', 'New year, new books', 'A fresh start after the holidays, perfect for new reading goals.', ['Spring'], '#7B5BD6'],
     ['Feb', 'February', 'Reading challenge fair', 'Kick off a reading challenge with books for every level.', ['Spring'], '#19B5BF'],

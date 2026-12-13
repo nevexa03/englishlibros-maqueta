@@ -601,7 +601,7 @@ if (cal) {
   const M = [
     ['Sep', 'Septiembre', 'Feria de vuelta al cole', 'Empieza el curso con libros nuevos para cada clase y una estantería renovada en la biblioteca.', ['Autumn'], '#19B5BF'],
     ['Oct', 'Octubre', 'Feria de Halloween', 'Lecturas de Halloween, monstruos y misterios. Siempre triunfa en Primaria.', ['Autumn'], '#FF8A2B'],
-    ['Nov', 'Noviembre', 'Feria de libros de otoño', 'Las familias compran libros para regalar en Navidad. Uno de nuestros meses con más ferias.', ['Autumn', 'Before Christmas'], '#FF5C8D'],
+    ['Nov', 'Noviembre', 'Feria de libros de otoño', 'Lecturas de otoño para días de lluvia y hojas que caen. Uno de nuestros meses con más ferias.', ['Autumn', 'Before Christmas'], '#FF5C8D'],
     ['Dic', 'Diciembre', 'Feria de Navidad', 'Libros navideños y regalos antes de las vacaciones. ¡Reserva pronto!', ['Before Christmas'], '#5DBB46'],
     ['Ene', 'Enero', 'Año nuevo, libros nuevos', 'Un buen comienzo después de las vacaciones, perfecto para nuevos retos de lectura.', ['Spring'], '#7B5BD6'],
     ['Feb', 'Febrero', 'Feria del reto lector', 'Arranca un reto de lectura con libros para cada nivel.', ['Spring'], '#19B5BF'],
