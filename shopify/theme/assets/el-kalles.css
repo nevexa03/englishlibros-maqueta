@@ -30,6 +30,11 @@
 .elk-product .product__info-container .price { font-family: Poppins, sans-serif; letter-spacing: 1px; }
 .elk-product .product__info-container .price--large .price-item { font-size: 22px; line-height: 22px; color: #696969; letter-spacing: 1px; }
 .elk-product .product__tax { display: none; }
+/* "This book is in English" label under the title (Pablo, 13 Dec 2026) */
+.elk-lang { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 14px 7px 12px; border-radius: 40px;
+  background: #E7F6F7; border: 1px solid #98D8DB; color: #1D4F52; font-family: Poppins, sans-serif; font-size: 14px; font-weight: 600;
+  line-height: 20px; letter-spacing: .5px; }
+.elk-lang svg { flex: none; color: #2A8C93; }
 .elk-excerpt { font-size: 14px; line-height: 23.8px; letter-spacing: 1px; color: #000; }
 
 .elk-product .product-form__quantity .quantity__label { display: none; }

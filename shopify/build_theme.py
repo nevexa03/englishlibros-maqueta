@@ -44,6 +44,7 @@ EXTRA_TR = {
         "book cover": "portada del libro",
     # product page and side cart, same wording as Conor's current shop (Kalles)
     "Full Description": "Descripción completa",
+    "This book is in English": "Este libro está en inglés",  # Pablo (13 Dec 2026): every product page says the book is in English
     "Additional Information": "Información adicional",
     "Shopping cart": "Carrito de compra",
     "Subtotal:": "Subtotal:",
@@ -922,6 +923,8 @@ PRODUCT_TEMPLATE = {
             'type': 'main-product',
             'blocks': {
                 'title': {'type': 'title', 'settings': {}},
+                'english': {'type': 'custom_liquid', 'settings': {'custom_liquid':
+                    '<p class="elk-lang"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>' + t('This book is in English') + '</p>'}},
                 'price': {'type': 'price', 'settings': {}},
                 'excerpt': {'type': 'custom_liquid', 'settings': {'custom_liquid':
                     "{%- if product.description != blank -%}<div class=\"elk-excerpt\">{{ product.description | strip_html | truncatewords: 50, '…' }}</div>{%- endif -%}"}},
@@ -930,7 +933,7 @@ PRODUCT_TEMPLATE = {
                 'buy_buttons': {'type': 'buy_buttons', 'settings': {'show_dynamic_checkout': False, 'show_gift_card_recipient': False,
                                                                      'show_physical_stores': False}},
             },
-            'block_order': ['title', 'price', 'excerpt', 'variant_picker', 'quantity_selector', 'buy_buttons'],
+            'block_order': ['title', 'english', 'price', 'excerpt', 'variant_picker', 'quantity_selector', 'buy_buttons'],
             'settings': {'enable_sticky_info': True, 'color_scheme': 'scheme-1', 'media_size': 'medium', 'constrain_to_viewport': True,
                          'media_fit': 'contain', 'gallery_layout': 'thumbnail', 'mobile_thumbnails': 'show', 'media_position': 'left',
                          'image_zoom': 'lightbox', 'hide_variants': True, 'enable_video_looping': False, 'padding_top': 28, 'padding_bottom': 0},
