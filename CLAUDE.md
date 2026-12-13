@@ -208,6 +208,11 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 - Falta: probar un envío real
   de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
+- **PUBLICADA (13 dic 2026)**: Pablo publicó el tema Dawn "Nueva web EnglishLibros · Dawn · Pablo dic 2026" con el OK de Conor. Kalles
+  ("Borrador Nueva Web 29/04/25") queda sin publicar como plan B. Revisión en vivo: 11 páginas EN en móvil y ordenador, todas 200, sin imágenes
+  rotas ni `noindex`. El idioma ES seguía sin publicar en la tienda (`/es` daba 404 a los visitantes; el admin sí lo ve): publicarlo en
+  Configuración → Idiomas. Falta el envío de prueba del formulario.
+
 ## Pendiente
 1. **Dominio y correo**: el dominio `englishlibros.com` está en **OVHcloud** (lo dijo Pablo el 11 dic 2026); Pablo montará
    `bookfairs@englishlibros.com` cuando Conor le dé acceso. Al añadir los registros MX no tocar los registros A/CNAME que apuntan a Shopify.
