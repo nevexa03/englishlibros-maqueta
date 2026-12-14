@@ -252,7 +252,10 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   hasta el formulario. Arreglado (commit f872515): con `?contact_posted=true` la página queda oculta (clase `el-posted` puesta en el `<head>`
   de `layout/el.liquid`) hasta que salta al formulario con `behavior: 'instant'` (con `'auto'` manda el `scroll-behavior:smooth` de el.css).
   Copia con el arreglo: **"Web EnglishLibros · fix salto 14 dic"**, `gid://shopify/OnlineStoreTheme/190173806893` (sin publicar; probada:
-  0 fotogramas de la parte de arriba, formularios OK, 22 páginas iguales a la web en vivo). **Si Pablo la publica, pasa a ser el tema de trabajo.**
+  0 fotogramas de la parte de arriba, formularios OK, 22 páginas iguales a la web en vivo). **Publicada por Pablo el 14 dic 2026** (renombrada
+  "NUEVA Web EnglishLibros · PABLO 14/12/2026"): **190173806893 es el tema en vivo y el de trabajo**; 190173446445 y 190080549165 quedan como copias.
+  Revisado en vivo: sin salto, mensaje con nombre y colegio. Si se recarga la página de gracias sale el texto genérico ("¡Gracias, profe!" /
+  "tu colegio"), porque los datos de `sessionStorage` se borran tras mostrarse: es lo previsto.
   Al duplicar, esperar a `processing: false` antes de subir archivos (si no, la copia los pisa). Probar los formularios siempre con el captcha
   simulado (`js.hcaptcha.com/1/api.js` respondido con un `window.hcaptcha` falso) y los POST a `/contact` bloqueados.
 
