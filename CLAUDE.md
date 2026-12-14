@@ -229,9 +229,9 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   Cuando Pablo publique la v2, **ese pasa a ser el tema de trabajo** (sustituir el id 190080549165 en los pasos de subida).
   Para cada cambio futuro con la web ya publicada: duplicar el tema en vivo, subir a la copia, revisar en vista previa y publicar con OK.
   SEO de `/pages/shop` en ES registrado (meta_title / meta_description de la página, `translationsRegister`).
-  **14 dic 2026: la v2 (190151131437) ya no existe en la tienda** (alguien la borró; no se publicó). El tema en vivo sigue siendo
-  190080549165 y las fichas **no** llevan el aviso de libro en inglés. En el repo el aviso sí está (`dbb05bf`): para ponerlo hay que volver
-  a duplicar el tema en vivo, subir los 4 archivos de ese commit y publicar con OK de Pablo.
+  **14 dic 2026: Pablo borró la v2 a propósito: el aviso de libro en inglés no hace falta.** Se quitó también del repo (revert de
+  `dbb05bf`), así que el tema generado vuelve a ser igual que el publicado (190080549165, que sigue siendo el tema de trabajo). Si algún día
+  se quiere, el aviso está en `dbb05bf`.
 
 ## Pendiente
 1. **Dominio y correo**: el dominio `englishlibros.com` está en **OVHcloud** (lo dijo Pablo el 11 dic 2026); Pablo montará
