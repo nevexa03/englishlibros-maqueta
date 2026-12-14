@@ -247,7 +247,13 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   `gid://shopify/OnlineStoreTheme/190173446445` (sin publicar; igual que el publicado en 22 páginas EN/ES salvo `el.js`/`el.es.js`).
   **Publicado por Pablo el 14 dic 2026** (lo renombró "NuevaWeb EnglishLibros · PABLO dic 2026"): **es el tema en vivo y el de trabajo**
   (190173446445; el 190080549165 queda sin publicar como copia de seguridad). Revisado en vivo tras publicar: los 4 formularios OK
-  (EN/ES, ordenador y móvil, sin envíos reales), 48 cargas de página (12 páginas × EN/ES × ordenador/móvil) con 200, sin errores JS ni imágenes rotas. Probar los formularios siempre con el captcha
+  (EN/ES, ordenador y móvil, sin envíos reales), 48 cargas de página (12 páginas × EN/ES × ordenador/móvil) con 200, sin errores JS ni imágenes rotas.
+  Pablo hizo un envío real ese día y llegó bien ("¡Gracias, PABLO!"), pero la página recargada se pintaba arriba y bajaba con scroll suave
+  hasta el formulario. Arreglado (commit f872515): con `?contact_posted=true` la página queda oculta (clase `el-posted` puesta en el `<head>`
+  de `layout/el.liquid`) hasta que salta al formulario con `behavior: 'instant'` (con `'auto'` manda el `scroll-behavior:smooth` de el.css).
+  Copia con el arreglo: **"Web EnglishLibros · fix salto 14 dic"**, `gid://shopify/OnlineStoreTheme/190173806893` (sin publicar; probada:
+  0 fotogramas de la parte de arriba, formularios OK, 22 páginas iguales a la web en vivo). **Si Pablo la publica, pasa a ser el tema de trabajo.**
+  Al duplicar, esperar a `processing: false` antes de subir archivos (si no, la copia los pisa). Probar los formularios siempre con el captcha
   simulado (`js.hcaptcha.com/1/api.js` respondido con un `window.hcaptcha` falso) y los POST a `/contact` bloqueados.
 
 ## Pendiente
