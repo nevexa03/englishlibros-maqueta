@@ -245,7 +245,9 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   (feria, rápido, pedido, otra consulta), EN y ES, ordenador y móvil: validación sin envíos, 1 solo envío con todos los campos y token,
   mensaje de gracias tras recargar. Tema copia con el arreglo: **"Web EnglishLibros · fix formulario 14 dic"**,
   `gid://shopify/OnlineStoreTheme/190173446445` (sin publicar; igual que el publicado en 22 páginas EN/ES salvo `el.js`/`el.es.js`).
-  **Cuando Pablo lo publique, ese pasa a ser el tema de trabajo** (sustituir 190080549165). Probar los formularios siempre con el captcha
+  **Publicado por Pablo el 14 dic 2026** (lo renombró "NuevaWeb EnglishLibros · PABLO dic 2026"): **es el tema en vivo y el de trabajo**
+  (190173446445; el 190080549165 queda sin publicar como copia de seguridad). Revisado en vivo tras publicar: los 4 formularios OK
+  (EN/ES, ordenador y móvil, sin envíos reales), 48 cargas de página (12 páginas × EN/ES × ordenador/móvil) con 200, sin errores JS ni imágenes rotas. Probar los formularios siempre con el captcha
   simulado (`js.hcaptcha.com/1/api.js` respondido con un `window.hcaptcha` falso) y los POST a `/contact` bloqueados.
 
 ## Pendiente
