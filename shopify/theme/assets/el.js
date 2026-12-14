@@ -59,8 +59,10 @@ function elDone(form, show) {
   const pane = form.closest('[id^="pane"]');
   if (pane) $(`[data-pane="${pane.id.slice(4).toLowerCase()}"]`)?.click();
   show(d);
-  setTimeout(() => form.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }), 60);
+  // After the reload the page stays hidden (class el-posted, set in the layout's <head>) until it is on the form: no jump from the top
+  setTimeout(() => { form.scrollIntoView({ block: 'center', behavior: 'instant' }); document.documentElement.classList.remove('el-posted'); }, 60);
 }
+setTimeout(() => document.documentElement.classList.remove('el-posted'), 600);
 
 /* ---------- Data ---------- */
 const REG = {

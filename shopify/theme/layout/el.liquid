@@ -104,6 +104,8 @@
 {% render 'el-fonts' %}
 {{ 'el.css' | asset_url | stylesheet_tag }}
 {% render 'el-schema' %}
+<script>if(/[?&]contact_posted=true/.test(location.search)){document.documentElement.classList.add('el-posted');setTimeout(function(){document.documentElement.classList.remove('el-posted')},3000)}</script>
+<style>html.el-posted{scroll-behavior:auto}html.el-posted body{visibility:hidden}</style>
 <script>window.EL_F={{ F | json }};window.EL_R={{ R | json }};window.EL_MAIL="";</script>
 {%- if template.name == 'index' %}{% render 'el-products-json' %}{% endif %}
 {{ content_for_header }}
