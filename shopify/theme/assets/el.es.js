@@ -30,8 +30,25 @@ function elSend(form, data) {
     navigator.sendBeacon(window.EL_MAIL, new Blob([JSON.stringify({ type, lang: (document.documentElement.lang || 'en').slice(0, 2), page: location.pathname, data: d })], { type: 'text/plain' }));
   } catch (e) {}
   try { sessionStorage.setItem('elForm', JSON.stringify(Object.assign({ id: form.id }, data || {}))); } catch (e) {}
-  HTMLFormElement.prototype.submit.call(form);
+  // Send through Shopify's spam protection (invisible hCaptcha on the live shop): once it is bound to the form, form.submit()
+  // is Shopify's own function (captcha token, then the real submit). Bind it first if the visitor was too quick for it.
+  const C = window.Shopify && Shopify.captcha;
+  if (form.dataset.hcaptchaBound || !(C && C.protect)) return form.submit();
+  let sent = false;
+  try { C.protect(form, () => { if (!sent) { sent = true; form.submit(); } }); } catch (e) {}
+  setTimeout(() => { if (!sent) { sent = true; HTMLFormElement.prototype.submit.call(form); } }, 8000);
 }
+// Our forms handle their own submit events (steps, validation). Shopify's captcha sends a form on ANY submit event once it is
+// bound (it ignores preventDefault), so those events stop here, before Shopify sees them (14 Dec 2026: the fair form was sent
+// after step 1, without the email, and the live shop answered "Sorry, something went wrong").
+const EL_SUBMIT = new Map();
+function elOnSubmit(form, fn) { if (form) EL_SUBMIT.set(form, fn); }
+window.addEventListener('submit', e => {
+  const fn = EL_SUBMIT.get(e.target);
+  if (!fn) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  fn(e);
+}, true);
 // After the reload, show the success message of the form that was sent
 function elDone(form, show) {
   if (!form || !/[?&]contact_posted=true/.test(location.search)) return;
@@ -274,7 +291,7 @@ if (calc) {
 /* ---------- Quick booking form ---------- */
 const qf = $('#quickForm');
 if (qf) {
-  qf.addEventListener('submit', e => {
+  elOnSubmit(qf, e => {
     e.preventDefault();
     let ok = true;
     $$('[required]', qf).forEach(inp => {
@@ -467,7 +484,7 @@ if (form) {
   };
   $$('input,select', form).forEach(i => i.addEventListener('input', () => i.closest('.field')?.classList.remove('err')));
   back.onclick = () => showF(fs - 1);
-  form.addEventListener('submit', e => {
+  elOnSubmit(form, e => {
     e.preventDefault();
     if (!validStep(fs)) return;
     if (fs < 2) return showF(fs + 1);
@@ -722,7 +739,7 @@ if (chooser) {
   }));
 }
 $$('.simple-form').forEach(f => {
-  f.addEventListener('submit', e => {
+  elOnSubmit(f, e => {
     e.preventDefault();
     let ok = true;
     $$('[required]', f).forEach(inp => {
