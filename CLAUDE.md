@@ -235,10 +235,28 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 
 - **Cobrado (14 dic 2026)**: Conor pagó toda la fase A y el dossier. Está "encantadísimo" y quiere seguir trabajando con Pablo
   (fase B, plan mensual u otros encargos: por concretar). El mes de ajustes incluido cuenta desde la publicación (13 dic 2026).
+- **Fallo del formulario en vivo (14 dic 2026, lo vio Conor: "Sorry, something went wrong")**: en la tienda en vivo Shopify engancha un
+  hCaptcha invisible a los formularios de contacto y, una vez enganchado, **envía el formulario con cualquier evento submit** (ignora
+  `preventDefault`). El botón "Next step" del formulario de feria es de tipo submit, así que se enviaba en el paso 1 solo con colegio y ciudad
+  y Shopify respondía con error. En la vista previa no pasaba porque allí no hay captcha. Arreglo (`HELPERS`/`PATCHES` de `build_theme.py`,
+  commit a011526): nuestros `submit` van por `elOnSubmit` (escucha en captura que para el evento antes que Shopify) y el envío final llama a
+  `form.submit()` (la función de Shopify: token del captcha y envío real); si el captcha no carga, se envía igual a los 8 s.
+  Probado en la web en vivo con el código nuevo inyectado y en la copia (captcha simulado, envíos bloqueados): los 4 formularios
+  (feria, rápido, pedido, otra consulta), EN y ES, ordenador y móvil: validación sin envíos, 1 solo envío con todos los campos y token,
+  mensaje de gracias tras recargar. Tema copia con el arreglo: **"Web EnglishLibros · fix formulario 14 dic"**,
+  `gid://shopify/OnlineStoreTheme/190173446445` (sin publicar; igual que el publicado en 22 páginas EN/ES salvo `el.js`/`el.es.js`).
+  **Cuando Pablo lo publique, ese pasa a ser el tema de trabajo** (sustituir 190080549165). Probar los formularios siempre con el captcha
+  simulado (`js.hcaptcha.com/1/api.js` respondido con un `window.hcaptcha` falso) y los POST a `/contact` bloqueados.
 
 ## Pendiente
-1. **Dominio y correo**: el dominio `englishlibros.com` está en **OVHcloud** (lo dijo Pablo el 11 dic 2026); Pablo montará
-   `bookfairs@englishlibros.com` cuando Conor le dé acceso. Al añadir los registros MX no tocar los registros A/CNAME que apuntan a Shopify.
+1. **Dominio y correo**: el dominio `englishlibros.com` está en **OVHcloud** (lo dijo Pablo el 11 dic 2026). **14 dic 2026**: Conor descubrió que
+   el dominio lo compró y lo gestiona la agencia de marketing **Savour** (savour.es), con la que trabajó antes. Savour le mandó una guía
+   (7 págs.) para crear **Google Workspace Business Starter** con `bookfairs@englishlibros.com` (Conor crea la cuenta; Savour pone en el DNS
+   TXT de verificación, MX `smtp.google.com`, SPF, DMARC y después DKIM; hay 9 días para verificar el dominio) y preguntó si Conor tiene
+   un sitio donde transferir el dominio o si lo pasan a Google. Consejo dado a Pablo: correo primero con Savour tal como dice la guía, y
+   después pasar el dominio a una cuenta **a nombre de Conor** sin cambiar el DNS (cambio de titular dentro de OVH, o a Shopify Domains);
+   antes de tocar nada, captura de toda la zona DNS. Al cambiar los MX no tocar los registros A/CNAME que apuntan a Shopify.
+   Cuando bookfairs@ funcione: cambiar `EMAIL` del generador (y del dossier) y, si Conor quiere, el email de la tienda (los formularios llegan ahí).
 2. **Pasar la maqueta al tema de Shopify de Conor** (regla 3). **Fecha prometida a Conor (9 dic 2026): vista previa entre el sábado 12 y el
    lunes 14 de diciembre, como muy tarde el jueves 17**; quiere mandar la web a Óscar (director de un colegio) en cuanto esté publicada.
    Formularios con el formulario nativo de Shopify (sin apps) y `englishlibros@hotmail.com` en la web hasta que funcione bookfairs@: añadir Dawn sin publicar (Kalles sigue publicado) →
