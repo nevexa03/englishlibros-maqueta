@@ -233,6 +233,9 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   `dbb05bf`), así que el tema generado vuelve a ser igual que el publicado (190080549165, que sigue siendo el tema de trabajo). Si algún día
   se quiere, el aviso está en `dbb05bf`.
 
+- **Cobrado (14 dic 2026)**: Conor pagó toda la fase A y el dossier. Está "encantadísimo" y quiere seguir trabajando con Pablo
+  (fase B, plan mensual u otros encargos: por concretar). El mes de ajustes incluido cuenta desde la publicación (13 dic 2026).
+
 ## Pendiente
 1. **Dominio y correo**: el dominio `englishlibros.com` está en **OVHcloud** (lo dijo Pablo el 11 dic 2026); Pablo montará
    `bookfairs@englishlibros.com` cuando Conor le dé acceso. Al añadir los registros MX no tocar los registros A/CNAME que apuntan a Shopify.
