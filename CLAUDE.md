@@ -205,13 +205,12 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 - **Guía en PDF de los correos de confirmación y Google Sheets** (11 dic 2026, para Pablo/Conor):
   `shopify/email/English-Libros-correos-y-Google-Sheets.pdf` (6 págs.: cómo funciona, los 3 correos en ES y EN, copia para el equipo,
   columnas de la hoja; el paso a paso se quitó el 12 dic: lo monta Pablo). Versión corta para Conor: `-Conor.pdf` (2 págs.). Se hizo con HTML + Playwright desde las vistas previas de `preview.js`.
-- Falta: probar un envío real
-  de formulario, y el español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
+- Envío real de formulario probado por Pablo (16 dic 2026): funciona y a Conor le llega toda la información. El español solo se ve cuando se publique el idioma ES (afecta también a la tienda en vivo: hacerlo al publicar).
 
 - **PUBLICADA (13 dic 2026)**: Pablo publicó el tema Dawn "Nueva web EnglishLibros · Dawn · Pablo dic 2026" con el OK de Conor. Kalles
   ("Borrador Nueva Web 29/04/25") queda sin publicar como plan B. Revisión en vivo: 11 páginas EN en móvil y ordenador, todas 200, sin imágenes
   rotas ni `noindex`. El idioma ES seguía sin publicar en la tienda (`/es` daba 404 a los visitantes; el admin sí lo ve): publicarlo en
-  Configuración → Idiomas (Pablo lo publicó el 13 dic: `/es` ya da 200 a todo el mundo). Falta el envío de prueba del formulario.
+  Configuración → Idiomas (Pablo lo publicó el 13 dic: `/es` ya da 200 a todo el mundo). Envío de prueba del formulario hecho (16 dic 2026, OK).
 - **Auditoría en vivo (13 dic 2026)**, ordenador 1366, iPhone 14 y Pixel 7 (emulados en Chromium: aquí no hay WebKit), EN y ES: textos iguales a la
   maqueta salvo lo previsto; capturas de página entera del mismo alto que la maqueta; todas las interacciones OK; formulario de feria validado
   y llega a enviar a `/contact` (bloqueado en la prueba, no se mandó nada); vídeos con `playsinline`/`muted` y rangos 206 para iPhone;
@@ -260,14 +259,7 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
   simulado (`js.hcaptcha.com/1/api.js` respondido con un `window.hcaptcha` falso) y los POST a `/contact` bloqueados.
 
 ## Pendiente
-1. **Dominio y correo**: el dominio `englishlibros.com` está en **OVHcloud** (lo dijo Pablo el 11 dic 2026). **14 dic 2026**: Conor descubrió que
-   el dominio lo compró y lo gestiona la agencia de marketing **Savour** (savour.es), con la que trabajó antes. Savour le mandó una guía
-   (7 págs.) para crear **Google Workspace Business Starter** con `bookfairs@englishlibros.com` (Conor crea la cuenta; Savour pone en el DNS
-   TXT de verificación, MX `smtp.google.com`, SPF, DMARC y después DKIM; hay 9 días para verificar el dominio) y preguntó si Conor tiene
-   un sitio donde transferir el dominio o si lo pasan a Google. Consejo dado a Pablo: correo primero con Savour tal como dice la guía, y
-   después pasar el dominio a una cuenta **a nombre de Conor** sin cambiar el DNS (cambio de titular dentro de OVH, o a Shopify Domains);
-   antes de tocar nada, captura de toda la zona DNS. Al cambiar los MX no tocar los registros A/CNAME que apuntan a Shopify.
-   Cuando bookfairs@ funcione: cambiar `EMAIL` del generador (y del dossier) y, si Conor quiere, el email de la tienda (los formularios llegan ahí).
+1. **Dominio y correo**: desde el 15 dic 2026 el dominio `englishlibros.com` está a nombre de Conor y gestionado en **Shopify** (antes en la cuenta OVH de la agencia Savour). Conor se está creando el correo profesional con Gmail (Google Workspace). Los registros MX y de verificación de Google van en Shopify → Dominios → Configuración de DNS; no tocar el A `23.227.38.65` ni el CNAME `www`. El correo con diseño (Apps Script, `MAIL_URL` vacío) lo irá montando Pablo poco a poco desde esa cuenta. La foto `books-covers-pile` ya está en la web en vivo (comprobado el 16 dic).
 2. **Pasar la maqueta al tema de Shopify de Conor** (regla 3). **Fecha prometida a Conor (9 dic 2026): vista previa entre el sábado 12 y el
    lunes 14 de diciembre, como muy tarde el jueves 17**; quiere mandar la web a Óscar (director de un colegio) en cuanto esté publicada.
    Formularios con el formulario nativo de Shopify (sin apps) y `englishlibros@hotmail.com` en la web hasta que funcione bookfairs@: añadir Dawn sin publicar (Kalles sigue publicado) →
