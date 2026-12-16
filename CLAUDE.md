@@ -260,6 +260,8 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
 
 ## Pendiente
 1. **Dominio y correo**: desde el 15 dic 2026 el dominio `englishlibros.com` está a nombre de Conor y gestionado en **Shopify** (antes en la cuenta OVH de la agencia Savour). Conor se está creando el correo profesional con Gmail (Google Workspace). Los registros MX y de verificación de Google van en Shopify → Dominios → Configuración de DNS; no tocar el A `23.227.38.65` ni el CNAME `www`. El correo con diseño (Apps Script, `MAIL_URL` vacío) lo irá montando Pablo poco a poco desde esa cuenta. La foto `books-covers-pile` ya está en la web en vivo (comprobado el 16 dic).
+   Registros de Google Workspace (guía de Savour, 14 dic): TXT de verificación (9 días para verificar), MX `smtp.google.com`, SPF, DMARC y
+   después DKIM. Cuando bookfairs@ funcione: cambiar `EMAIL` del generador (y del dossier) y, si Conor quiere, el email de la tienda (los formularios llegan ahí).
 2. **Pasar la maqueta al tema de Shopify de Conor** (regla 3). **Fecha prometida a Conor (9 dic 2026): vista previa entre el sábado 12 y el
    lunes 14 de diciembre, como muy tarde el jueves 17**; quiere mandar la web a Óscar (director de un colegio) en cuanto esté publicada.
    Formularios con el formulario nativo de Shopify (sin apps) y `englishlibros@hotmail.com` en la web hasta que funcione bookfairs@: añadir Dawn sin publicar (Kalles sigue publicado) →
