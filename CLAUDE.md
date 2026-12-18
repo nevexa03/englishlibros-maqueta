@@ -266,7 +266,11 @@ Este repo es la **maqueta** de la nueva web; después se pasa al tema de **Shopi
    y a transferir el dominio; como el dominio está en Shopify, no hace falta Savour: el correo se conecta desde la misma página del dominio
    ("Third-party email hosting" → Google Workspace) o, gratis y solo para recibir, con "Email forwarding" a `englishlibros@hotmail.com`
    (son excluyentes: los dos usan los MX). Conor crea la cuenta de Google (su tarjeta y su contraseña); Pablo le ayuda con lo del dominio
-   (regalo de la fase A). Antes de tocar nada, captura de los registros de DNS settings; no tocar los de la web (A, `www`, `account`).
+   (regalo de la fase A). DNS el 18 dic 2026 (captura de Pablo), nameservers de Shopify: A `@` y AAAA `@` (IP de Shopify), CNAME `www` y `account`
+   → `shops.myshopify.com`, TXT `_provider` = `shopify` y TXT `_dmarc` = `v=DMARC1; p=none`. **No hay MX** (hoy ningún correo @englishlibros.com
+   recibe nada) **ni SPF ni DKIM**, ni registros de Savour. Esos 6 no se tocan. Para Workspace se añaden: TXT `@` google-site-verification,
+   MX `@` `smtp.google.com` prioridad 1, TXT `@` `v=spf1 include:_spf.google.com ~all` y, a las 24–72 h, TXT `google._domainkey` (DKIM);
+   el `_dmarc` ya existe, no duplicarlo.
    Revisar si Savour tiene cuenta de colaborador o de personal en la tienda (Configuración → Usuarios) y decidir con Conor si la mantiene.
    Cuando bookfairs@ funcione: cambiar `EMAIL` del generador (y del dossier) y, si Conor quiere, el email de la tienda (los formularios llegan ahí).
 2. **Pasar la maqueta al tema de Shopify de Conor** (regla 3). **Fecha prometida a Conor (9 dic 2026): vista previa entre el sábado 12 y el
